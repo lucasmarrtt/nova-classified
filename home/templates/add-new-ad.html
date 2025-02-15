@@ -1,0 +1,153 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add new ad - Nova Classified</title>
+    <meta name="robots" content="noindex">
+
+    {% include 'includes/css.html' %}
+
+</head>
+<body>
+ 
+    <main class="main">
+        
+        <!-- ====================
+        Header 
+        ==================== -->
+
+        {% include 'includes/header.html' %}
+
+        <!-- ====================
+        Header end 
+        ==================== -->
+
+        <!-- ====================
+        Container  
+        ==================== -->
+        <div class="container">
+            
+
+            <div class="back-icon">
+                <a href="/profile">
+                    <i class='bx bx-left-arrow-alt'></i>
+                </a>
+                
+            </div>
+
+            <div class="and-title">
+                <h3>Create a new ad</h3>
+            </div>
+
+            <div class="form-ad">
+                <form method="POST" action="" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="ad-form-item">
+                        <label>Title:</label>
+                        <input type="text" name="title" class="input" >
+                    </div>
+                    <!----
+                    <div class="ad-form-item">
+                        <label>Category:</label>
+                        <select name="category" id="category" class="input">
+                            <option value="auto">Automotive</option>
+                            <option value="business">Business Services</option>
+                            <option value="community">Community</option>
+                            <option value="education">Education</option>
+                            <option value="events">Events</option>
+                            <option value="for_sale">For Sale</option>
+                            <option value="housing">Housing</option>
+                            <option value="jobs">Jobs</option>
+                            <option value="personal">Personal Services</option>
+                            <option value="real_estate">Real Estate</option>
+                            <option value="services">Services</option>
+                            <option value="transportation">Transportation</option>
+                            <option value="pets">Pets</option>
+                        </select>
+                    </div>
+                -->
+                    <input type="hidden" value="cleaning" name="category" >
+                    <div class="ad-form-item">
+                        <label>Description:</label>
+                        <textarea class="textarea" name="description"></textarea>
+                    </div>
+                    
+                    <div class="ad-form-item afi-img">
+                        <label for="img-1">
+                            <i class='bx bx-image-add'></i>
+                            <input type="file" name="image_01" id="img-1" accept="image/*" onchange="previewImage(event, 'preview-1', 'remove-1')">
+                            <img id="preview-1" class="img-preview" />
+                            <button type="button" class="remove-preview" id="remove-1" onclick="removeImage('preview-1', 'img-1')">&times;</button>
+                        </label>
+                        <label for="img-2">
+                            <i class='bx bx-image-add'></i>
+                            <input type="file" name="image_02" id="img-2" accept="image/*" onchange="previewImage(event, 'preview-2', 'remove-2')">
+                            <img id="preview-2" class="img-preview" />
+                            <button type="button" class="remove-preview" id="remove-2" onclick="removeImage('preview-2', 'img-2')">&times;</button>
+                        </label>
+                        <label for="img-3">
+                            <i class='bx bx-image-add'></i>
+                            <input type="file" name="image_03" id="img-3" accept="image/*" onchange="previewImage(event, 'preview-3', 'remove-3')">
+                            <img id="preview-3" class="img-preview" />
+                            <button type="button" class="remove-preview" id="remove-3" onclick="removeImage('preview-3', 'img-3')">&times;</button>
+                        </label>
+                    </div>
+                    <div class="ad-form-item zipcode">
+                        <input value="" class="input" type="text" id="zipcode" name="zipcode" placeholder="Enter ZIP code" oninput="formatZipCode()" required>
+                        <button onclick="lookupZipCode()" type="button">
+                            <i class='bx bx-current-location' style="font-size: 24px;"></i>
+                        </button>
+                    </div>  
+                    <div class="ad-form-item">
+                        <label>State:</label>
+                        <input value="" class="input" type="text" id="state" name="state" readonly>
+                    </div>
+                    <div class="ad-form-item">
+                        <label>City:</label>
+                        <input value="" class="input" type="text" id="city" name="city" readonly>
+                    </div>
+                    <div class="ad-form-item">
+                        <label>Phone:</label>
+                        <input type="text" name="phone" class="input" id="phoneFormat">
+                    </div>
+                    <script>
+                        document.getElementById("phoneFormat").addEventListener("input", function(e) {
+                            let input = e.target.value.replace(/\D/g, ""); // Remove all non-numeric characters
+                            if (input.length <= 3) {
+                                e.target.value = `(${input}`;
+                            } else if (input.length <= 6) {
+                                e.target.value = `(${input.slice(0, 3)}) ${input.slice(3)}`;
+                            } else if (input.length <= 10) {
+                                e.target.value = `(${input.slice(0, 3)}) ${input.slice(3, 6)}-${input.slice(6)}`;
+                            } else {
+                                e.target.value = `(${input.slice(0, 3)}) ${input.slice(3, 6)}-${input.slice(6, 10)}`;
+                            }
+                        });
+                    </script>
+                    <div class="ad-form-item send-btn">
+                        <button type="sumit">Send ad</button>
+                    </div>                                                         
+                </form>
+
+
+               
+                
+            </div>
+            
+
+            {% include 'includes/utils.html' %}
+
+        </div>
+        <!-- ====================
+        Container end  
+        ==================== -->
+        
+    </main>
+
+    {% include 'includes/js.html' %}
+   
+</body>
+</html>

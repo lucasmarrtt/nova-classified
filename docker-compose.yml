@@ -1,0 +1,41 @@
+version: '3.9'
+
+services:
+  web:
+    build: .
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      DJANGO_SETTINGS_MODULE: "system.settings"  # Ajuste isso se o caminho for diferente
+    command: python manage.py runserver 0.0.0.0:8000
+
+  redis:
+    image: "redis:alpine"
+    restart: always
+    ports:
+      - "6379:6379"
+
+  celery:
+    build: .
+    command: celery -A system worker --loglevel=info
+    volumes:
+      - .:/app
+    environment:
+      - DJANGO_SETTINGS_MODULE=system.settings
+    depends_on:
+      - redis
+    restart: always
+
+  celery-beat:
+    build: .
+    command: celery -A system beat --loglevel=info
+    volumes:
+      - .:/app
+    environment:
+      - DJANGO_SETTINGS_MODULE=system.settings
+    depends_on:
+      - redis
+    restart: always

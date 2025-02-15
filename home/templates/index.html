@@ -1,0 +1,170 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classified Ads | Nova Classified - The Most Complete Option</title>
+    <meta name="Description" content="Classified Ads | Nova Classified - The best alternative to Craigslist, 
+    optional services only. Advertise today for free.">
+    <link rel="canonical" href="https://novaclassified.me/" />
+
+    {% include 'includes/css.html' %}
+
+</head>
+<body>
+    
+    <main class="main">
+        
+        <!-- ====================
+        Header 
+        ==================== -->
+
+        {% include 'includes/header.html' %}
+
+        <!-- ====================
+        Header end 
+        ==================== -->
+
+        <!-- ====================
+        Container  
+        ==================== -->
+        <div class="container">
+            <!-- Swiper -->
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="{% static 'assets/images/the-best-classified-ad-plataform.png' %}"></div>
+                    <div class="swiper-slide"><img src="{% static 'assets/images/optional-services-classified.png' %}"></div>
+                    <div class="swiper-slide"><img src="{% static 'assets/images/optional-services-ad.png' %}"></div>
+                </div>
+                <!-- <div class="swiper-pagination"></div> -->
+            </div>
+            <!-- Text Start -->
+            <div class="text-description-one">
+                <span >
+                    <i class='bx bxs-hot'></i>
+                    <h5>Categories</h5>
+                </span>
+            </div>
+            <!-- Category item -->
+
+            <!-- Novo Slider de Categorias -->
+            <div class="swiper myCategorySwiper" id="category-icon">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide" id="category-item">
+                        <a href=""><img src="{% static 'assets/images/cleaning.svg' %}"></a>
+                        <small>Cleaning</small>
+                    </div>
+                    <div class="swiper-slide" id="category-item">
+                        <a href=""><img src="{% static 'assets/images/real-estate.svg' %}"></a>
+                        <small>Real Estate</small>
+                    </div>
+                    <div class="swiper-slide" id="category-item">
+                        <a href=""><img src="{% static 'assets/images/shipping.svg' %}"></a>
+                        <small>shipping</small>
+                    </div>
+                    <div class="swiper-slide" id="category-item">
+                        <a href=""><img src="{% static 'assets/images/service.svg' %}"></a>
+                        <small>Services</small>
+                    </div>
+                    <div class="swiper-slide" id="category-item">
+                        <a href=""><img src="{% static 'assets/images/sale.svg' %}"></a>
+                        <small>Sale</small>
+                    </div>
+                    <div class="swiper-slide" id="category-item">
+                        <a href=""><img src="{% static 'assets/images/computer.svg' %}"></a>
+                        <small>Computer</small>
+                    </div>
+                    <div class="swiper-slide" id="category-item">
+                        <a href=""><img src="{% static 'assets/images/car.svg' %}"></a>
+                        <small>Car</small>
+                    </div>
+                    <div class="swiper-slide" id="category-item">
+                        <a href=""><img src="{% static 'assets/images/repair.svg' %}"></a>
+                        <small>Repair</small>
+                    </div>
+                    <div class="swiper-slide" id="category-item">
+                        <a href=""><img src="{% static 'assets/images/fitness.svg' %}"></a>
+                        <small>Fitness</small>
+                    </div>
+                </div>   
+            </div>
+
+
+
+            
+
+
+
+
+
+
+
+            <!-- ========== Card start ========== -->
+            <div class="card">
+                {% for ad in ad_list %}
+                <div class="card-item">
+                    <div class="card-item-img">
+                        {% if ad.img_src == 'N/A' %}
+                        <img src="{% static 'assets/images/exemple.jpg' %}">
+                        {% else %}
+                        <img src="{{ ad.img_src }}">
+                        {% endif %}
+                    </div>
+                    <div class="card-item-info">
+                        <a href="{% url 'ad-detail' ad.slug %}"><h4>{{ ad.ad_title|truncatechars:35 }}</h4></a>
+                        <div class="location-icon">
+                            <i class='bx bx-map'></i>
+                            <small>{{ ad.location|truncatechars:40 }}</small>
+                        </div>
+                        <a class="card-item-open"><i class='bx bxs-right-top-arrow-circle'></i></a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% if ad_list %}
+            <!-- ========== Paginator ========== -->
+            <ul class="paginator">
+                {% if ad_list.has_previous %}
+                <li class="page-item">
+                    <a href="?page={{ ad_list.previous_page_number }}">
+                        <i class='bx bx-arrow-to-left' ></i>
+                    </a>
+                </li>
+                {% endif %}
+                {% for num_page in ad_list.paginator.page_range %}
+                {% if num_page > ad_list.number and num_page <= ad_list.number|add:3 or num_page == ad_list.number %}
+                {% if ad_list.number == num_page %}
+                <li class="page-item active">
+                    <a href="?page={{ num_page }}">{{ num_page }}</a>
+                </li>
+                {% else %}
+                <li class="page-item">
+                    <a href="?page={{ num_page }}">{{ num_page }}</a>
+                </li>
+                {% endif %}
+                {% endif %}
+                {% endfor %}
+                {% if ad_list.has_next %}
+                <li class="page-item">
+                    <a class="page-link border-0 rounded-circle text-dark round-32 d-flex align-items-center justify-content-center" href="?page={{ ad_list.next_page_number }}"><i class='bx bxs-arrow-to-right' ></i></a>
+                </li>
+                {% endif %}
+            </ul>
+            {% endif %}
+
+            {% include 'includes/utils.html' %}
+
+        </div>
+        <!-- ====================
+        Container end  
+        ==================== -->
+        
+    </main>
+
+    {% include 'includes/js.html' %}   
+
+</body>
+</html>

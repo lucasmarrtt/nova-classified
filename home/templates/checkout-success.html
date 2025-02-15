@@ -1,0 +1,68 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Success</title>
+    <meta name="robots" content="noindex">
+
+    {% include 'includes/css.html' %}
+
+    <style>
+        #checkout-success-page {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .git-image img {
+            width: 300px;
+            height: auto;
+        }
+
+        #checkout-success-page h4 {
+            margin-top: 24px;
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let countdown = 5; // Define a variável countdown com o valor inicial
+            const countdownElement = document.getElementById('countdown');
+            const interval = setInterval(function () {
+                countdownElement.textContent = countdown; // Atualiza o texto do elemento
+                countdown--; // Diminui o valor do countdown
+                if (countdown < 0) {
+                    clearInterval(interval); // Para o intervalo quando o countdown chega a 0
+                    window.location.href = '/profile'; // Redireciona para a página inicial
+                }
+            }, 1000); // Intervalo de 1 segundo (1000ms)
+        });
+    </script>
+
+</head>
+<body>
+
+    <main class="main">
+        <div class="container" id="checkout-success-page">
+            <div class="git-image">
+                <img src="{% static 'assets/images/checkout-success.gif' %}">
+            </div>
+            <h1>Success</h1>
+            <p>
+                Congratulations, your ad has been successfully activated. It will be 
+                available for 30 days. After that, it will be permanently deleted.
+            </p>
+            <h4>Redirecting to profile in <span id="countdown">5</span></h4>
+        </div>
+    </main>
+
+    {% include 'includes/js.html' %}
+
+</body>
+</html>

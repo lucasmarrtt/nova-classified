@@ -1,0 +1,84 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Nova Classified</title>
+    <meta name="robots" content="noindex">
+
+    {% include 'includes/css.html' %}
+
+</head>
+<body>
+ 
+    <main class="main">
+        
+        <!-- ====================
+        Header 
+        ==================== -->
+
+        {% include 'includes/header.html' %}
+
+        <!-- ====================
+        Header end 
+        ==================== -->
+
+        <!-- ====================
+        Container  
+        ==================== -->
+        <div class="container">
+            
+            <!--- ========== Profile area  ========== --->
+            <div class="profle-detail">
+                <div class="profile-img">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHxjZOBsm6Bb_zLpzsDMuqdJF3Yy4dm467RA&s">
+                </div>
+                <div class="profile-info">
+                    <h3>{{ request.user.username }}</h3>
+                    <div class="profile-info-icon">
+                        <div class="pii-1">
+                            <i class='bx bx-spreadsheet'></i>
+                            <small>{{ ad }}</small>
+                        </div>
+                        <div class="pii-2">
+                            <span>.</span>
+                            <i class='bx bx-message-square-dots' ></i>
+                        </div>
+                        <div class="pii-3">
+                            <i class='bx bx-cog' ></i>
+                        </div>
+                    </div>
+                </div>
+                
+
+            </div>
+            <!--- ========== Profile cads area  ========== --->
+            <div class="profile-cards">
+                <a href="/add-new-ad" class="card-1">
+                    <h3>Create new add</h3>
+                    <h4>New ad</h4>
+                </a>
+                 <a href="/ad-created" class="card-2">
+                    <h3>Ads created</h3>
+                    <h4>See the ads I created</h4>
+                </a>
+                
+
+               
+            </div>
+
+            {% include 'includes/utils.html' %}
+
+        </div>
+        <!-- ====================
+        Container end  
+        ==================== -->
+        
+    </main>
+
+    {% include 'includes/js.html' %}
+   
+</body>
+</html>

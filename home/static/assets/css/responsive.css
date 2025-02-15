@@ -1,0 +1,232 @@
+
+@import url('style.css'); 
+
+
+
+/* Media query para desktop */
+@media (min-width: 750px) {
+
+    .filter-modal {
+        height: 265px;
+    }
+
+    .filter-modal-content {
+        background-color: var(--independence-color);
+        height: 100%;
+        position: relative;
+        animation: slideDown 1s forwards;
+        padding: 1% 5%;
+    }
+    
+    .card {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(377px, 1fr)); /* Exemplo com valor absoluto 150px */
+        gap: 20px; /* Espaçamento entre as colunas */
+    }
+
+    .input-search form input {
+        border: none;
+        width: 90%;
+        height: 50px;
+        background: transparent;
+        color: var(--white-color);
+        padding: 0 13px;
+    }
+
+    .input-search form button {
+        width: 5%;
+        height: 50px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+    }
+
+    .input-search form button i {
+        color: var(--white-color);
+        font-size: 21px;
+    }
+
+    #openFilterSearchModal{
+        background: var(--orange-color);
+        width: 64px;
+    }
+
+    .card-item {
+        position: relative;
+        min-height: 233px;
+        border-radius: 13px;
+        margin-bottom: 21px;
+    }
+
+    .card-item-img {
+        width: 100%;
+        height: 233px;
+    }
+
+
+    .logo-mobile {
+        display: none;
+    }
+
+    .logo-desktop {
+        display: block;
+    }
+
+    .swiper {
+        margin-top: 89px;
+        width: 100%;
+        height: 377px;
+    }
+
+    .swiper-slide {
+        text-align: center;
+        font-size: 18px; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .swiper-slide img {
+        border-radius: 13px;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .swiper-slide {
+        width: 60%;
+    }
+
+    .swiper-slide:nth-child(1n) {
+        width: 60%;
+    }
+
+    .swiper-slide:nth-child(2n) {
+        width: 60%;
+    }
+
+    .swiper-slide:nth-child(3n) {
+        width: 60%;
+    }
+
+    .swiper-slide:nth-child(4n) {
+        width: 80%;
+    }
+
+    .swiper-slide:nth-child(5n) {
+        width: 80%;
+    }
+
+
+    #category-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+    }
+    
+    #category-item a img {
+        width: 56px;
+        height: auto;
+    }
+
+
+
+    .card-item-open {
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 100%;
+        font-size: 13px;
+        color: var(--black-color);
+        float: right;
+    }
+
+    .card-item-open i {
+        color: var(--orange-color);
+        font-size: 32px;
+    }
+
+    /* ======================================== */
+    /* Detail page  */
+    /* ======================================== */
+    .detail-img {
+        margin-top: 34px;
+        position: relative;
+        width: 100%;
+        height: 404px;
+    }
+
+    .detail-img img {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-bottom-left-radius: 24px;
+        border-top-right-radius: 24px;
+    }
+
+    #ad-detail-page {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .detail-img {
+        flex: 1;
+    }
+
+    .detail-info {
+        flex: 1;
+    }
+    /* ==================== */
+    /* Detail page end */
+    /* ==================== */
+
+
+    /* ======================================== */
+    /* Profile page */
+    /* ======================================== */
+
+    * {
+        transition: 0.5s;
+    }
+
+    .profile-img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .profile-info h3 {
+        margin-bottom: 24px;
+    }
+
+    .pii-1 i,
+    .pii-2 i,
+    .pii-3 i {
+        font-size: 32px;
+    }
+
+    .profile-info-icon {
+        left: 134px;
+    }
+
+    .profile-cards {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: row;
+        gap: 16px;
+    }
+
+    .card-1,
+    .card-2 {
+        width: 504px;
+        height: 128px;
+        justify-content: center;
+        align-items: center;
+    }
+}

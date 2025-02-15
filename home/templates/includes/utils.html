@@ -1,0 +1,116 @@
+            <div class="back-to-top" id="backToTop">
+                <i class='bx bx-chevron-up' ></i>
+            </div>
+
+            <!-- =====================
+            Modal
+            ==================== -->
+
+            {% if request.user.is_anonymous %}
+            <!-- Modal Sign In -->
+            <div id="signInModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn">&times;</span>
+                    <h3>Sign In</h3>
+                    <p>Login to your account.</p>
+                    <!-- Sign in form -->
+                    <form id="loginForm" class="sign-up-form" method="POST" action="{% url 'sign-in' %}">
+                        {% csrf_token %}
+                        <input class="input" autocomplete="off" type="text" name="username" placeholder="Username..." oninput="this.value = this.value.toLowerCase();">
+                        <div class="">
+                            <input id="loginPassword" class="input" type="password" name="password" placeholder="Password...">
+                            <div class="show-and-reset" style="margin-top: 16px;">
+                                <a>Forgot your password?</a>
+                                <i class='bx bx-show' id="toggleLoginPassword" style="float: right; cursor: pointer; font-size: 24px;"></i>
+                            </div>
+                        </div>
+                        <button class="btn-orange" type="submit">Sign in</button>
+                    </form>
+                    <div id="errorMessage"></div>
+                </div>
+            </div>
+
+            <!-- Modal Sign Up -->
+            <div id="signUpModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn">&times;</span>
+                    <h3>Sign Up</h3>
+                    <p>Create your account.</p>
+                    <!-- Sign up form -->
+                    <form id="signUpForm" class="sign-up-form" method="POST" action="{% url 'sign-up' %}">
+                        {% csrf_token %}
+                        <input class="input" autocomplete="off" type="text" name="username" placeholder="Username..." oninput="this.value = this.value.toLowerCase();">
+                        <input class="input" autocomplete="off" type="email" name="email" placeholder="E-mail..." oninput="this.value = this.value.toLowerCase();">
+                        <div class="">
+                            <input id="signUpPassword1" class="input" type="password" name="password1" placeholder="Password...">
+                        </div>
+                        <div class="">
+                            <input id="signUpPassword2" class="input" type="password" name="password2" placeholder="Confirm password...">
+                            <i class='bx bx-show' id="toggleSignUpPassword" style="float: right; margin-top: 16px; cursor: pointer; font-size: 24px;"></i>
+                        </div>
+                        <button class="btn-orange" type="submit">Sign up</button>
+                    </form>
+                    <div id="signUpMessages"></div>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- =====================
+            Modal end
+            ==================== -->
+
+
+
+            <script>
+
+                // Função para alternar a visibilidade da senha
+                
+                function togglePasswordVisibility(passwordIds, iconId) {
+                    let icon = document.getElementById(iconId);
+                    let toggle = false;
+                    
+                    passwordIds.forEach(id => {
+                        let input = document.getElementById(id);
+                        if (input.type === "password") {
+                            input.type = "text";
+                            toggle = true;
+                        } else {
+                            input.type = "password";
+                        }
+                    });
+
+                    // Alternar ícone entre "show" e "hide"
+                    if (toggle) {
+                        icon.classList.replace("bx-show", "bx-hide");
+                    } else {
+                        icon.classList.replace("bx-hide", "bx-show");
+                    }
+                }
+
+                // Evento para o login (Sign In)
+                document.getElementById("toggleLoginPassword").addEventListener("click", function() {
+                    togglePasswordVisibility(["loginPassword"], "toggleLoginPassword");
+                });
+
+                // Evento para o cadastro (Sign Up) - ativa para os dois campos de senha
+                document.getElementById("toggleSignUpPassword").addEventListener("click", function() {
+                    togglePasswordVisibility(["signUpPassword1", "signUpPassword2"], "toggleSignUpPassword");
+                });
+
+            </script>
+
+
+            <!-- Bloqueia IPS de outros países-->
+            <script>
+                const allowedCountry = "US"; // Apenas EUA pode acessar
+                const allowedIPs = ["177.75.55.80"]; // Adicione mais IPs aqui
+
+                fetch("https://ipapi.co/json/")
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.country_code !== allowedCountry && !allowedIPs.includes(data.ip)) {
+                            document.body.innerHTML = "<h2 style='text-align:center; margin-top:20%;'>Este site não está disponível no seu país.</h2>";
+                        }
+                    })
+                    .catch(error => console.error("Erro ao detectar país:", error));
+            </script>

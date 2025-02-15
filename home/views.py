@@ -1,0 +1,349 @@
+from base64 import urlsafe_b64decode
+from django.shortcuts import render, redirect
+from django.http import Http404, HttpResponse, HttpResponseRedirect, JsonResponse
+from django.contrib.auth.models import User
+from django.views.decorators.csrf import csrf_exempt
+from django.conf import settings
+from django.template import loader
+import os
+import time
+import json
+from django.views.generic import View
+from profiles.models import Profile
+from django.contrib import messages
+from django.contrib.auth.forms import UserCreationForm, PasswordResetForm
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required, user_passes_test
+from django.core.paginator import Paginator
+from django.core.mail import send_mail, BadHeaderError
+from django.template.loader import render_to_string
+from django.db.models.query_utils import Q
+from django.contrib.auth.tokens import default_token_generator
+from django.utils.encoding import force_bytes
+from django.utils.http import urlsafe_base64_encode
+from django.db.models.functions import Random
+from django.db.models import Count
+from django.urls import reverse_lazy
+from django.utils import timezone
+from datetime import timedelta
+from .models import UserAd
+from .forms import FreeUserAdForm, UserAdForm, RegisterUserForm
+import stripe
+from django.http import HttpResponseRedirect
+import redis
+
+# Send archives for ad
+import os
+from django.core.files.storage import default_storage
+from django.core.files.base import ContentFile
+
+stripe.api_key = settings.STRIPE_SECRET_KEY
+
+# Create your views here.
+
+def page_not_found(request, exception):
+	return render(request, 'not-found.html')
+
+# View not used
+def index(request):
+
+    if request.user.is_authenticated:
+        review_count = Review.objects.filter(profile__user=request.user).count()
+    else:
+        review_count = 0
+
+    profiles = Profile.objects.filter(advertiser=True, is_premium=True).order_by('?')
+    filtered_profiles = ProfileFilter(request.GET, queryset=profiles).qs
+
+    paginator = Paginator(filtered_profiles, 11)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    context = {
+        'review_count': review_count,
+        'filter': ProfileFilter(request.GET, queryset=profiles),
+        'person_page_obj': page_obj,
+    }
+
+    return render(request, 'new/index.html', context)
+
+
+'''
+def index(request):
+	context = {}
+
+	if request.user.is_authenticated:
+		review = Review.objects.filter(user=request.user).count()	
+		context['review_count'] = review
+	
+	filter = ProfileFilter(
+		request.GET, 
+		queryset = Profile.objects.filter(advertiser=True)
+	)
+
+	def get_template_names(self):
+		if self.request.htmx:
+			print("xxxx")
+		return "index.html"	
+
+	context['filter'] = filter
+	paginated_filtered_persons = Paginator(filter.qs, 12)
+	page_number = request.GET.get('page')
+	person_page_obj = paginated_filtered_persons.get_page(page_number)
+	context['person_page_obj'] = person_page_obj
+	return render(request, 'index.html', context)
+'''
+
+def sign_up(request):
+	if request.user.is_authenticated:
+		return redirect('/')
+	else:	
+	    if request.method == 'POST':
+	        username = request.POST.get('username')
+	        email = request.POST.get('email')
+	        password1 = request.POST.get('password1')
+	        password2 = request.POST.get('password2')
+	        
+	        user_data = {
+	            'username': username,
+	            'email': email,
+	            'password1': password1,
+	            'password2': password2,
+	        }
+
+	        form = RegisterUserForm(user_data)
+	        
+	        if form.is_valid():
+	            form.save()
+	            return JsonResponse({'message': 'Your account has been created'}, status=200)
+	        else:
+	            errors = {field: [{'message': error['message'], 'code': error['code']} for error in errors] for field, errors in form.errors.get_json_data().items()}
+	            return JsonResponse({'errors': errors}, status=400)
+	    else:
+	        return redirect('/')
+
+
+def sign_in(request):
+	if request.user.is_authenticated:
+		return redirect('/')
+	else:	
+	    if request.method == 'POST':
+	        username = request.POST.get('username')
+	        password = request.POST.get('password')
+	        user = authenticate(request, username=username, password=password)
+	        if user is not None:
+	            login(request, user)
+	            return JsonResponse({'success': True, 'redirect_url': '/profile'})
+	        else:
+	            return JsonResponse({'success': False, 'message': 'Your login details are incorrect'})
+	    #return JsonResponse({'success': False, 'message': 'Invalid request method'}, status=400)
+	    return redirect('/')
+
+
+def sign_out(request):
+	logout(request)
+	return redirect('/')
+
+
+@login_required
+def profile(request):
+    ad = UserAd.objects.filter(user=request.user).count()
+
+    context = {'ad': ad}
+    return render(request, 'profile.html', context)
+
+
+########################################
+# Strip Configuration Start #
+########################################
+
+def add_new_ad(request):
+    if request.method == 'POST':
+        user = request.user
+        form = UserAdForm(request.POST, request.FILES)
+
+        existing_free_ad = UserAd.objects.filter(user=user, is_paid=False).exists()
+
+        if existing_free_ad:
+            try:
+                if form.is_valid():
+                    ad_data = {
+                        'title': form.cleaned_data.get('title', ''),
+                        'category': form.cleaned_data.get('category', ''),
+                        'description': form.cleaned_data.get('description', ''),
+                        'zipcode': form.cleaned_data.get('zipcode', ''),
+                        'city': form.cleaned_data.get('city', ''),
+                        'state': form.cleaned_data.get('state', ''),
+                        'phone': form.cleaned_data.get('phone', ''),
+                        'user_id': user.id
+                    }
+
+                    # Salvar as imagens temporariamente
+                    for img_field in ['image_01', 'image_02', 'image_03']:
+                        if img_field in request.FILES:
+                            file = request.FILES[img_field]
+                            temp_path = default_storage.save(f'temp/{file.name}', ContentFile(file.read()))
+                            ad_data[img_field] = temp_path
+
+                    request.session['ad_data'] = ad_data
+
+                    checkout_session = stripe.checkout.Session.create(
+                        payment_method_types=['card'],
+                        line_items=[{
+                            'price_data': {
+                                'currency': 'usd',
+                                'product_data': {
+                                    'name': 'User Ad',
+                                },
+                                'unit_amount': 99,
+                            },
+                            'quantity': 1,
+                        }],
+                        mode='payment',
+                        success_url=request.build_absolute_uri('/ads/success/'),
+                        cancel_url=request.build_absolute_uri('/ads/cancel/'),
+                    )
+
+                    return HttpResponseRedirect(checkout_session.url)
+
+                else:
+                    return JsonResponse({'error': 'Dados inválidos'}, status=400)
+
+            except Exception as e:
+                return JsonResponse({'error': str(e)}, status=500)
+
+        else:
+            if form.is_valid():
+                ad = form.save(commit=False)
+                ad.user = user
+                ad.is_paid = False
+                ad.save()
+
+                return HttpResponseRedirect('/profile')
+            else:
+                return JsonResponse({'error': 'Dados inválidos'}, status=400)
+
+    else:
+        form = UserAdForm()
+
+    return render(request, 'add-new-ad.html', {'form': form})
+
+
+
+
+
+@csrf_exempt
+def stripe_webhook(request):
+    payload = request.body
+    sig_header = request.META.get('HTTP_STRIPE_SIGNATURE')
+    endpoint_secret = settings.STRIPE_WEBHOOK_SECRET
+    event = None
+
+    try:
+        event = stripe.Webhook.construct_event(
+            payload, sig_header, endpoint_secret
+        )
+    except ValueError as e:
+        logger.error("Payload inválido recebido no webhook.")
+        return JsonResponse({'error': 'Invalid payload'}, status=400)
+    except stripe.error.SignatureVerificationError as e:
+        logger.error("Assinatura inválida no webhook.")
+        return JsonResponse({'error': 'Invalid signature'}, status=400)
+
+    if event['type'] == 'checkout.session.completed':
+        session = event['data']['object']
+        try:
+            ad_data = session.get('metadata', {})
+            user_id = ad_data.get('user_id')
+            user = User.objects.get(id=user_id)
+
+            ad = UserAd(
+                user=user,
+                title=ad_data.get('title'),
+                category=ad_data.get('category'),
+                description=ad_data.get('description'),
+                zipcode=ad_data.get('zipcode'),
+                city=ad_data.get('city'),
+                state=ad_data.get('state'),
+                phone=ad_data.get('phone'),
+                is_paid=True
+            )
+
+            # Carregar as imagens salvas temporariamente
+            for img_field in ['image_01', 'image_02', 'image_03']:
+                temp_path = ad_data.get(img_field)
+                if temp_path:
+                    with default_storage.open(temp_path, 'rb') as f:
+                        file_content = ContentFile(f.read())
+                        setattr(ad, img_field, file_content)
+
+            ad.save()
+
+            # Remover arquivos temporários
+            for temp_path in ad_data.values():
+                if temp_path and default_storage.exists(temp_path):
+                    default_storage.delete(temp_path)
+
+        except Exception as e:
+            logger.error(f"Erro ao processar evento de webhook: {str(e)}")
+            return JsonResponse({'error': 'Erro ao processar o evento de pagamento.'}, status=500)
+
+    return JsonResponse({'status': 'success'})
+
+
+
+
+def checkout_success(request):
+    ad_data = request.session.pop('ad_data', None)
+
+    if ad_data:
+        user = request.user
+        ad = UserAd(
+            user=user,
+            title=ad_data['title'],
+            category=ad_data['category'],
+            description=ad_data['description'],
+            zipcode=ad_data['zipcode'],
+            city=ad_data['city'],
+            state=ad_data['state'],
+            phone=ad_data['phone'],
+            image_01=ad_data['image_01'],  # URL das imagens
+            image_02=ad_data['image_02'],
+            image_03=ad_data['image_03'],
+            is_paid=True
+        )
+        ad.save()
+        return render(request, 'checkout-success.html', {'ad': ad})
+
+    return JsonResponse({'error': 'Dados do anúncio não encontrados na sessão.'}, status=400)
+
+def checkout_cancel(request):
+    return render(request, 'checkout_cancel.html', {
+        'message': 'Pagamento cancelado. Tente novamente.'
+    })
+
+
+####################
+# Strip Configuration End #
+####################
+
+
+
+def ad_created(request):
+
+    ad_list = UserAd.objects.filter(user=request.user).order_by('-created_at')
+
+    context = {
+        'ad_list': ad_list
+    }
+
+    return render(request, 'ad-created.html', context) 
+
+
+def privacy_policy(request):
+	return render(request, 'privacy-policy.html')
+
+
+
+
+

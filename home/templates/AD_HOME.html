@@ -1,0 +1,205 @@
+{% load static %}
+{% load widget_tweaks %} 
+{% load home_extras %}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- --------------------------------------------------- -->
+        <!-- Title -->
+        <!-- --------------------------------------------------- -->
+        <title>Classified Ads in the USA - Optional Services | Boost Your Listings with Our Additional Features</title>
+        <meta name="Description" content="Classified Ads in the USA - Optional Services | Maximize the potential of your classified ads with our optional services. Our 
+            features can help you increase exposure, attract more leads, and sell faster.">
+      
+        {% include 'new/includes/css.html' %}
+
+    </head>
+    <body>
+
+        {% include 'new/includes/nav.html' %}
+
+        <div class="container-fluid">
+            <!-- Content Page Here -->
+            <!-- Form Seach Start -->  
+            <div class="card">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h5 class="mb-0">Filter</h5>
+                    </div>
+                    <form class="mt-3" method="POST">
+                        {% csrf_token %}
+                        <div class="input-group">
+                            <input type="text" autocomplete="off" name="search" class="form-control" placeholder="Search term..." aria-label="Recipient's username" aria-describedby="basic-addon2">
+                            <button data-bs-toggle="modal" data-bs-target="#staticBackdrop" class="btn btn-light-success text-secondary font-medium" type="button"><i class="ti ti-list-details"></i></button>
+                            <button class="btn btn-light-secondary text-secondary font-medium" type="button">Search</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <!-- Form Seach End --> 
+
+      
+
+
+
+
+
+
+
+
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <!-- Modal Form Start -->
+            <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header d-flex align-items-center">
+                            <h4 class="modal-title" id="myLargeModalLabel">
+                                Advancede Filter
+                            </h4>
+                            <button
+                                type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Close"
+                                ></button>
+                        </div>
+                        <div class="modal-body">
+                            <form class="needs-validation" novalidate="">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label for="validationTooltip01">State</label>
+                                        <select class="form-select mr-sm-2" id="inlineFormCustomSelect">
+                                            <option selected>Choose...</option>
+                                            <option value="1">NY</option>
+                                            <option value="2">CA</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="validationTooltip02">City</label>
+                                        <select class="form-select mr-sm-2" id="inlineFormCustomSelect">
+                                            <option selected>Choose...</option>
+                                            <option value="1">Nova York</option>
+                                            <option value="2">Los Angles</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="validationTooltipUsername">Category</label>
+                                        <select class="form-select mr-sm-2" id="inlineFormCustomSelect">
+                                            <option selected>Choose...</option>
+                                            <option value="1">Cleaning</option>
+                                            <option value="2">Services</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+                                        <label for="validationTooltip03">Term</label>
+                                        <input type="text" class="form-control" id="validationTooltip03" placeholder="Search term..." required="">
+                                    </div>
+                                </div>
+                                <button class="btn btn-info rounded-pill px-4 mt-4" type="submit">Search</button>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-light-danger text-danger font-medium waves-effect text-start" data-bs-dismiss="modal">
+                            Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Form End -->
+            <div class="row">
+                <div class="tab-content">
+                    <div id="note-full-container" class="note-has-grid row">
+                        <!-- Loop Start -->
+                        {% for ad in ad_list %}
+                        <div class="col-md-6 col-lg-6 d-flex align-items-stretch">
+                            <div class="card w-100">
+                                <div class="p-4 d-flex align-items-stretch h-100">
+                                    <div class="row">
+                                        {% if ad.img_src == 'N/A' %}
+                                        <div class="col-4 col-md-3 d-flex align-items-center">
+                                            <img src="{% static 'new/images/exemple.jpg' %}" class="rounded img-fluid">
+                                        </div>
+                                        {% else %}
+                                        <div class="col-4 col-md-3 d-flex align-items-center">
+                                            <img src="{{ ad.img_src }}" class="rounded img-fluid">
+                                        </div>
+                                        {% endif %}
+                                        <div class="col-8 col-md-9 d-flex align-items-center">
+                                            <div>
+                                                <a href="{{ ad.url }}" class="text-dark fs-4 link lh-sm" target="_blank">{{ ad.ad_title|truncatechars:35 }}</a>
+                                                {% comment %}
+                                                <h6 class="card-subtitle mt-2 mb-0 fw-normal text-muted">
+                                                    {{ profile.get_state_display|truncatechars:10 }} - {{ profile.city|truncatechars:10 }}
+                                                </h6>
+                                                {% endcomment %}
+                                                <h6 class="card-subtitle mt-2 mb-0 fw-normal text-muted">
+                                                    {{ ad.location }} | ${{ ad.price|truncatechars:10 }}
+                                                </h6>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        <!-- Loop End -->
+                    </div>
+                </div>
+                <nav aria-label="...">
+                    <ul class="pagination justify-content-center mb-0 mt-4">
+                        {% if ad_list.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link border-0 rounded-circle text-dark round-32 d-flex align-items-center justify-content-center" href="?page={{ ad_list.previous_page_number }}"><i class="ti ti-chevron-left"></i></a>
+                        </li>
+                        {% endif %}
+                        {% for num_page in ad_list.paginator.page_range %}
+                        {% if num_page > ad_list.number and num_page <= ad_list.number|add:5 or num_page == ad_list.number %}
+                        {% if ad_list.number == num_page %}
+                        <li class="page-item active">
+                            <a class="page-link border-0 rounded-circle text-dark round-32 mx-1 d-flex align-items-center justify-content-center" href="?page={{ num_page }}">{{ num_page }}</a>
+                        </li>
+                        {% else %}
+                        <li class="page-item">
+                            <a class="page-link border-0 rounded-circle text-dark round-32 mx-1 d-flex align-items-center justify-content-center" href="?page={{ num_page }}">{{ num_page }}</a>
+                        </li>
+                        {% endif %}
+                        {% endif %}
+                        {% endfor %}
+                        {% if ad_list.has_next %}
+                        <li class="page-item">
+                            <a class="page-link border-0 rounded-circle text-dark round-32 d-flex align-items-center justify-content-center" href="?page={{ ad_list.next_page_number }}"><i class="ti ti-chevron-right"></i></a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                
+            </div>
+        </div>
+        <div class="dark-transparent sidebartoggler"></div>
+        <div class="dark-transparent sidebartoggler"></div>
+        </div>
+
+        {% include 'new/includes/partials.html' %}
+        {% include 'new/includes/js.html' %}
+
+    </body>
+</html>

@@ -1,0 +1,120 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad List</title>
+    <meta name="Description" content="Classified Ads | Nova Classified - The best alternative to Craigslist, 
+    optional services only. Advertise today for free.">
+    <link rel="canonical" href="https://novaclassified.me/ad-list" />
+
+    {% include 'includes/css.html' %}
+
+</head>
+<body>
+    
+    <main class="main">
+        
+        <!-- ====================
+        Header 
+        ==================== -->
+
+        {% include 'includes/header.html' %}
+
+        <!-- ====================
+        Header end 
+        ==================== -->
+
+        <!-- ====================
+        Container  
+        ==================== -->
+        <div class="container" id="ad-list">
+
+            <!--
+            <form method="get">
+                <input type="text" name="search" value="{{ search_term }}" placeholder="Buscar por título...">
+                <button type="submit">Buscar</button>
+            </form>
+            -->
+            
+
+
+            
+
+
+
+
+
+
+
+            <!-- ========== Card start ========== -->
+            <div class="card">
+                {% for ad in ad_list %}
+                <div class="card-item">
+                    <div class="card-item-img">
+                        {% if ad.img_src == 'N/A' %}
+                        <img src="{% static 'assets/images/exemple.jpg' %}">
+                        {% else %}
+                        <img src="{{ ad.img_src }}">
+                        {% endif %}
+                    </div>
+                    <div class="card-item-info">
+                        <a href="{% url 'ad-detail' ad.slug %}"><h4>{{ ad.ad_title|truncatechars:35 }}</h4></a>
+                        <div class="location-icon">
+                            <i class='bx bx-map'></i>
+                            <small>{{ ad.location|truncatechars:40 }}</small>
+                        </div>
+                        <a class="card-item-open"><i class='bx bxs-right-top-arrow-circle'></i></a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- ========== Paginator ========== -->
+            <ul class="paginator">
+                {% if ad_list.has_previous %}
+                <li class="page-item">
+                    <a href="?page={{ ad_list.previous_page_number }}&search={{ search_term }}">
+                        <i class='bx bx-arrow-to-left'></i>
+                    </a>
+                </li>
+                {% endif %}
+
+                {% for num_page in ad_list.paginator.page_range %}
+                {% if num_page > ad_list.number and num_page <= ad_list.number|add:3 or num_page == ad_list.number %}
+                {% if ad_list.number == num_page %}
+                <li class="page-item active">
+                    <a href="?page={{ num_page }}&search={{ search_term }}">{{ num_page }}</a>
+                </li>
+                {% else %}
+                <li class="page-item">
+                    <a href="?page={{ num_page }}&search={{ search_term }}">{{ num_page }}</a>
+                </li>
+                {% endif %}
+                {% endif %}
+                {% endfor %}
+
+                {% if ad_list.has_next %}
+                <li class="page-item">
+                    <a class="page-link border-0 rounded-circle text-dark round-32 d-flex align-items-center justify-content-center" href="?page={{ ad_list.next_page_number }}&search={{ search_term }}">
+                        <i class='bx bxs-arrow-to-right'></i>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+
+            {% include 'includes/utils.html' %}
+
+        </div>
+        <!-- ====================
+        Container end  
+        ==================== -->
+        
+    </main>
+
+    {% include 'includes/js.html' %}   
+
+</body>
+</html>

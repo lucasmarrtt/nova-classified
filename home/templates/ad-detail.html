@@ -1,0 +1,81 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ ad_detail.ad_title|truncatechars:60 }} | Nova Classified</title>
+    <meta name="Description" content="Classified Ads | Nova Classified - 
+    The best alternative to Craigslist, Nova Classified only. Advertise today for free.">
+    <link rel="canonical" href="https://novaclassified.me/ad-detail/{{ ad_detail.slug }}" />
+
+    {% include 'includes/css.html' %}
+
+</head>
+<body>
+    
+    <main class="main">
+        
+        <!-- ====================
+        Header 
+        ==================== -->
+
+        {% include 'includes/header.html' %}
+
+        <!-- ====================
+        Header end 
+        ==================== -->
+
+        <!-- ====================
+        Container  
+        ==================== -->
+        <div class="container" id="ad-detail-page">
+
+
+
+
+            <div class="detail-img">
+                <img src="{{ ad_detail.img_src }}">
+            </div>
+
+            <div class="detail-info">
+                <div class="back-icon-ad-detail">
+                    
+                </div>
+                <div class="ad-detail-title">
+                    <div class="ad-title">
+                        <h1>{{ ad_detail.ad_title }}</h1>
+                        <span>
+                            <a href="javascript:history.back()" style="border: none; background: transparent; width: 40px; height: 40px;">
+                                <i class='bx bx-left-arrow-alt' style="color: var(--white-color);  font-size: 32px;"></i>
+                            </a>
+                            <a><i class='bx bxs-phone'></i></a>
+                            <a><i class='bx bxs-envelope' ></i></a>
+                        </span>
+                    </div>
+                </div>
+                <hr>
+                <div class="ad-detail-content">
+                    <p>{{ ad_detail.content|truncatechars:300 }}<p>
+                </div>
+            </div>
+            
+            
+            
+
+
+            
+            {% include 'includes/utils.html' %}                                                                                 
+
+        </div>
+        <!-- ====================
+        Container end  
+        ==================== -->
+        
+    </main>
+
+    {% include 'includes/js.html' %}
+
+</body>
+</html>
