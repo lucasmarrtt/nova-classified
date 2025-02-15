@@ -242,8 +242,10 @@ CELERY_TASK_SERIALIZER = 'json'
 CELERY_TIMEZONE = 'UTC'
 
 
-CELERY_BROKER_URL = 'redis://nova-classified-redis-1:6379/0'  # Usando o nome do container Redis no Docker
-CELERY_RESULT_BACKEND = 'redis://nova-classified-redis-1:6379/0'  # Usando o nome do container Redis no Docker
+# settings.py ou onde você configurar o Celery
+CELERY_BROKER_URL = 'redis://redis:6379/0'
+CELERY_RESULT_BACKEND = 'redis://redis:6379/0'
+
 
 # system/settings.py
 
