@@ -16,7 +16,7 @@ from django.db.models import Q
 BASE_CRAIGSLIST_URL = 'https://newyork.craigslist.org/search/bbb?query={}#search=1~thumb~0~100'
 
 def ad_home(request):
-    ad = Ad.objects.all().order_by('-created')
+    ad = Ad.objects.all().order_by('?')
     #post_titles = []
     ad_details = []
 

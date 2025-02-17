@@ -34,9 +34,9 @@
             <!-- Swiper -->
             <div class="swiper mySwiper">
                 <div class="swiper-wrapper">
-                    <div class="swiper-slide"><img src="{% static 'assets/images/the-best-classified-ad-plataform.png' %}"></div>
-                    <div class="swiper-slide"><img src="{% static 'assets/images/optional-services-classified.png' %}"></div>
-                    <div class="swiper-slide"><img src="{% static 'assets/images/optional-services-ad.png' %}"></div>
+                    <div class="swiper-slide"><img src="{% static 'assets/images/the-best-classified-ad-plataform.png' %}" alt="nova classified"></div>
+                    <div class="swiper-slide"><img src="{% static 'assets/images/optional-services-classified.png' %}" alt="nova classified ad"></div>
+                    <div class="swiper-slide"><img src="{% static 'assets/images/optional-services-ad.png' %}" alt="nova classified new york"></div>
                 </div>
                 <!-- <div class="swiper-pagination"></div> -->
             </div>
@@ -53,39 +53,39 @@
             <div class="swiper myCategorySwiper" id="category-icon">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/cleaning.svg' %}"></a>
+                        <a href=""><img src="{% static 'assets/images/cleaning.svg' %}" alt="classified ad"></a>
                         <small>Cleaning</small>
                     </div>
                     <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/real-estate.svg' %}"></a>
+                        <a href=""><img src="{% static 'assets/images/real-estate.svg' %}" alt="Craigslist ad"></a>
                         <small>Real Estate</small>
                     </div>
                     <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/shipping.svg' %}"></a>
+                        <a href=""><img src="{% static 'assets/images/shipping.svg' %}" alt="craigslist"></a>
                         <small>shipping</small>
                     </div>
                     <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/service.svg' %}"></a>
+                        <a href=""><img src="{% static 'assets/images/service.svg' %}" alt="the best classified ad"></a>
                         <small>Services</small>
                     </div>
                     <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/sale.svg' %}"></a>
+                        <a href=""><img src="{% static 'assets/images/sale.svg' %}" alt="classified plataform"></a>
                         <small>Sale</small>
                     </div>
                     <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/computer.svg' %}"></a>
+                        <a href=""><img src="{% static 'assets/images/computer.svg' %}" alt="classified usa"></a>
                         <small>Computer</small>
                     </div>
                     <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/car.svg' %}"></a>
+                        <a href=""><img src="{% static 'assets/images/car.svg' %}" alt="classified ad los angeles"></a>
                         <small>Car</small>
                     </div>
                     <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/repair.svg' %}"></a>
+                        <a href=""><img src="{% static 'assets/images/repair.svg' %}" alt="nova classified los angeles"></a>
                         <small>Repair</small>
                     </div>
                     <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/fitness.svg' %}"></a>
+                        <a href=""><img src="{% static 'assets/images/fitness.svg' %}" alt="classified ad miami"></a>
                         <small>Fitness</small>
                     </div>
                 </div>   
@@ -107,9 +107,9 @@
                 <div class="card-item">
                     <div class="card-item-img">
                         {% if ad.img_src == 'N/A' %}
-                        <img src="{% static 'assets/images/exemple.jpg' %}">
+                        <img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad chicago">
                         {% else %}
-                        <img src="{{ ad.img_src }}">
+                        <img src="{{ ad.img_src }}" alt="nova classified is best">
                         {% endif %}
                     </div>
                     <div class="card-item-info">

@@ -38,6 +38,7 @@ class UserAd(models.Model):
         ('consulting', 'Consulting Services'),
         ('event_planning', 'Event Planning & Catering'),
         ('healthcare', 'Healthcare Services'),
+        ('jobs', 'Jobs'),
         ('other', 'Other Services'),
     ]
     category = models.CharField(max_length=50, choices=CATEGORY_CHOICES)

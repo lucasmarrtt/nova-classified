@@ -36,20 +36,30 @@
 
 
             <div class="detail-img">
+                <div class="back-icon" id="back-icon-mobile">
+                    <a href="javascript:history.back()">
+                        <i class='bx bx-left-arrow-alt'></i>
+                    </a>
+                </div>
+                {% if ad_detail.img_src == 'N/A' %}
+                <img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad nova classified">
+                {% else %}
                 <img src="{{ ad_detail.img_src }}">
+                {% endif %}
             </div>
 
             <div class="detail-info">
-                <div class="back-icon-ad-detail">
-                    
+                <div class="back-icon" id="back-icon-web">
+                    <a href="javascript:history.back()">
+                        <i class='bx bx-left-arrow-alt'></i>
+                    </a>
                 </div>
                 <div class="ad-detail-title">
                     <div class="ad-title">
+                        
                         <h1>{{ ad_detail.ad_title }}</h1>
                         <span>
-                            <a href="javascript:history.back()" style="border: none; background: transparent; width: 40px; height: 40px;">
-                                <i class='bx bx-left-arrow-alt' style="color: var(--white-color);  font-size: 32px;"></i>
-                            </a>
+                            
                             <a><i class='bx bxs-phone'></i></a>
                             <a><i class='bx bxs-envelope' ></i></a>
                         </span>
@@ -57,8 +67,17 @@
                 </div>
                 <hr>
                 <div class="ad-detail-content">
-                    <p>{{ ad_detail.content|truncatechars:300 }}<p>
+                
+                        <span class="visible-text"></span>
+                        <span class="hidden-text"></span>
+                        <span class="read-more" style="font-weight: 900;">See full description</span>
+                        <span class="read-less" style="display: none; font-weight: 900;">Retract</span>
                 </div>
+                <ul class="detail-info-item">
+                    <li><i class='bx bx-phone-call'></i> <a href="#" target="_blank">983 9384 9384</a></li>
+                    <li><i class='bx bx-map-alt' ></i> <a href="#" target="_blank">New York</a></li>
+                    <li><i class='bx bxs-map' ></i> <a href="#" target="_blank">Manhattan</a></li>
+                </ul>
             </div>
             
             
@@ -76,6 +95,45 @@
     </main>
 
     {% include 'includes/js.html' %}
+
+
+    <!-- Page scripts -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+                let content = `{{ ad_detail.content }}`;  // Aqui entra seu conteúdo do Django
+                let maxLength = 600;
+
+                let visibleText = document.querySelector(".visible-text");
+                let hiddenText = document.querySelector(".hidden-text");
+                let readMore = document.querySelector(".read-more");
+                let readLess = document.querySelector(".read-less");
+
+                if (content.length > maxLength) {
+                    visibleText.textContent = content.substring(0, maxLength) + "...";
+                    hiddenText.textContent = content.substring(maxLength);
+                } else {
+                    visibleText.textContent = content;
+                    readMore.style.display = "none";
+                }
+
+                // Mostrar mais texto
+                readMore.addEventListener("click", function () {
+                    hiddenText.style.display = "inline";
+                    readMore.style.display = "none";
+                    readLess.style.display = "inline";
+                });
+
+                // Recolher texto
+                readLess.addEventListener("click", function () {
+                    hiddenText.style.display = "none";
+                    readMore.style.display = "inline";
+                    readLess.style.display = "none";
+                });
+            });
+    </script>
+     
 
 </body>
 </html>
