@@ -256,6 +256,8 @@ from celery.schedules import crontab
 CELERY_BEAT_SCHEDULE = {
     'delete-expired-ads-every-minute': {
         'task': 'home.tasks.delete_expired_ads',
-        'schedule': 60.0,  # A cada 60 segundos (1 minuto)
+        #'schedule': 60.0,  # A cada 60 segundos (1 minuto)
+        'schedule': 14400.0,  # A cada 14400 segundos (4 horas)
+
     },
 }
