@@ -1,0 +1,8 @@
+[{
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "me.novaclassified.twa",
+      "sha256_cert_fingerprints": ["4A:E3:81:D1:11:49:96:F1:66:C3:0A:12:4A:5D:AE:60:75:B7:85:D2:12:B3:F4:9E:E9:6B:D4:54:FA:81:86:E7"]
+    }
+}]
