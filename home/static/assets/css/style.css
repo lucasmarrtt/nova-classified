@@ -494,9 +494,11 @@ header {
 
 .card-item {
     position: relative;
-    min-height: 232px;
+    min-height: 200px;
     border-radius: 16px;
     margin-bottom: 8px;
+    background: var(--independence-color);
+    padding: 8px;
 }
 
 .card-item-img {

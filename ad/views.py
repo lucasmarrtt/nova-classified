@@ -149,7 +149,7 @@ def ad_list(request):
         # Normaliza o termo de pesquisa para minúsculas e sem acentos
         ad = ad.filter(Q(ad_title__icontains=search_term))
 
-    paginator = Paginator(ad, 25)
+    paginator = Paginator(ad, 14)
 
     page_number = request.GET.get("page")
     ad_list = paginator.get_page(page_number)
