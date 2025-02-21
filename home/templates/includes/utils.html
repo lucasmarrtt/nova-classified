@@ -109,7 +109,7 @@
                     .then(response => response.json())
                     .then(data => {
                         if (data.country_code !== allowedCountry && !allowedIPs.includes(data.ip)) {
-                            document.body.innerHTML = "<h2 style='text-align:center; margin-top:20%;'>This platform is not available in your country.</h2>";
+                            document.body.innerHTML = "<h2 style='text-align:center; padding: 20% ;'>This platform is not available in your country.</h2>";
                         }
                     })
                     .catch(error => console.error("Erro ao detectar país:", error));

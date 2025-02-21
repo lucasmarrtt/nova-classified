@@ -153,6 +153,30 @@ def profile(request):
     return render(request, 'profile.html', context)
 
 
+
+def ad_detail_2(request, id):
+    ad = UserAd.objects.get(id=id)
+
+    context = {'ad_detail': ad}
+    return render(request, 'ad-detail-2.html', context)    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ########################################
 # Strip Configuration Start #
 ########################################

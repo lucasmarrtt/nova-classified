@@ -290,8 +290,11 @@
 
 
        /* ======================================== */
-       /* Image preview */
+       /* ADD NEW AD PAGE 
        /* ======================================== */
+        
+
+       /* ========== Image preview ==========  */
 
        function removeImage(previewId, inputId) {
             const preview = document.getElementById(previewId);
@@ -321,9 +324,9 @@
             }
         }
 
-        /* ======================================== */
-       /* Get zipcode add new ad page */
-       /* ======================================== */
+        
+
+        /* ==========  Get zipcode add new ad page ========== */
 
         function formatZipCode() {
             const zipcodeInput = document.getElementById('zipcode');
