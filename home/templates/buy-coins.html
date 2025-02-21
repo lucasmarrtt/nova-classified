@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprar Coins</title>
+</head>
+<body>
+    <h1>Escolha a quantidade de Coins</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <label for="1_coin">
+            <input type="radio" name="quantity_option" value="1_coin" id="1_coin" required> 1 Coin - $1.50
+        </label><br>
+        <label for="10_coins">
+            <input type="radio" name="quantity_option" value="10_coins" id="10_coins" required> 10 Coins - $10.00
+        </label><br><br>
+        <button type="submit">Comprar</button>
+    </form>
+</body>
+</html>

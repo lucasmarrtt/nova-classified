@@ -10,9 +10,9 @@ from datetime import timedelta
 
 class UserAd(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
-    image_01 = StdImageField('Image', default='exemple.png', upload_to='Ad', variations={'thumb': {'width': 500, 'height': 300, 'crop': True }}) 
-    image_02 = StdImageField('Image', default='exemple.png', upload_to='Ad', variations={'thumb': {'width': 500, 'height': 300, 'crop': True }})
-    image_03 = StdImageField('Image', default='exemple.png', upload_to='Ad', variations={'thumb': {'width': 500, 'height': 300, 'crop': True }})
+    image_01 = StdImageField('Image', default='exemple.png', upload_to='temp', variations={'thumb': {'width': 500, 'height': 300, 'crop': True }}) 
+    image_02 = StdImageField('Image', default='exemple.png', upload_to='temp', variations={'thumb': {'width': 500, 'height': 300, 'crop': True }})
+    image_03 = StdImageField('Image', default='exemple.png', upload_to='temp', variations={'thumb': {'width': 500, 'height': 300, 'crop': True }})
     title = models.CharField(max_length=255)
     CATEGORY_CHOICES = [
         ('cleaning', 'Cleaning Services'),
@@ -58,5 +58,10 @@ class UserAd(models.Model):
         
    
     
+class Coin(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    quantity = models.PositiveIntegerField()
 
+    def __str__(self):
+        return f'{self.user.username} - {self.quantity} Coins'
         

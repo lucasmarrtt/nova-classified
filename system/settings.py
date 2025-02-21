@@ -34,16 +34,16 @@ SECRET_KEY = 'django-insecure-k4okc__5v6knz%ja1ig8=9c7z15imy9#97ck&6h85s%49_k%h!
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True 
 
-ALLOWED_HOSTS = ['*', 'novaclassified.me', 'https://11bc-177-75-62-228.ngrok-free.app']
+ALLOWED_HOSTS = ['*', 'novaclassified.me', 'e087-177-75-56-236.ngrok-free.app']
 
 # Precisa disso se não, não funciona mais 
-CSRF_TRUSTED_ORIGINS = ['https://novaclassified.me', 'https://www.novaclassified.me', 'http://novaclassified.me', 'http://wwww.novaclassified.me', 'http://localhost:8000/']
-#CSRF_TRUSTED_ORIGINS = ['https://11bc-177-75-62-228.ngrok-free.app' ]
+#CSRF_TRUSTED_ORIGINS = ['https://novaclassified.me', 'https://www.novaclassified.me', 'http://novaclassified.me', 'http://wwww.novaclassified.me', 'http://localhost:8000/']
+CSRF_TRUSTED_ORIGINS = ['https://e087-177-75-56-236.ngrok-free.app' ]
 
 # Stripe Settings 
 STRIPE_PUBLIC_KEY = 'pk_test_51MgDrhKbZAbxWmJjEer8A4bRK4TaHcIDXhmjTY4nxkArcZj3XDohTxDK9MYZFNNNDxxGwFJsGcVGZt0vW2uCPNFS00MD2aqJLu'
 STRIPE_SECRET_KEY = 'sk_test_51MgDrhKbZAbxWmJjGT4sAIkwz2kf2jz0hbgnD6dIXEiWh3PRmYq9DY9wf8j7Hjqu0O9wZWIbGMzsi0xYAMH8VKqt00lt7RbuBY'
-STRIPE_WEBHOOK_SECRET = 'we_1PR48IKbZAbxWmJjDcl1pX0p'
+STRIPE_WEBHOOK_SECRET = 'whsec_iVKC6vWOHVohSq26xDGGu9BBSPQnaJrd'
 
 
 STRIPE_API_VERSION = '2020-08-27'

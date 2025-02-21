@@ -49,32 +49,41 @@
                         <label>Title:</label>
                         <input type="text" name="title" class="input" >
                     </div>
-                    
                     <div class="ad-form-item">
                         <label>Category:</label>
                         <select name="category" id="category" class="input">
-                            <option value="auto">Automotive</option>
-                            <option value="business">Business Services</option>
-                            <option value="community">Community</option>
-                            <option value="education">Education</option>
-                            <option value="events">Events</option>
-                            <option value="for_sale">For Sale</option>
-                            <option value="housing">Housing</option>
+                            <option value="cleaning" selected>Cleaning Services</option>
+                            <option value="construction">Construction Services</option>
+                            <option value="delivery">Delivery Services</option>
+                            <option value="landscaping">Landscaping & Gardening</option>
+                            <option value="moving">Moving & Storage</option>
+                            <option value="it_support">IT Support & Services</option>
+                            <option value="personal_training">Personal Training</option>
+                            <option value="photography">Photography & Videography</option>
+                            <option value="plumbing">Plumbing Services</option>
+                            <option value="electrical">Electrical Services</option>
+                            <option value="painting">Painting Services</option>
+                            <option value="tutoring">Tutoring & Education</option>
+                            <option value="automotive">Automotive Services</option>
+                            <option value="beauty">Beauty & Wellness</option>
+                            <option value="legal">Legal Services</option>
+                            <option value="accounting">Accounting & Financial Services</option>
+                            <option value="pet_care">Pet Care Services</option>
+                            <option value="repair">Appliance Repair</option>
+                            <option value="marketing">Marketing & Advertising</option>
+                            <option value="writing">Writing & Translation</option>
+                            <option value="consulting">Consulting Services</option>
+                            <option value="event_planning">Event Planning & Catering</option>
+                            <option value="healthcare">Healthcare Services</option>
                             <option value="jobs">Jobs</option>
-                            <option value="personal">Personal Services</option>
-                            <option value="real_estate">Real Estate</option>
-                            <option value="services">Services</option>
-                            <option value="transportation">Transportation</option>
-                            <option value="pets">Pets</option>
+                            <option value="other">Other Services</option>
                         </select>
                     </div>
-            
                     <input type="hidden" value="cleaning" name="category" >
                     <div class="ad-form-item">
                         <label>Description:</label>
                         <textarea class="textarea" name="description"></textarea>
                     </div>
-                    
                     <div class="ad-form-item afi-img">
                         <label for="img-1">
                             <i class='bx bx-image-add'></i>
@@ -136,6 +145,8 @@
                
                 
             </div>
+
+        
             
 
             {% include 'includes/utils.html' %}

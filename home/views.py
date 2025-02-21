@@ -26,11 +26,14 @@ from django.db.models import Count
 from django.urls import reverse_lazy
 from django.utils import timezone
 from datetime import timedelta
-from .models import UserAd
+from .models import UserAd, Coin
 from .forms import FreeUserAdForm, UserAdForm, RegisterUserForm
 import stripe
 from django.http import HttpResponseRedirect
 import redis
+import logging
+
+logger = logging.getLogger(__name__)
 
 # Send archives for ad
 import os
@@ -163,15 +166,149 @@ def ad_detail_2(request, id):
 
 
 
+@login_required
+def add_new_ad(request):
+    user = request.user
+    coins = Coin.objects.filter(user=user).first()
+
+    if not coins:
+        coins = Coin(user=user, quantity=0)  # Caso o usuário não tenha o modelo de Coin
+        coins.save()
+
+    # Verificar se o usuário já possui um anúncio gratuito
+    has_free_ad = UserAd.objects.filter(user=user, is_paid=False).exists()
+
+    if not has_free_ad:
+        # Permitir criar um anúncio gratuito
+        if request.method == "POST":
+            title = request.POST['title']
+            category = request.POST['category']
+            description = request.POST['description']
+            image_01 = request.FILES.get('image_01')  
+            image_02 = request.FILES.get('image_02')
+            image_03 = request.FILES.get('image_03')
+            zipcode = request.POST['zipcode']
+            state = request.POST['state']
+            city = request.POST['city']
+            phone = request.POST['phone']
+            
+            ad = UserAd(user=user, title=title, category=category, description=description, image_01=image_01, image_02=image_02, image_03=image_03,
+            zipcode=zipcode, state=state, city=city, phone=phone, is_paid=False)
+
+            ad.save()
+            return redirect('profile')
+        return render(request, 'add-new-ad.html')
+
+    # Caso já tenha usado o anúncio gratuito, verificar se ele tem coins suficientes
+    if coins.quantity > 0:
+        # Deduzir 1 coin para criar um anúncio pago
+        if request.method == "POST":
+            title = request.POST['title']
+            category = request.POST['category']
+            description = request.POST['description']
+            image_01 = request.FILES.get('image_01')  
+            image_02 = request.FILES.get('image_02')
+            image_03 = request.FILES.get('image_03')
+            zipcode = request.POST['zipcode']
+            state = request.POST['state']
+            city = request.POST['city']
+            phone = request.POST['phone']
+            
+            ad = UserAd(user=user, title=title, category=category, description=description, image_01=image_01, image_02=image_02, image_03=image_03,
+            zipcode=zipcode, state=state, city=city, phone=phone, is_paid=True)
+
+            ad.save()
+
+            # Deduzir uma coin
+            coins.quantity -= 1
+            coins.save()
+            return redirect('ad_list')
+    else:
+        return render(request, 'add-new-ad.html')
 
 
 
+@login_required
+def buy_coins(request):
+    if request.method == "POST":
+        quantity_option = request.POST.get('quantity_option')
+
+        if quantity_option == '1_coin':
+            quantity = 1
+            total_amount = 150  # Preço de 1 coin (em centavos)
+        elif quantity_option == '10_coins':
+            quantity = 10
+            total_amount = 1000  # Preço de 10 coins (em centavos)
+        else:
+            return redirect('buy_coins')  # Se a opção não for válida, redireciona de volta
+
+        # Criar uma sessão de pagamento no Stripe
+        session = stripe.checkout.Session.create(
+            payment_method_types=['card'],
+            line_items=[{
+                'price_data': {
+                    'currency': 'usd',
+                    'product_data': {
+                        'name': f'{quantity} Coin(s) Purchase',
+                    },
+                    'unit_amount': total_amount,
+                },
+                'quantity': 1,
+            }],
+            mode='payment',
+            success_url=request.build_absolute_uri('/payment-success/') + f'?quantity={quantity}',
+            cancel_url=request.build_absolute_uri('/payment-cancel/'),
+            client_reference_id=request.user.id  # Associar o pagamento ao usuário
+        )
+
+        return redirect(session.url, code=303)
+
+    return render(request, 'buy-coins.html')
 
 
 
+@login_required
+def payment_success(request):
+    return render(request, 'payment-success.html')
 
 
 
+@login_required
+def payment_cancel(request):
+    return render(request, 'payment_cancel.html')
+
+
+@csrf_exempt
+def stripe_webhook(request):
+    payload = request.body
+    sig_header = request.META['HTTP_STRIPE_SIGNATURE']
+    endpoint_secret = settings.STRIPE_WEBHOOK_SECRET
+
+    event = None
+
+    try:
+        event = stripe.Webhook.construct_event(
+            payload, sig_header, endpoint_secret
+        )
+    except ValueError as e:
+        return HttpResponse(status=400)
+    except stripe.error.SignatureVerificationError as e:
+        return HttpResponse(status=400)
+
+    # Processar o evento do Stripe
+    if event['type'] == 'checkout.session.completed':
+        session = event['data']['object']
+        user_id = session['client_reference_id']
+        quantity = session['amount_total'] // 150  # Convertendo valor total para quantidade de coins
+
+        user = User.objects.get(id=user_id)
+        coin, created = Coin.objects.get_or_create(user=user)
+        
+        # Atualiza a quantidade de coins
+        coin.quantity += quantity
+        coin.save()
+
+    return HttpResponse(status=200)
 
 
 
@@ -181,6 +318,8 @@ def ad_detail_2(request, id):
 # Strip Configuration Start #
 ########################################
 
+
+'''
 def add_new_ad(request):
     if request.method == 'POST':
         user = request.user
@@ -345,7 +484,7 @@ def checkout_cancel(request):
     return render(request, 'checkout_cancel.html', {
         'message': 'Pagamento cancelado. Tente novamente.'
     })
-
+'''
 
 ####################
 # Strip Configuration End #
