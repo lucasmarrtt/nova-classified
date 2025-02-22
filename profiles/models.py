@@ -22,7 +22,7 @@ class Profile(models.Model):
 	updated = models.DateTimeField(auto_now=True)
 	created = models.DateTimeField(auto_now_add=True)
 	user = models.OneToOneField(User, on_delete=models.CASCADE, primary_key=True)
-	avatar = StdImageField('Image', default='avatar.png', upload_to='Avatars', variations={'thumb': {'width': 100, 'height': 100, 'crop': True }}) 
+	avatar = StdImageField('Image', default='avatar.png', upload_to='avatars', variations={'thumb': {'width': 100, 'height': 100, 'crop': True }}) 
 	full_name = models.CharField(max_length=255, blank=True)
 	phone = models.CharField('Telefone', max_length=255, default='(000) 000-0000')
 

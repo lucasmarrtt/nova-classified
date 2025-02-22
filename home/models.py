@@ -5,6 +5,10 @@ from django.utils import timezone
 from stdimage import StdImageField
 from django.utils import timezone
 from datetime import timedelta
+from django.db import models
+from django.contrib.auth.models import User
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 
 
 
@@ -64,4 +68,11 @@ class Coin(models.Model):
 
     def __str__(self):
         return f'{self.user.username} - {self.quantity} Coins'
+
+    @classmethod
+    def create_coin_for_user(cls, sender, instance, created, **kwargs):
+        if created:
+            cls.objects.create(user=instance, quantity=0)
+
+post_save.connect(Coin.create_coin_for_user, sender=User)
         

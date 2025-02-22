@@ -31,8 +31,6 @@
         ==================== -->
         <div class="container" id="ad-created-page">
 
-            
-
             <div class="back-icon">
                 <a href="/profile">
                     <i class='bx bx-left-arrow-alt'></i>
@@ -43,40 +41,20 @@
                 <h3>Ads created by you</h3>
             </div>
         
-
-
             <div class="created-ad-list">
-
                 {% for ad in ad_list %}
                 <div class="ad-item {% if ad.is_paid == False %} free {% endif %}">
                     <div class="ad-title">
                         <h5>{{ ad.title }}</h5>
-                        {{ ad.category }}
                     </div>
                     <div class="ad-edit">
                         <i class='bx bx-edit'></i>
                     </div>
                 </div>
                 {% endfor %}
-
-
             </div>
 
-            <h1>anusn</h1>
-
-
-
-
-
-
-
-            
-            
-            
-            
-
-
-            
+    
             {% include 'includes/utils.html' %}                                                                                 
 
         </div>

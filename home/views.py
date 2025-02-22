@@ -151,8 +151,9 @@ def sign_out(request):
 @login_required
 def profile(request):
     ad = UserAd.objects.filter(user=request.user).count()
+    coin = Coin.objects.values_list('quantity', flat=True).last()
 
-    context = {'ad': ad}
+    context = {'ad': ad, 'coin': coin}
     return render(request, 'profile.html', context)
 
 
@@ -172,7 +173,7 @@ def add_new_ad(request):
     coins = Coin.objects.filter(user=user).first()
 
     if not coins:
-        coins = Coin(user=user, quantity=0)  # Caso o usuário não tenha o modelo de Coin
+        coins = Coin(user=user, quantity=0)  # Criar o modelo de Coin se não existir
         coins.save()
 
     # Verificar se o usuário já possui um anúncio gratuito
@@ -192,11 +193,14 @@ def add_new_ad(request):
             city = request.POST['city']
             phone = request.POST['phone']
             
-            ad = UserAd(user=user, title=title, category=category, description=description, image_01=image_01, image_02=image_02, image_03=image_03,
-            zipcode=zipcode, state=state, city=city, phone=phone, is_paid=False)
-
+            ad = UserAd(
+                user=user, title=title, category=category, description=description, 
+                image_01=image_01, image_02=image_02, image_03=image_03,
+                zipcode=zipcode, state=state, city=city, phone=phone, is_paid=False
+            )
             ad.save()
-            return redirect('profile')
+            return redirect('/profile')
+        
         return render(request, 'add-new-ad.html')
 
     # Caso já tenha usado o anúncio gratuito, verificar se ele tem coins suficientes
@@ -214,17 +218,20 @@ def add_new_ad(request):
             city = request.POST['city']
             phone = request.POST['phone']
             
-            ad = UserAd(user=user, title=title, category=category, description=description, image_01=image_01, image_02=image_02, image_03=image_03,
-            zipcode=zipcode, state=state, city=city, phone=phone, is_paid=True)
-
+            ad = UserAd(
+                user=user, title=title, category=category, description=description, 
+                image_01=image_01, image_02=image_02, image_03=image_03,
+                zipcode=zipcode, state=state, city=city, phone=phone, is_paid=True
+            )
             ad.save()
 
             # Deduzir uma coin
             coins.quantity -= 1
             coins.save()
-            return redirect('ad_list')
-    else:
-        return render(request, 'add-new-ad.html')
+            return redirect('/profile')
+    
+    # Se o usuário não tem coins e já usou o anúncio gratuito, mostrar mensagem de erro
+    return render(request, 'add-new-ad.html', {"error": "Você não possui créditos suficientes para criar um novo anúncio."})
 
 
 
@@ -299,7 +306,16 @@ def stripe_webhook(request):
     if event['type'] == 'checkout.session.completed':
         session = event['data']['object']
         user_id = session['client_reference_id']
-        quantity = session['amount_total'] // 150  # Convertendo valor total para quantidade de coins
+        total_amount = session['amount_total']
+
+        # Determinar a quantidade de coins com base no total_amount
+        if total_amount == 150:
+            quantity = 1
+        elif total_amount == 1000:
+            quantity = 10
+        else:
+            # Caso tenha um valor inesperado
+            return HttpResponse(status=400)
 
         user = User.objects.get(id=user_id)
         coin, created = Coin.objects.get_or_create(user=user)
@@ -309,6 +325,7 @@ def stripe_webhook(request):
         coin.save()
 
     return HttpResponse(status=200)
+
 
 
 

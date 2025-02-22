@@ -755,6 +755,20 @@ Detail page
     border-radius: 100%;
 }
 
+.pii-4 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.pii-4 i {
+    font-size: 24px;
+    cursor: pointer;
+    color: #FFD700
+}
+
 .pii-1 i,
 .pii-2 i,
 .pii-3 i {
