@@ -236,7 +236,8 @@
     }
 
     .card-1,
-    .card-2 {
+    .card-2,
+    .card-3 {
         width: 504px;
         height: 128px;
         justify-content: center;

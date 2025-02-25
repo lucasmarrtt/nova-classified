@@ -42,6 +42,11 @@
                 <h3>Create a new ad</h3>
             </div>
 
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% else %}
+
+
             <div class="form-ad">
                 <form method="POST" action="" enctype="multipart/form-data">
                     {% csrf_token %}
@@ -145,6 +150,8 @@
                
                 
             </div>
+
+            {% endif %}
 
         
             

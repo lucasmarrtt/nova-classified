@@ -97,6 +97,12 @@ def index(request):
 	return render(request, 'index.html', context)
 '''
 
+
+
+def pricing(request):
+    return render(request, 'pricing.html')
+
+
 def sign_up(request):
 	if request.user.is_authenticated:
 		return redirect('/')
@@ -166,7 +172,7 @@ def ad_detail_2(request, id):
 
 
 
-
+'''
 @login_required
 def add_new_ad(request):
     user = request.user
@@ -232,7 +238,60 @@ def add_new_ad(request):
     
     # Se o usuário não tem coins e já usou o anúncio gratuito, mostrar mensagem de erro
     return render(request, 'add-new-ad.html', {"error": "Você não possui créditos suficientes para criar um novo anúncio."})
+'''
 
+
+@login_required
+def add_new_ad(request):
+    user = request.user
+    coins = Coin.objects.filter(user=user).first()
+    
+    if not coins:
+        coins = Coin(user=user, quantity=0)
+        coins.save()
+    
+    # Verificar se o usuário já possui um anúncio gratuito ativo
+    has_free_ad = UserAd.objects.filter(user=user, is_paid=False).exists()
+    
+    error_message = None
+    if has_free_ad and coins.quantity == 0:
+        error_message = "You already have a free ad active, buy coins to continue publishing."
+    
+    if request.method == "POST" and not error_message:
+        title = request.POST['title']
+        category = request.POST['category']
+        description = request.POST['description']
+        image_01 = request.FILES.get('image_01')  
+        image_02 = request.FILES.get('image_02')
+        image_03 = request.FILES.get('image_03')
+        zipcode = request.POST['zipcode']
+        state = request.POST['state']
+        city = request.POST['city']
+        phone = request.POST['phone']
+        
+        # Se não houver um anúncio gratuito, criar um gratuito
+        if not has_free_ad:
+            is_paid = False
+        else:
+            # Se já tiver um gratuito, só pode criar pago se tiver coins
+            if coins.quantity > 0:
+                is_paid = True
+                coins.quantity -= 1
+                coins.save()
+            else:
+                error_message = "Você não possui créditos suficientes para criar um novo anúncio."
+                return render(request, 'add-new-ad.html', {"error": error_message})
+        
+        ad = UserAd(
+            user=user, title=title, category=category, description=description, 
+            image_01=image_01, image_02=image_02, image_03=image_03,
+            zipcode=zipcode, state=state, city=city, phone=phone, is_paid=is_paid
+        )
+        ad.save()
+        
+        return redirect('/profile')
+    
+    return render(request, 'add-new-ad.html', {"error": error_message})
 
 
 @login_required

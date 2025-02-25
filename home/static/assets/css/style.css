@@ -755,19 +755,7 @@ Detail page
     border-radius: 100%;
 }
 
-.pii-4 {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-}
 
-.pii-4 i {
-    font-size: 24px;
-    cursor: pointer;
-    color: #FFD700
-}
 
 .pii-1 i,
 .pii-2 i,
@@ -778,7 +766,7 @@ Detail page
 
 .profile-cards {
     display: flex;
-    flex-direction: column;
+    flex-direction: column-reverse;
     gap: 16px;
 
 
@@ -795,6 +783,7 @@ Detail page
     justify-content: center;
     gap: 8px;
     padding: 0 24px;
+    flex: 1;
 }
 
 .card-1:hover{
@@ -814,6 +803,7 @@ Detail page
     gap: 8px;
     padding: 0 24px;
     color: var(--black-color);
+    flex: 1;
 }
 
 
@@ -823,6 +813,31 @@ Detail page
     background: transparent;
     border: 1px solid var(--orange-color);
     color: var(--white-color);
+}
+
+.card-3 {
+    cursor: pointer;
+    border: 1px solid #FFD700;
+    background: transparent;
+    color: var(--independence-color);
+    min-height: 88px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 8px;
+    padding: 0 24px;
+    flex: 1;
+}
+
+.card-3 i {
+    font-size: 40px;
+    color: #FFD700;
+}
+
+.card-3 h4 {
+    font-size: 32px;
+    color: #FFD700;
 }
 
 /* ==================== */
