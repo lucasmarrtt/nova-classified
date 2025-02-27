@@ -586,6 +586,92 @@ header {
 }
 
 
+/* ========================================
+Pricing page 
+======================================== */
+
+#pricing-page {
+    margin-top: 80px;
+}
+
+#pricing-page h1 {
+    margin-bottom: 16px;
+}
+
+#pricing-page p {
+    margin-bottom: 48px;
+}
+
+#pricing-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+#pricing-page form label {
+    border: 1px solid white;
+    min-height: 200px;
+    padding: 16px;
+    border-radius: 16px;
+    position: relative;
+    transition: border-color 0.3s ease;
+    cursor: pointer;
+}
+
+#pricing-page form label:hover {
+   background: var(--independence-color);
+   transition: 0.5s;
+}
+
+#pricing-page form input[type="radio"] {
+    display: none;
+}
+
+/* Quando o radio é selecionado, muda a borda do label */
+#pricing-page form input[type="radio"]:checked + label {
+    border-color: var(--orange-color); /* Bordas vermelhas quando o radio é selecionado */
+    border-width: 2px;
+}
+
+#pricing-page form label h3 {
+    margin-bottom: 16px;
+    color: var(--blue-color);
+}
+
+.item-price {
+    display: flex;
+    position: relative;
+    margin: 32px 0;
+}
+
+.item-price span {
+    color: var(--blue-color);
+    position: absolute;
+    top: 0px;
+}
+
+.item-price h2 {
+    position: absolute;
+    font-size: 48px;
+    left: 16px;
+}
+
+#pricing-page form label button {
+    background: var(--white-color);
+    text-align: center;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 32px;
+    margin-top: 48px;
+    cursor: pointer;
+}
+
+#pricing-page form label button a {
+    color: var(--black-color);
+}
+
+
 
 
 

@@ -1,21 +1,145 @@
+{% load static %}
+
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comprar Coins</title>
+    <title>Pricing - Nova Classified</title>
+    <meta name="Description" content="Pricing - Nova Classified | Check out our affordable plans and choose the best option for advertising. 
+    Each ad costs just 1 Coin. Packages that meet your needs and publish easily.">
+    <link rel="canonical" href="https://novaclassified.me/pricing" />
+
+    {% include 'includes/css.html' %}
+
 </head>
 <body>
-    <h1>Escolha a quantidade de Coins</h1>
-    <form method="POST">
-        {% csrf_token %}
-        <label for="1_coin">
-            <input type="radio" name="quantity_option" value="1_coin" id="1_coin" required> 1 Coin - $1.50
-        </label><br>
-        <label for="10_coins">
-            <input type="radio" name="quantity_option" value="10_coins" id="10_coins" required> 10 Coins - $10.00
-        </label><br><br>
-        <button type="submit">Comprar</button>
-    </form>
+    
+    <main class="main">
+        
+        <!-- ====================
+        Header 
+        ==================== -->
+
+        {% include 'includes/header.html' %}
+
+        <!-- ====================
+        Header end 
+        ==================== -->
+
+        <!-- ====================
+        Container  
+        ==================== -->
+
+
+            <div class="container" id="pricing-page">
+
+                <h1>Plans for you to advertise</h1>
+
+                <p>Each ad you want to publish on our app costs 1 Coin. 
+                   You can choose between different Coins packages depending on your needs. 
+                   The price of each package varies, but each ad will be charged with 1 Coin.</p>
+                
+                <form method="POST" action="{% url 'buy_coins' %}">
+                    {% csrf_token %}
+                    
+                    <!-- Free option -->
+                    <input type="radio" name="quantity_option" value="1_free" id="1_free" required>
+                    <label for="1_free" onclick="toggleButton('free-button')">
+                        <h3>Free</h3>
+                        <p>Get a free ad every month.</p>
+                        <div class="item-price">
+                            <span>$</span><h2>0</h2>
+                        </div>
+                        {% if request.user.is_authenticated %}
+                        <button type="button" id="free-button" disabled><a href="/add-new-ad">Advertise now.</a></button>
+                        {% else %}
+                        <button disabled>You need to log in to advertise.</button>
+                        {% endif %}
+                    </label>
+                
+                    <!-- Basic option -->
+                    <input type="radio" name="quantity_option" value="1_coin" id="1_coin" required>
+                    <label for="1_coin" onclick="toggleButton('basic-button')">
+                        <h3>Basic</h3>
+                        <p>Buy additional coins to advertise for less than 2 dollars</p>
+                        <div class="item-price">
+                            <span>$</span><h2>1.50</h2>
+                        </div>
+                        {% if request.user.is_authenticated %}
+                        <button type="submit" id="basic-button" disabled>Buy now.</button>
+                        {% else %}
+                        <button disabled>You need to log in to advertise.</button>
+                        {% endif %}
+                    </label>
+                
+                    <!-- Special offer option -->
+                    <input type="radio" name="quantity_option" value="10_coins" id="10_coins" required>
+                    <label for="10_coins" onclick="toggleButton('special-button')">
+                        <h3>Special offer</h3>
+                        <p>Buy 10 coins for 10 dollars and get 33% discount.</p>
+                        <div class="item-price">
+                            <span>$</span><h2>10</h2>
+                        </div>
+                        {% if request.user.is_authenticated %}
+                        <button type="submit" id="special-button" disabled>Buy now.</button>
+                        {% else %}
+                        <button disabled>You need to log in to advertise.</button>
+                        {% endif %}
+                    </label>
+                </form>
+                
+                <script>
+                    function toggleButton(selectedButtonId) {
+                        // Desabilita todos os botões
+                        const buttons = document.querySelectorAll('button');
+                        buttons.forEach(button => button.disabled = true);
+                        
+                        // Habilita o botão do item selecionado
+                        const selectedButton = document.getElementById(selectedButtonId);
+                        selectedButton.disabled = false;
+                    }
+                </script>
+                
+                
+                
+                
+
+
+
+
+            </div>
+        
+
+
+
+            
+            {% include 'includes/utils.html' %}                                                                                 
+
+        </div>
+        <!-- ====================
+        Container end  
+        ==================== -->
+        
+    </main>
+
+    {% include 'includes/js.html' %}
+
+
+
+   
+    
+
+
+
+
+
+
+
+  
+     
+     
+
+
 </body>
 </html>

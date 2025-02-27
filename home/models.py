@@ -63,7 +63,7 @@ class UserAd(models.Model):
    
     
 class Coin(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField()
 
     def __str__(self):

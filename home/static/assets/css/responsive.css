@@ -148,6 +148,24 @@
         font-size: 32px;
     }
 
+
+    /* ======================================== */
+    /* Pricing page  */
+    /* ======================================== */
+
+    #pricing-page form {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: row;
+        gap: 24px;
+
+    }
+
+    #pricing-page form label {
+        flex: 1;
+
+    }
+
     
     /* ======================================== */
     /* Detail page  */

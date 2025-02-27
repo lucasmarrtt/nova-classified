@@ -100,7 +100,7 @@ def index(request):
 
 
 def pricing(request):
-    return render(request, 'pricing.html')
+    return render(request, 'buy-coins.html')
 
 
 def sign_up(request):
@@ -157,9 +157,10 @@ def sign_out(request):
 @login_required
 def profile(request):
     ad = UserAd.objects.filter(user=request.user).count()
-    coin = Coin.objects.values_list('quantity', flat=True).last()
+    coin = Coin.objects.get(user=request.user)
+    quantity = coin.quantity 
 
-    context = {'ad': ad, 'coin': coin}
+    context = {'ad': ad, 'coin': quantity}
     return render(request, 'profile.html', context)
 
 
