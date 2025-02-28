@@ -14,6 +14,8 @@ urlpatterns = [
     path('sign-in/', views.sign_in, name='sign-in'),
     path('sign-out/', views.sign_out, name='sign-out'),
     path('profile/', views.profile, name='profle'),
+    path('support/', views.support, name='support'),
+
     path('ad-detail-2/<int:id>/', views.ad_detail_2, name='ad-detail-2'),
     
     path('add-new-ad/', views.add_new_ad, name='add-new-ad'),

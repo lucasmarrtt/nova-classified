@@ -580,6 +580,11 @@ def ad_created(request):
     return render(request, 'ad-created.html', context) 
 
 
+def support(request):
+    return render(request, 'support.html')
+
+
+
 def privacy_policy(request):
 	return render(request, 'privacy-policy.html')
 

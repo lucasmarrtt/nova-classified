@@ -681,10 +681,12 @@ Pricing page
     border-radius: 32px;
     margin-top: 48px;
     cursor: pointer;
+    font-weight: 900;
 }
 
 #pricing-page form label button a {
-    color: var(--blue-color);
+    color: var(--black-color);
+    font-weight: 900;
 }
 
 
@@ -1130,4 +1132,102 @@ label img.img-preview {
 .ad-edit i {
     font-size: 32px;
     cursor: pointer;
+}
+
+
+/* ======================================== */
+/* Support page */
+/* ======================================== */
+
+#support-page {
+    margin-top: 80px;
+}
+
+#support-page h1 {
+    margin-bottom: 16px;
+}
+
+#support-page p {
+    margin-bottom: 48px;
+}
+
+.support-contact {
+    background: var(--independence-color);
+    padding: 16px;
+    margin-bottom: 48px;
+}
+
+.support-contact h3 {
+    margin-bottom: 32px;
+}
+
+.support-email {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 16px;
+}
+
+.spt-icon {
+    background: var(--blue-color);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100%;
+    color: var(--black-color);
+}
+
+.support-error {
+    background: var(--independence-color);
+    padding: 16px;
+}
+
+.support-error form {
+    position: relative;
+}
+
+.support-error h3 {
+    margin-bottom: 32px;
+}
+
+.spt-error-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 32px;
+}
+
+.spt-error-item label {
+    margin-bottom: 8px;
+}
+
+.spt-error-item textarea {
+    background: var(--black-color);
+}
+
+.spt-error-item textarea::placeholder {
+    color: var(--blue-color);
+    opacity: 1;
+    font-family: "Poppins", sans-serif;
+}
+
+.upload-box {
+    background: var(--white-color);
+    border-radius: 50px;
+    width: 50%;
+    outline: none;
+}
+
+::-webkit-file-upload-button {
+    color: red;
+    background: pink;
+    padding: 24px;
+    border-radius: 50px;
+    outline: none;
+}
+
+.spt-error-btn {
+    display: flex;
+    justify-content: end;
 }
