@@ -37,8 +37,8 @@ DEBUG = True
 ALLOWED_HOSTS = ['*', 'novaclassified.me', 'e087-177-75-56-236.ngrok-free.app']
 
 # Precisa disso se não, não funciona mais 
-#CSRF_TRUSTED_ORIGINS = ['https://novaclassified.me', 'https://www.novaclassified.me', 'http://novaclassified.me', 'http://wwww.novaclassified.me', 'http://localhost:8000/']
-CSRF_TRUSTED_ORIGINS = ['https://e087-177-75-56-236.ngrok-free.app' ]
+CSRF_TRUSTED_ORIGINS = ['https://novaclassified.me', 'https://www.novaclassified.me', 'http://novaclassified.me', 'http://wwww.novaclassified.me', 'http://localhost:8000/']
+#CSRF_TRUSTED_ORIGINS = ['https://e087-177-75-56-236.ngrok-free.app' ]
 
 # Stripe Settings 
 STRIPE_PUBLIC_KEY = 'pk_test_51MgDrhKbZAbxWmJjEer8A4bRK4TaHcIDXhmjTY4nxkArcZj3XDohTxDK9MYZFNNNDxxGwFJsGcVGZt0vW2uCPNFS00MD2aqJLu'
