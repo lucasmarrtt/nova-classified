@@ -1,10 +1,216 @@
 {% load static %}
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ ad_detail.title|truncatechars:60 }} | Nova Classified</title>
 
-<h1>Detail 2</h1>
+    <meta name="Description" content="Classified Ads | Nova Classified - 
+    The best alternative to Craigslist, Nova Classified only. Advertise today for free.">
+    <link rel="canonical" href="https://novaclassified.me/ad-detail-2/{{ ad_detail.slug }}" />
 
-<p>{{ ad_detail.title }}</p>
-<img src="{{ ad_detail.image_01.url }}" >
-<img src="{{ ad_detail.image_02.thumb.url }}" >
-<img src="{{ ad_detail.image_03.thumb.url }}" >
-{{ ad_detail.title }}
+    {% include 'includes/css.html' %}
+
+
+    <style>
+
+    .detail-ad-slider {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+    }
+
+    .detail-ad-slider-slide {
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .detail-ad-slider-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    </style>
+
+</head>
+<body>
+    
+    <main class="main">
+        
+        <!-- ====================
+        Header 
+        ==================== -->
+
+        {% include 'includes/header.html' %}
+
+        <!-- ====================
+        Header end 
+        ==================== -->
+
+        <!-- ====================
+        Container  
+        ==================== -->
+        <div class="container" id="ad-detail-page">
+
+
+
+
+            <div class="detail-img">
+
+                
+                <div class="back-icon" id="back-icon-mobile">
+                    <a href="javascript:history.back()">
+                        <i class='bx bx-left-arrow-alt'></i>
+                    </a>
+                </div>
+                <!---
+                {% if ad_detail.img_src == 'N/A' %}
+                <img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad nova classified">
+                {% else %}
+                <img src="{{ ad_detail.img_src }}">
+                {% endif %}
+                   -->
+                <div class="detail-ad-slider swiper">
+                    <div class="swiper-wrapper">
+
+                    {% if ad_detail.image_01 %}
+                        <div class="detail-ad-slider-slide swiper-slide"><img src="{{ ad_detail.image_01.thumb.url }}" alt="classified ad nova classified best ad"></div>
+                    {% else %}
+                        <div class="detail-ad-slider-slide swiper-slide"><img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad nova classified"></div>
+                    {% endif %}
+
+
+                    {% if ad_detail.image_02 %}
+                        <div class="detail-ad-slider-slide swiper-slide"><img src="{{ ad_detail.image_02.thumb.url }}" alt="classified ad nova classified best ad ny"></div>
+                    {% else %}
+                        <div class="detail-ad-slider-slide swiper-slide"><img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad nova classified free"></div>
+                    {% endif %}
+
+                    {% if ad_detail.image_03 %}
+                        <div class="detail-ad-slider-slide swiper-slide"><img src="{{ ad_detail.image_03.thumb.url }}" alt="classified ad for free"></div>
+                    {% else %}
+                        <div class="detail-ad-slider-slide swiper-slide"><img src="{% static 'assets/images/exemple.jpg' %}" alt="free classified"></div>
+                    {% endif %}
+
+                    
+
+                    
+                    </div>
+                    <!-- Navegação do Swiper -->
+                    <div class="detail-ad-slider-button-next swiper-button-next"></div>
+                    <div class="detail-ad-slider-button-prev swiper-button-prev"></div>
+                </div>
+            </div>
+
+            <div class="detail-info">
+                <div class="back-icon" id="back-icon-web">
+                    <a href="javascript:history.back()">
+                        <i class='bx bx-left-arrow-alt'></i>
+                    </a>
+                </div>
+                <div class="ad-detail-title">
+                    <div class="ad-title">
+                        <h1>{{ ad_detail.title }}</h1>
+                        <span>
+                            <a><i class='bx bxs-phone'></i></a>
+                            <a><i class='bx bxs-envelope' ></i></a>
+                        </span>
+                    </div>
+                </div>
+                <hr>
+                <div class="ad-detail-content">
+                    <span class="visible-text"></span>
+                    <span class="hidden-text"></span>
+                    <span class="read-more" style="font-weight: 900;">See full description</span>
+                    <span class="read-less" style="display: none; font-weight: 900;">Retract</span>
+                </div>
+                <ul class="detail-info-item">
+                    <li><i class='bx bx-map-alt' ></i> <a href="#" target="_blank">{{ ad_detail.state }}</a></li>
+                    <li><i class='bx bxs-map' ></i> <a href="#" target="_blank">{{ ad_detail.city }}</a></li>
+                    <li><i class='bx bx-phone-call'></i> <a href="tel:{{ ad_detail.phone }}" target="_blank">{{ ad_detail.phone }}</a></li>
+                </ul>
+            </div>
+            
+            {% include 'includes/utils.html' %}                                                                                 
+
+        </div>
+        <!-- ====================
+        Container end  
+        ==================== -->
+        
+    </main>
+
+    {% include 'includes/js.html' %}
+
+
+
+    
+
+
+    <!-- Page scripts -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+                let content = `{{ ad_detail.description }}`;  // Aqui entra seu conteúdo do Django
+                let maxLength = 600;
+
+                let visibleText = document.querySelector(".visible-text");
+                let hiddenText = document.querySelector(".hidden-text");
+                let readMore = document.querySelector(".read-more");
+                let readLess = document.querySelector(".read-less");
+
+                if (content.length > maxLength) {
+                    visibleText.textContent = content.substring(0, maxLength) + "...";
+                    hiddenText.textContent = content.substring(maxLength);
+                } else {
+                    visibleText.textContent = content;
+                    readMore.style.display = "none";
+                }
+
+                // Mostrar mais texto
+                readMore.addEventListener("click", function () {
+                    hiddenText.style.display = "inline";
+                    readMore.style.display = "none";
+                    readLess.style.display = "inline";
+                });
+
+                // Recolher texto
+                readLess.addEventListener("click", function () {
+                    hiddenText.style.display = "none";
+                    readMore.style.display = "inline";
+                    readLess.style.display = "none";
+                });
+            });
+    </script>
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Inicializando o Swiper
+      var swiper = new Swiper(".detail-ad-slider", {
+        loop: true, // Habilita loop infinito
+        navigation: {
+          nextEl: ".swiper-button-next",  // Botão de próximo
+          prevEl: ".swiper-button-prev",  // Botão de anterior
+        },
+        slidesPerView: 1, // Número de slides visíveis por vez
+        spaceBetween: 10, // Espaçamento entre slides
+        grabCursor: true,  // Adiciona cursor de 'mão' para interatividade
+      });
+    });
+  </script>
+  
+     
+     
+
+
+</body>
+</html>

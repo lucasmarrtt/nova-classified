@@ -165,8 +165,8 @@ def profile(request):
 
 
 
-def ad_detail_2(request, id):
-    ad = UserAd.objects.get(id=id)
+def ad_detail_2(request, slug):
+    ad = UserAd.objects.get(slug=slug)
 
     context = {'ad_detail': ad}
     return render(request, 'ad-detail-2.html', context)    

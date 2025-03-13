@@ -16,7 +16,7 @@ urlpatterns = [
     path('profile/', views.profile, name='profle'),
     path('support/', views.support, name='support'),
 
-    path('ad-detail-2/<int:id>/', views.ad_detail_2, name='ad-detail-2'),
+    path('ad-detail-2/<slug:slug>/', views.ad_detail_2, name='ad-detail-2'),
     
     path('add-new-ad/', views.add_new_ad, name='add-new-ad'),
     path('buy-coins/', views.buy_coins, name='buy_coins'),

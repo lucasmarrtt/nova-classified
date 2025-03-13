@@ -45,7 +45,7 @@
                 {% for ad in ad_list %}
                 <div class="ad-item {% if ad.is_paid == False %} free {% endif %}">
                     <div class="ad-title">
-                        <h5>{{ ad.title }}</h5>
+                        <a href="{% url 'ad-detail-2' ad.slug %}"><h5>{{ ad.title }}</h5></a>
                     </div>
                     <div class="ad-edit">
                         <i class='bx bx-edit'></i>
