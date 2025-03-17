@@ -39,6 +39,9 @@
         window.addEventListener('resize', initializeSwiper);
 
 
+
+       
+
         // Back to top
        const backToTopButton = document.getElementById('backToTop');
 

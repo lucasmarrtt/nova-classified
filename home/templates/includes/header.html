@@ -12,22 +12,24 @@
                 </a>
             </div>
             <div class="input-search">
-                <!-- User get ad in craislist--
+                <!-- User get ad in craislist-->
                 <form method="POST" action="/">
                     {% csrf_token %}
                     <input type="text" autocomplete="off" name="search" value="" placeholder="Search Term...">
                     <button type="button" id="openFilterSearchModal"><i class='bx bx-slider' ></i></button>
                     <button type="submit"><i class='bx bx-search'></i></button>
+                    
+
                 </form>
-                !-- End -->
-                <!-- Filter page get -->
+                <!-- End -->
+                <!-- Filter page get --
                 <form method="GET" action="{% url 'ad-list' %}">
                     {% csrf_token %}
                     <input type="text" name="search" value="{{ search_term }}" placeholder="Search Term...">
                     <button type="button" id="openFilterSearchModal"><i class='bx bx-slider' ></i></button>
                     <button type="submit"><i class='bx bx-search'></i></button>
                 </form>
-                <!-- End -->
+                !-- End -->
             </div>
             <div class="menu">
                 <a href="#" class="menu-icon">
@@ -102,3 +104,11 @@
             </div>
         </div>
         
+
+        
+        <script>
+            document.querySelector('form').addEventListener('submit', function(event) {
+                console.log('Formulário enviado');
+            });
+         </script>
+         

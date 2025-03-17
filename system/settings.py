@@ -137,7 +137,7 @@ WSGI_APPLICATION = 'system.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/3.2/ref/settings/#databases
 
-
+'''
 
 DATABASES = {
     'default': {
@@ -153,11 +153,11 @@ import dj_database_url
 
 DATABASES = {
     'default': dj_database_url.config(
-        default='postgres://avnadmin:AVNS_mVhO0CRfKLVvqGYRl4h@nova-classified-lucasschnneider009-5267.e.aivencloud.com:15492/defaultdb?sslmode=require'
+        default='postgres://avnadmin:AVNS_BZv2xommXM-Adc2rZmv@nova-classified-lucasschnneider009-5267.i.aivencloud.com:15492/defaultdb?sslmode=require'
     )
 }
 
-'''
+
 
 # Password validation
 # https://docs.djangoproject.com/en/3.2/ref/settings/#auth-password-validators

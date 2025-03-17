@@ -9,6 +9,8 @@ from stdimage.models import StdImageField
 import random
 import shortuuid
 from django.utils.text import slugify
+from PIL import Image
+import io
 
 
 def generate_unique_numeric_identifier(length=8):
@@ -18,26 +20,36 @@ def generate_unique_numeric_identifier(length=8):
             return identifier
 
 
+def resize_image(image_field, max_width=800, max_height=600, quality=80):
+    with Image.open(image_field) as img:
+        if img.width > max_width or img.height > max_height:
+            output_size = (max_width, max_height)
+            img.thumbnail(output_size, Image.ANTIALIAS)
+        output = io.BytesIO()
+        img.save(output, format=img.format, quality=quality, optimize=True)
+        image_field.file = output
+
+
 class UserAd(models.Model):
     unique_object_identifier = models.CharField(max_length=15, default=generate_unique_numeric_identifier, editable=False, unique=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     image_01 = StdImageField(
-        'Image', 
+        'Image',
         upload_to='ad',
         variations={'thumb': {'width': 500, 'height': 300, 'crop': True}},
         null=True, blank=True
     )
     image_02 = StdImageField(
-        'Image', 
+        'Image',
         upload_to='ad',
         variations={'thumb': {'width': 500, 'height': 300, 'crop': True}},
         null=True, blank=True
     )
     image_03 = StdImageField(
-        'Image', 
+        'Image',
         upload_to='ad',
         variations={'thumb': {'width': 500, 'height': 300, 'crop': True}},
-        null=True, blank=True  
+        null=True, blank=True
     )
     title = models.CharField(max_length=255)
     slug = models.SlugField(max_length=255, unique=True, null=True, blank=True)
@@ -77,31 +89,24 @@ class UserAd(models.Model):
     is_paid = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     expires_at = models.DateTimeField(editable=True)
-    
-    '''
-    def save(self, *args, **kwargs):
-        if not self.expires_at:
-            self.expires_at = timezone.now() + timedelta(days=30)
-        super().save(*args, **kwargs)
-
-    def save(self, *args, **kwargs):
-        value = f'{self.title}, {self.unique_object_identifier}' 
-        self.slug = slugify(value, allow_unicode=False)
-        super().save(*args, **kwargs)     
-    '''
 
     def save(self, *args, **kwargs):
         if not self.expires_at:
             self.expires_at = timezone.now() + timedelta(days=30)
 
-        value = f'{self.title}, {self.unique_object_identifier}' 
+        value = f'{self.title}, {self.unique_object_identifier}'
         self.slug = slugify(value, allow_unicode=False)
-        
+
+        if self.image_01:
+            resize_image(self.image_01)
+        if self.image_02:
+            resize_image(self.image_02)
+        if self.image_03:
+            resize_image(self.image_03)
+
         super().save(*args, **kwargs)
-    
-        
-   
-    
+
+
 class Coin(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField()
@@ -115,4 +120,3 @@ class Coin(models.Model):
             cls.objects.create(user=instance, quantity=0)
 
 post_save.connect(Coin.create_coin_for_user, sender=User)
-        

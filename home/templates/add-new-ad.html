@@ -92,19 +92,19 @@
                     <div class="ad-form-item afi-img">
                         <label for="img-1">
                             <i class='bx bx-image-add'></i>
-                            <input type="file" name="image_01" id="img-1" accept="image/*" onchange="previewImage(event, 'preview-1', 'remove-1')">
+                            <input type="file" name="image_01" id="img-1" accept="image/*" onchange="previewImage(event, 'preview-1', 'remove-1'), validateImageSize(this)">
                             <img id="preview-1" class="img-preview" />
                             <button type="button" class="remove-preview" id="remove-1" onclick="removeImage('preview-1', 'img-1')">&times;</button>
                         </label>
                         <label for="img-2">
                             <i class='bx bx-image-add'></i>
-                            <input type="file" name="image_02" id="img-2" accept="image/*" onchange="previewImage(event, 'preview-2', 'remove-2')">
+                            <input type="file" name="image_02" id="img-2" accept="image/*" onchange="previewImage(event, 'preview-2', 'remove-2'), validateImageSize(this)">
                             <img id="preview-2" class="img-preview" />
                             <button type="button" class="remove-preview" id="remove-2" onclick="removeImage('preview-2', 'img-2')">&times;</button>
                         </label>
                         <label for="img-3">
                             <i class='bx bx-image-add'></i>
-                            <input type="file" name="image_03" id="img-3" accept="image/*" onchange="previewImage(event, 'preview-3', 'remove-3')">
+                            <input type="file" name="image_03" id="img-3" accept="image/*" onchange="previewImage(event, 'preview-3', 'remove-3'), validateImageSize(this)">
                             <img id="preview-3" class="img-preview" />
                             <button type="button" class="remove-preview" id="remove-3" onclick="removeImage('preview-3', 'img-3')">&times;</button>
                         </label>
@@ -166,6 +166,25 @@
     </main>
 
     {% include 'includes/js.html' %}
+
+    <script>
+
+        // Não aceita imagens maiores de 5 MB
+        function validateImageSize(input) {
+            const files = input.files;
+            const maxSizeInBytes = 5 * 1024 * 1024; // 5 MB em bytes
+
+            for (let i = 0; i < files.length; i++) {
+                if (files[i].size > maxSizeInBytes) {
+                    alert("A imagem " + files[i].name + " é muito grande. Por favor, selecione uma imagem menor que 5 MB.");
+                    input.value = ""; // Limpar o campo de upload
+                    return false;
+                }
+            }
+
+            return true;
+        }
+    </script>
    
 </body>
 </html>

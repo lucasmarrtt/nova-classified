@@ -12,22 +12,31 @@ from django.db.models import Q
 
 # Create your views here.
 
-#BASE_CRAIGSLIST_URL = 'https://losangeles.craigslist.org/search/sss?query={}#search=1~list~0~100'
 BASE_CRAIGSLIST_URL = 'https://newyork.craigslist.org/search/bbb?query={}#search=1~thumb~0~100'
 
 def ad_home(request):
     ad = Ad.objects.all().order_by('?')
-    #post_titles = []
+
     ad_details = []
 
     if request.method == 'POST':
+
+
+
         search = request.POST.get('search')
         location = request.POST.get('location')
         final_url = BASE_CRAIGSLIST_URL.format(quote_plus(search))
+
         
         headers = {
-            'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36'  # Substitua pelo User-Agent apropriado
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+            'Referer': 'https://www.craigslist.org/',
+            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8',
+            'Accept-Language': 'en-US,en;q=0.9',
+            'Accept-Encoding': 'gzip, deflate, br',
+            'Connection': 'keep-alive',
         }
+
         
         response = requests.get(final_url, headers=headers)
         data = response.text
@@ -116,6 +125,9 @@ def ad_home(request):
     paginator = Paginator(ad, 10)   
     page_number = request.GET.get("page")
     ad = paginator.get_page(page_number)
+
+
+
 
     context = {
         'ad_list': ad,
