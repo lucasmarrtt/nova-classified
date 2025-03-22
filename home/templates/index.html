@@ -116,7 +116,7 @@
                 {% for ad in ad_list %}
                 <div class="card-item">
                     <div class="card-item-img">
-                        {% if ad.img_src == 'N/A' %}
+                        {% if ad.img_src == 'No image' %}
                         <img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad chicago">
                         {% else %}
                         <img src="{{ ad.img_src }}" alt="nova classified is best">

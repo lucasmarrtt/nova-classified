@@ -1,16 +1,14 @@
-from django.shortcuts import render
-from . models import Ad
-from django.core.paginator import Paginator
 import requests
-from urllib.parse import quote_plus
 from bs4 import BeautifulSoup
+from urllib.parse import quote_plus
+from django.core.paginator import Paginator
+from django.shortcuts import render
+from .models import Ad
+import logging
+from requests.exceptions import RequestException
 import re
-from django.http import HttpResponseNotFound
-from django.db.models import Q
+import time
 
-
-
-# Create your views here.
 
 BASE_CRAIGSLIST_URL = 'https://newyork.craigslist.org/search/bbb?query={}#search=1~thumb~0~100'
 
@@ -20,22 +18,22 @@ def ad_home(request):
     ad_details = []
 
     if request.method == 'POST':
-
-
-
         search = request.POST.get('search')
         location = request.POST.get('location')
         final_url = BASE_CRAIGSLIST_URL.format(quote_plus(search))
 
         
         headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
-            'Referer': 'https://www.craigslist.org/',
-            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8',
-            'Accept-Language': 'en-US,en;q=0.9',
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.5615.49 Safari/537.36',
+            'Referer': 'https://www.example.com/',  # Atualizei o referer para um exemplo genérico
+            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',  # Incluído 'image/avif' para maior variedade
+            'Accept-Language': 'en-US,en;q=0.8,pt-BR;q=0.6',  # Adicionado 'pt-BR' para simular um usuário de língua portuguesa
             'Accept-Encoding': 'gzip, deflate, br',
             'Connection': 'keep-alive',
+            'Cache-Control': 'max-age=0',  # Adicionado para simular navegação normal
+            'Upgrade-Insecure-Requests': '1'  # Comum em tráfego de navegadores modernos
         }
+
 
         
         response = requests.get(final_url, headers=headers)
@@ -126,16 +124,12 @@ def ad_home(request):
     page_number = request.GET.get("page")
     ad = paginator.get_page(page_number)
 
-
-
-
     context = {
         'ad_list': ad,
         #'post_titles': post_titles,  # Passa os títulos dos anúncios para o contexto
         'ad_details': ad_details
     }
     return render(request, 'index.html', context)
-
 
 
 def ad_detail(request, slug):
