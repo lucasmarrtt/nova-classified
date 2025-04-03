@@ -222,18 +222,17 @@ GOOGLE_API_KEY = 'AIzaSyDWrz3RYeAkLb3rEy5QYm7loxpZqB3qY98'
 
 
 
-''' S3 AWS Config 
+''' S3 AWS Config '''
 
 DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
-
-
-AWS_ACCESS_KEY_ID = 'AKIAURSJZIV6WNBWGM5P'
-AWS_SECRET_ACCESS_KEY = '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'
-AWS_STORAGE_BUCKET_NAME = 'optional-bucket'
+AWS_ACCESS_KEY_ID = 'AKIAQEIP3CMYJLBZNK5K'
+AWS_SECRET_ACCESS_KEY = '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'
+AWS_STORAGE_BUCKET_NAME = 'nova-classified-s3-bucket'
+AWS_S3_FILE_OVERWRITE = False
 AWS_QUERYSTRING_AUTH = False
 
 
-'''
+
 
 
 # Celery 
