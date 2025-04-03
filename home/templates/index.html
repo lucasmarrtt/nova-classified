@@ -98,6 +98,83 @@
 
 
 
+            <div class="text-description-one separator">
+                <span >
+                    <i class='bx bxs-star' ></i>
+                    <h5>featured ads</h5>
+                </span>
+            </div>
+
+
+
+
+
+           <div class="user-ad-slider">
+                
+                {% for user_ad in user_ad_list %}
+                <a href="{% url 'ad-detail-2' user_ad.slug %}">
+                <div class="uas-item">
+                    
+                    <div class="uas-i-img">
+                        {% if user_ad.image_01 %}
+                        <img src="{{ user_ad.image_01.thumb.url }}">
+                        {% else %}
+                        <img src="{% static 'assets/images/exemple.jpg' %}">
+                        {% endif %}
+                    </div>
+                    <div class="uas-i-description">
+                        <h5>{{ user_ad.title|truncatechars:40 }}</h5>
+                        <div class="uas-i-d-icon">
+                            <div class="icon-item">
+                                <i class='bx bxs-map' ></i>
+                                {{ user_ad.city|truncatechars:20 }}
+                            </div>
+                            <div class="icon-item">
+                                <i class='bx bxs-category' ></i>
+                                {{ user_ad.category|truncatechars:20 }}
+                            </div>
+                            <div class="icon-item">
+                                <i class='bx bxs-phone' ></i>
+                                {{ user_ad.phone|truncatechars:20 }}
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                </a>
+                {% endfor %}
+
+                <div class="uas-item">
+                    <div class="uas-i-img">
+                        <img src="https://via.placeholder.com/80">
+                    </div>
+                    <div class="uas-i-description">
+                        <h5>Another Item</h5>
+                    </div>
+                </div>
+                <div class="uas-item">
+                    <div class="uas-i-img">
+                        <img src="https://via.placeholder.com/80">
+                    </div>
+                    <div class="uas-i-description">
+                        <h5>Last Item</h5>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+           <div class="text-description-one">
+                <span >
+                    <i class='bx bxs-hot'></i>
+                    <h5>Featured Ads</h5>
+                </span>
+            </div>
+
+
             
 
 

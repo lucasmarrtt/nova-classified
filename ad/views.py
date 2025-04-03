@@ -8,12 +8,14 @@ import logging
 from requests.exceptions import RequestException
 import re
 import time
+from home . models import UserAd
 
 
 BASE_CRAIGSLIST_URL = 'https://newyork.craigslist.org/search/bbb?query={}#search=1~thumb~0~100'
 
 def ad_home(request):
     ad = Ad.objects.all().order_by('?')
+    user_ad = UserAd.objects.all().order_by('?')
 
     ad_details = []
 
@@ -126,6 +128,7 @@ def ad_home(request):
 
     context = {
         'ad_list': ad,
+        'user_ad_list': user_ad,
         #'post_titles': post_titles,  # Passa os títulos dos anúncios para o contexto
         'ad_details': ad_details
     }

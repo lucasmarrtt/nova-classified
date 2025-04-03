@@ -149,6 +149,16 @@
     }
 
 
+    .slider-item {
+        flex: 0 0 22%; /* Exibe 4 itens */
+        margin-right: 20px; /* Ajuste de margem para a tela maior */
+    }
+
+    .slider-item:last-child {
+        margin-right: 0;
+    }
+
+
     /* ======================================== */
     /* Pricing page  */
     /* ======================================== */
