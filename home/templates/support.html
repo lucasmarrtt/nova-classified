@@ -71,9 +71,14 @@
                         <label>Describe the problem:</label>
                         <textarea class="textarea" name="description" placeholder="Describe the problem in detail. When and how it happened."></textarea>
                     </div>
-                    <div class="spt-error-item">
+
+                    <div class="spt-error-item" id="upload-image">
                         <label>Send screenshot:</label>
-                        <input type="file" class="upload-box">
+                        <input type="file" class="upload-box" accept="image/*" id="image-upload">
+                        <div class="progress-container" style="display: none; margin-top: 16px">
+                            <div class="progress-bar" id="progress-bar"></div>
+                        </div>
+                        <small id="error-message" style="color: orange; display: none; margin-top: 16px;"></small>
                     </div>
 
                     <div class="spt-error-btn">
@@ -103,6 +108,85 @@
     </main>
 
     {% include 'includes/js.html' %}   
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const imageUpload = document.getElementById('image-upload');
+            const progressBar = document.getElementById('progress-bar');
+            const progressContainer = document.querySelector('.progress-container');
+            const errorMessage = document.getElementById('error-message');
+            const maxSizeMB = 5; // Limite de 5 MB
+            const maxSizeBytes = maxSizeMB * 1024 * 1024; // Converte para bytes
+
+            console.log('Script carregado. Elementos encontrados:', {
+                imageUpload: !!imageUpload,
+                progressBar: !!progressBar,
+                progressContainer: !!progressContainer,
+                errorMessage: !!errorMessage
+            });
+
+            if (!imageUpload || !progressBar || !progressContainer || !errorMessage) {
+                console.error('Um ou mais elementos não foram encontrados!');
+                return;
+            }
+
+            imageUpload.addEventListener('change', function(event) {
+                const file = event.target.files[0];
+                console.log('Arquivo selecionado:', file);
+
+                // Reseta o estado inicial
+                errorMessage.style.display = 'none';
+                progressBar.style.width = '0%';
+                progressContainer.style.display = 'none';
+
+                if (!file) {
+                    console.log('Nenhum arquivo selecionado.');
+                    return;
+                }
+
+                // Verifica se é uma imagem
+                if (!file.type.startsWith('image/')) {
+                    console.log('Arquivo não é uma imagem:', file.type);
+                    errorMessage.textContent = 'Por favor, selecione uma imagem válida.';
+                    errorMessage.style.display = 'block';
+                    imageUpload.value = '';
+                    return;
+                }
+
+                // Verifica o tamanho
+                console.log('Tamanho do arquivo:', file.size, 'bytes');
+                if (file.size > maxSizeBytes) {
+                    console.log('You can only upload images up to 5 MB, please consider a smaller image.');
+                    errorMessage.textContent = `This image is too big, try a smaller one. ${maxSizeMB} MB.`;
+                    errorMessage.style.display = 'block';
+                    imageUpload.value = '';
+                    return;
+                }
+
+                // Exibe e anima a barra de progresso
+                console.log('Iniciando carregamento da imagem...');
+                progressContainer.style.display = 'block';
+                simulateUpload(progressBar);
+            });
+
+            function simulateUpload(progressBar) {
+                let progress = 0;
+                console.log('Simulando upload...');
+                const interval = setInterval(() => {
+                    progress += 10;
+                    progressBar.style.width = `${progress}%`;
+                    console.log('Progresso:', progress, '%');
+
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        console.log('Carregamento concluído. Barra mantida visível.');
+                        progressBar.style.backgroundColor = '#4caf50'; // Mantém a cor
+                    }
+                }, 100); // 100ms por passo
+            }
+        });
+    </script>
 
 </body>
 </html>
