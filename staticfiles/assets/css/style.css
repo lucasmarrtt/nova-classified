@@ -632,7 +632,7 @@ header {
     position: relative;
     height: 144px;
     width: 300px;
-    border: 1px solid var(--white-color);
+    background: var(--orange-color);
     display: flex;
     border-radius: 8px;
     gap: 8px;
