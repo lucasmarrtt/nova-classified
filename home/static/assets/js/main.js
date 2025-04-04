@@ -45,6 +45,7 @@
 
         // ========== Slider pure js ========== //
         // Teve um erro ao abrir o menu em outras paginas fique atento a essa função 
+        
         const slider = document.querySelector('.user-ad-slider');
 
         if (slider) { // Verifica se o elemento existe antes de adicionar eventos
@@ -74,6 +75,7 @@
                 slider.scrollLeft = scrollLeft - walk;
             });
         }
+
 
 
 

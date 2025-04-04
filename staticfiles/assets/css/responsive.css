@@ -148,6 +148,34 @@
         font-size: 32px;
     }
 
+
+    .slider-item {
+        flex: 0 0 22%; /* Exibe 4 itens */
+        margin-right: 20px; /* Ajuste de margem para a tela maior */
+    }
+
+    .slider-item:last-child {
+        margin-right: 0;
+    }
+
+
+    /* ======================================== */
+    /* Pricing page  */
+    /* ======================================== */
+
+    #pricing-page form {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: row;
+        gap: 24px;
+
+    }
+
+    #pricing-page form label {
+        flex: 1;
+
+    }
+
     
     /* ======================================== */
     /* Detail page  */
@@ -236,7 +264,8 @@
     }
 
     .card-1,
-    .card-2 {
+    .card-2,
+    .card-3 {
         width: 504px;
         height: 128px;
         justify-content: center;

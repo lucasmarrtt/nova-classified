@@ -110,43 +110,43 @@
 
 
            <div class="user-ad-slider">
+                 
+                 {% for user_ad in user_ad_list %}
+                 <a href="{% url 'ad-detail-2' user_ad.slug %}">
+                 <div class="uas-item">
+                     
+                     <div class="uas-i-img">
+                         {% if user_ad.image_01 %}
+                         <img src="{{ user_ad.image_01.thumb.url }}">
+                         {% else %}
+                         <img src="{% static 'assets/images/exemple.jpg' %}">
+                         {% endif %}
+                     </div>
+                     <div class="uas-i-description">
+                         <h5>{{ user_ad.title|truncatechars:40 }}</h5>
+                         <div class="uas-i-d-icon">
+                             <div class="icon-item">
+                                 <i class='bx bxs-map' ></i>
+                                 {{ user_ad.city|truncatechars:20 }}
+                             </div>
+                             <div class="icon-item">
+                                 <i class='bx bxs-category' ></i>
+                                 {{ user_ad.category|truncatechars:20 }}
+                             </div>
+                             <div class="icon-item">
+                                 <i class='bx bxs-phone' ></i>
+                                 {{ user_ad.phone|truncatechars:20 }}
+                             </div>
+                         </div>
+ 
+                     </div>
+                 </div>
+                 </a>
+                 {% endfor %}
+ 
                 
-                {% for user_ad in user_ad_list %}
-                <a href="{% url 'ad-detail-2' user_ad.slug %}">
-                <div class="uas-item">
-                    
-                    <div class="uas-i-img">
-                        {% if user_ad.image_01 %}
-                        <img src="{{ user_ad.image_01.thumb.url }}">
-                        {% else %}
-                        <img src="{% static 'assets/images/exemple.jpg' %}">
-                        {% endif %}
-                    </div>
-                    <div class="uas-i-description">
-                        <h5>{{ user_ad.title|truncatechars:40 }}</h5>
-                        <div class="uas-i-d-icon">
-                            <div class="icon-item">
-                                <i class='bx bxs-map' ></i>
-                                {{ user_ad.city|truncatechars:20 }}
-                            </div>
-                            <div class="icon-item">
-                                <i class='bx bxs-category' ></i>
-                                {{ user_ad.category|truncatechars:20 }}
-                            </div>
-                            <div class="icon-item">
-                                <i class='bx bxs-phone' ></i>
-                                {{ user_ad.phone|truncatechars:20 }}
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-                </a>
-                {% endfor %}
-
-              
-            
-            </div>
+             
+             </div>
 
 
 

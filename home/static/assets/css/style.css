@@ -617,6 +617,7 @@ header {
 /* ===== Slider item user ad ===== */
 
 .user-ad-slider {
+    
     display: flex;
     gap: 16px;
     overflow-x: scroll;
@@ -669,6 +670,8 @@ header {
     content: '';
     flex: 0 0 32px; /* Espaço para mostrar parte do próximo bloco */
 }
+
+
 
 
 /* ========================================

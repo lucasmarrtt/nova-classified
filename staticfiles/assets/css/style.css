@@ -25,6 +25,12 @@
     --independence-color: #465670;
     --blue-color: #49beff;
     --orange-color: #FFB140;
+
+    --space-1: 16px;
+    --space-2: 24px;
+    --space-3: 32px;
+    --space-5: 48px;
+    --space-8: 80px;
 }
 
 .active {
@@ -387,7 +393,23 @@ header {
 }
 /* ===== Header end ===== */
 
+/* =================================== */
+/* Index Page */
+/* ===================================== */
 
+.title-page h1 {
+    color: transparent; /* Torna o texto invisível */
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0); /* Remove qualquer sombra que possa fazer o texto aparecer */
+    background: transparent; /* Garante que o fundo também seja invisível */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
 
 /* ====== Swiper ====== */
 .swiper {
@@ -461,7 +483,12 @@ header {
     margin-top: 8px;
 }
 
+.separator {
+    margin-bottom: 32px;
+}
+
 /* Estilos do Novo Slider de Categorias */
+
 
 .myCategorySwiper .swiper-slide {
     width: 80%;
@@ -494,9 +521,11 @@ header {
 
 .card-item {
     position: relative;
-    min-height: 232px;
+    min-height: 200px;
     border-radius: 16px;
     margin-bottom: 8px;
+    background: var(--independence-color);
+    padding: 8px;
 }
 
 .card-item-img {
@@ -581,6 +610,155 @@ header {
 
 .page-item.active a i{
     color: red;
+}
+
+
+
+/* ===== Slider item user ad ===== */
+
+.user-ad-slider {
+    
+    display: flex;
+    gap: 16px;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    padding: 16px;
+    margin-bottom: var(--space-5);
+}
+
+.uas-item {
+    scroll-snap-align: start;
+    padding: 16px;
+    position: relative;
+    height: 144px;
+    width: 300px;
+    border: 1px solid var(--white-color);
+    display: flex;
+    border-radius: 8px;
+    gap: 8px;
+    flex-shrink: 0;
+    color: var(--black-color);
+}
+
+.uas-i-img {
+    position: relative;
+    width: 112px;
+}
+
+.uas-i-img img {
+    object-fit: cover;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+}
+
+.uas-i-description {
+    flex: 1;
+}
+
+.uas-i-description h5 {
+    margin-bottom: var(--space-1);
+}
+
+
+.user-ad-slider::-webkit-scrollbar {
+    display: none; /* Oculta a barra de rolagem */
+}
+
+.user-ad-slider:after {
+    content: '';
+    flex: 0 0 32px; /* Espaço para mostrar parte do próximo bloco */
+}
+
+
+
+
+/* ========================================
+Pricing page 
+======================================== */
+
+#pricing-page {
+    margin-top: 80px;
+}
+
+#pricing-page h1 {
+    margin-bottom: 16px;
+}
+
+#pricing-page p {
+    margin-bottom: 48px;
+}
+
+#pricing-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+#pricing-page form label {
+    border: 1px solid white;
+    min-height: 200px;
+    padding: 16px;
+    border-radius: 16px;
+    position: relative;
+    transition: border-color 0.3s ease;
+    cursor: pointer;
+}
+
+#pricing-page form label:hover {
+   background: var(--independence-color);
+   transition: 0.5s;
+}
+
+#pricing-page form input[type="radio"] {
+    display: none;
+}
+
+/* Quando o radio é selecionado, muda a borda do label */
+#pricing-page form input[type="radio"]:checked + label {
+    border-color: var(--orange-color); /* Bordas vermelhas quando o radio é selecionado */
+    border-width: 2px;
+}
+
+#pricing-page form label h3 {
+    margin-bottom: 16px;
+    color: var(--blue-color);
+}
+
+.item-price {
+    display: flex;
+    position: relative;
+    margin: 32px 0;
+}
+
+.item-price span {
+    color: var(--blue-color);
+    position: absolute;
+    top: 0px;
+}
+
+.item-price h2 {
+    position: absolute;
+    font-size: 48px;
+    left: 16px;
+}
+
+#pricing-page form label button {
+    background: var(--white-color);
+    text-align: center;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 32px;
+    margin-top: 48px;
+    cursor: pointer;
+    font-weight: 900;
+}
+
+#pricing-page form label button a {
+    color: var(--black-color);
+    font-weight: 900;
 }
 
 
@@ -753,6 +931,8 @@ Detail page
     border-radius: 100%;
 }
 
+
+
 .pii-1 i,
 .pii-2 i,
 .pii-3 i {
@@ -762,7 +942,7 @@ Detail page
 
 .profile-cards {
     display: flex;
-    flex-direction: column;
+    flex-direction: column-reverse;
     gap: 16px;
 
 
@@ -779,6 +959,7 @@ Detail page
     justify-content: center;
     gap: 8px;
     padding: 0 24px;
+    flex: 1;
 }
 
 .card-1:hover{
@@ -798,6 +979,7 @@ Detail page
     gap: 8px;
     padding: 0 24px;
     color: var(--black-color);
+    flex: 1;
 }
 
 
@@ -807,6 +989,31 @@ Detail page
     background: transparent;
     border: 1px solid var(--orange-color);
     color: var(--white-color);
+}
+
+.card-3 {
+    cursor: pointer;
+    border: 1px solid #FFD700;
+    background: transparent;
+    color: var(--independence-color);
+    min-height: 88px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 8px;
+    padding: 0 24px;
+    flex: 1;
+}
+
+.card-3 i {
+    font-size: 40px;
+    color: #FFD700;
+}
+
+.card-3 h4 {
+    font-size: 32px;
+    color: #FFD700;
 }
 
 /* ==================== */
@@ -997,4 +1204,119 @@ label img.img-preview {
 .ad-edit i {
     font-size: 32px;
     cursor: pointer;
+}
+
+
+/* ======================================== */
+/* Support page */
+/* ======================================== */
+
+#support-page {
+    margin-top: 80px;
+}
+
+#support-page h1 {
+    margin-bottom: 16px;
+}
+
+#support-page p {
+    margin-bottom: 48px;
+}
+
+.support-contact {
+    background: var(--independence-color);
+    padding: 16px;
+    margin-bottom: 48px;
+}
+
+.support-contact h3 {
+    margin-bottom: 32px;
+}
+
+.support-email {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 16px;
+}
+
+.spt-icon {
+    background: var(--blue-color);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100%;
+    color: var(--black-color);
+}
+
+.support-error {
+    background: var(--independence-color);
+    padding: 16px;
+}
+
+.support-error form {
+    position: relative;
+}
+
+.support-error h3 {
+    margin-bottom: 32px;
+}
+
+.spt-error-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 32px;
+}
+
+.spt-error-item label {
+    margin-bottom: 8px;
+}
+
+.spt-error-item textarea {
+    background: var(--black-color);
+}
+
+.spt-error-item textarea::placeholder {
+    color: var(--blue-color);
+    opacity: 1;
+    font-family: "Poppins", sans-serif;
+}
+
+
+.upload-box {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.progress-container {
+    width: 100%;
+    height: 10px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    margin-top: 5px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: #4caf50; /* Verde, mas você pode mudar */
+    transition: width 0.1s ease-in-out; /* Animação suave */
+}
+
+#error-message {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+
+
+
+.spt-error-btn {
+    display: flex;
+    justify-content: end;
 }

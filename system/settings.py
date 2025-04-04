@@ -132,6 +132,8 @@ TEMPLATES = [
 
                 # New messagens 
                 'direct.views.check_new_messages',
+
+                
             ],
         },
     },
