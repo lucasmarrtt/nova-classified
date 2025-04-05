@@ -1016,10 +1016,73 @@ Detail page
     color: #FFD700;
 }
 
-/* ==================== */
+/* ========== */
 /* Profile page end */
-/* ==================== */
+/* ========== */
 
+
+
+/* ======================================== */
+/* Message page */
+/* ======================================== */
+
+#message-page h3 {
+    margin-bottom: var(--space-5);
+}
+
+.people-message {
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    gap: var(--space-1);
+    overflow-y: scroll;
+}
+
+.pm-item {
+    cursor: pointer;
+    position: relative;
+    min-height: 88px;
+    display: flex;
+    gap: var(--space-1);
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+
+.pmi-img {
+    width: 56px !important;
+    height: 56px !important;
+    flex-shrink: 0; /* não deixa o container encolher */
+}
+
+.pmi-img img {
+    width: 56px !important;
+    height: 56px !important;
+    object-fit: cover;
+    border-radius: 100%;
+    display: block;
+}
+
+.pmi-info {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding: 16px;
+}
+
+.pmii-active {
+
+    background: var(--independence-color);
+    border: 1px solid var(--blue-color);
+    border-bottom-right-radius: 16px;
+    border-top-right-radius: 16px;
+    border-top-left-radius: 16px;
+}
 
 
 /* ======================================== */

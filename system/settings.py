@@ -32,7 +32,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-k4okc__5v6knz%ja1ig8=9c7z15imy9#97ck&6h85s%49_k%h!'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False 
+DEBUG = True 
 
 ALLOWED_HOSTS = ['*', 'novaclassified.me', 'e087-177-75-56-236.ngrok-free.app']
 
@@ -131,9 +131,8 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
 
                 # New messagens 
-                'direct.views.check_new_messages',
+                'direct.context_processors.unread_message_counter',
 
-                
             ],
         },
     },
@@ -249,7 +248,7 @@ CELERY_TASK_SERIALIZER = 'json'
 CELERY_TIMEZONE = 'UTC'
 
 
-# settings.py ou onde você configurar o Celery
+# settings.py se for rodar em produção via docker composer, user  nome da imagem docke e a porta
 CELERY_BROKER_URL = 'redis://redis:6379/0'
 CELERY_RESULT_BACKEND = 'redis://redis:6379/0'
 

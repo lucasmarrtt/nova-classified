@@ -3,6 +3,9 @@ from django.db import models
 from django.contrib.auth.models import User, AbstractUser, UserManager
 
 from . utils import get_random_code, create_new_ref_number
+from PIL import Image
+import io
+
 
 # STD image
 from stdimage.models import StdImageField
@@ -18,13 +21,22 @@ from django.urls import reverse
 # Create your models here.
 
 
+def resize_image(image_field, max_width=200, max_height=200, quality=85):
+    with Image.open(image_field) as img:
+        if img.width > max_width or img.height > max_height:
+            output_size = (max_width, max_height)
+            img.thumbnail(output_size, Image.ANTIALIAS)
+        output = io.BytesIO()
+        img.save(output, format=img.format, quality=quality, optimize=True)
+        image_field.file = output
+
 class Profile(models.Model):  
 	updated = models.DateTimeField(auto_now=True)
 	created = models.DateTimeField(auto_now_add=True)
 	user = models.OneToOneField(User, on_delete=models.CASCADE, primary_key=True)
-	avatar = StdImageField('Image', default='avatar.png', upload_to='avatars', variations={'thumb': {'width': 100, 'height': 100, 'crop': True }}) 
-	full_name = models.CharField(max_length=255, blank=True)
-	phone = models.CharField('Telefone', max_length=255, default='(000) 000-0000')
+	avatar = StdImageField(upload_to='avatars', null=True, blank=True) 
+	name = models.CharField(max_length=255, null=True, blank=True)
+	
 
 	#class Meta:
 		#ordering = ('-created', )
@@ -59,6 +71,13 @@ class Profile(models.Model):
 	class Meta:
 		verbose_name = 'Profile'
 		verbose_name_plural = 'Profile'	
+
+
+	def save(self, *args, **kwargs):
+	    if self.avatar:
+	        resize_image(self.avatar)
+
+	    super().save(*args, **kwargs)	
 
 	# Sitemap
 	'''
