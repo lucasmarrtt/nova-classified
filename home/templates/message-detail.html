@@ -1,45 +1,104 @@
-<!-- templates/inbox_n.html -->
+{% load static %}
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Conversa com {{ active_direct }}</title>
-    <style>
-        /* CSS básico para visualização */
-        .left {
-            text-align: left;
-            background-color: #f1f1f1;
-            margin: 5px;
-            padding: 10px;
-            border-radius: 10px;
-            max-width: 70%;
-        }
-        .right {
-            text-align: right;
-            background-color: #d1ffd6;
-            margin: 5px auto 5px 30%;
-            padding: 10px;
-            border-radius: 10px;
-            max-width: 70%;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ active_direct }} - Nova Classified</title>
+    <meta name="robots" content="noindex">
+
+    {% include 'includes/css.html' %}
+
 </head>
 <body>
-    <h1>Conversa com {{ active_direct }}</h1>
+    
+    <main class="main">
+        
+        <!-- ====================
+        Header 
+        ==================== -->
 
-    <a href="{% url 'message' %}">← Voltar para lista de conversas</a>
+        {% include 'includes/header.html' %}
 
-    <div class="message-direct" id="messageDirect" style="max-height: 400px; overflow-y: auto;">
-    <!-- Mensagens aparecerão aqui dinamicamente -->
-</div>
+        <!-- ====================
+        Header end 
+        ==================== -->
 
-<form id="messageForm">
-    {% csrf_token %}
-    <input type="hidden" name="to_user" id="to_user" value="{{ active_direct }}">
-    <textarea name="body" id="messageBody" rows="3" placeholder="Escreva sua mensagem..." required></textarea><br>
-    <button type="submit" id="sendButton">Enviar</button>
-</form>
+        <!-- ====================
+        Container  
+        ==================== -->
 
-<script>
+
+
+
+            <div class="container" id="message-detail">
+
+                <div class="back-icon">
+                    <a href="{% url 'message' %}">
+                        <i class='bx bx-left-arrow-alt'></i>
+                    </a>
+                </div>
+
+                <div class="chat-user-info">
+                    <div class="cui-img">
+                        {% if active_direct.profile.avatar %}
+                            <img src="{{ active_direct.profile.avatar.url }}">
+                        {% else %}
+                            <img src="https://imgcdn.stablediffusionweb.com/2024/4/12/ba18d8e8-e531-4c01-819e-c4cd452fc31c.jpg">
+                        {% endif %}
+                    </div>
+                    <div class="cui-username">
+                        {% if active_direct.profile.name %}
+                            <h3>{{ active_direct.profile.name }}</h3>
+                        {% else %}
+                            <h3>{{ active_direct }}</h3>
+                        {% endif %}
+                    </div>
+                </div>
+
+
+    
+            
+
+                
+
+                <div class="message-detail" id="messageDirect" style="max-height: 400px; overflow-y: auto;">
+                    <!-- Mensagens aparecerão aqui dinamicamente -->
+                </div>
+
+                <form id="messageForm">
+                    {% csrf_token %}
+                    <input type="hidden" name="to_user" id="to_user" value="{{ active_direct }}">
+                    <textarea name="body" id="messageBody" rows="3" placeholder="Escreva sua mensagem..." required></textarea><br>
+                    <button type="submit" id="sendButton"><i class='bx bx-chevrons-up'></i></button>
+                </form>
+
+               
+
+
+            </div>
+        
+
+
+
+            
+            {% include 'includes/utils.html' %}                                                                                 
+
+        </div>
+        <!-- ====================
+        Container end  
+        ==================== -->
+        
+    </main>
+
+    {% include 'includes/js.html' %}
+
+
+
+    
+    <script>
     function initializeMessageForm() {
         const messageForm = document.getElementById("messageForm");
         const messageBody = document.getElementById("messageBody");
@@ -90,6 +149,7 @@
                     const messages = data.messages;
                     messageDirect.innerHTML = ""; // Garante que o conteúdo anterior seja limpo
 
+                    /*
                     messages.forEach(msg => {
                         const li = document.createElement("li");
                         li.className = msg.is_sender ? "right" : "left";
@@ -100,6 +160,15 @@
                         messageDirect.appendChild(li);
                     });
                     messageDirect.scrollTop = messageDirect.scrollHeight;
+                    */
+                    messages.forEach(msg => {
+                        const li = document.createElement("li");
+                        li.className = msg.is_sender ? "right" : "left";
+                        li.innerHTML = `${msg.body}`;
+                        messageDirect.appendChild(li);
+                    });
+                    messageDirect.scrollTop = messageDirect.scrollHeight;
+
                 })
                 .catch(error => console.error("Erro ao buscar mensagens:", error));
         }
@@ -114,6 +183,29 @@
         initializeMessageForm();
         window.messageFormInitialized = true;
     }
-</script>
+    </script>
+
+
+
+
+
+   
+
+    
+
+   
+    
+
+
+
+
+
+
+
+  
+     
+     
+
+
 </body>
 </html>

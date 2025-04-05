@@ -71,9 +71,18 @@
                 {% endcomment %}
 
 
+                {% if messages %}
+
+
                 <div class="people-message" id="pmFetch">
                     <!-- Aqui vai entrar o conteúdo dinamicamente -->
                 </div>
+
+                {% else %}
+
+                <h5>You have not received any messages...</h5>
+
+                {% endif %}
 
 
                 

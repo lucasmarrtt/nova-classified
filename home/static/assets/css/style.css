@@ -1022,6 +1022,8 @@ Detail page
 
 
 
+
+
 /* ======================================== */
 /* Message page */
 /* ======================================== */
@@ -1076,7 +1078,6 @@ Detail page
 }
 
 .pmii-active {
-
     background: var(--independence-color);
     border: 1px solid var(--blue-color);
     border-bottom-right-radius: 16px;
@@ -1085,13 +1086,116 @@ Detail page
 }
 
 
+
+
+
+/* ======================================== */
+/* Message detail */
+/* ======================================== */
+
+.chat-user-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-bottom: var(--space-3);
+}
+
+.cui-img {
+    position: relative;
+    width: 56px;
+    height: 56px;
+}
+
+.cui-img img {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 100%;
+    border: 1px solid var(--white-color);
+}
+
+.message-detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    height: 300px;
+    margin-bottom: var(--space-2);
+    scrollbar-width: none;
+}
+
+.left {
+    text-align: left;
+    background: var(--orange-color);
+    padding: 16px;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+    min-width: 20%;
+    max-width: 70%;
+    color: var(--black-color);
+    align-self: flex-start; /* Alinha à esquerda */
+    font-weight: 500;
+}
+
+.right {
+    text-align: left;
+    background: var(--blue-color);
+    padding: 16px;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    border-bottom-left-radius: 16px;
+    min-width: 20%;
+    max-width: 70%;
+    color: var(--black-color);
+    align-self: flex-end; /* Alinha à direita */
+    font-weight: 500;
+}
+
+#message-detail form {
+    background: var(--white-color);
+    min-height: 80px;
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+}
+
+#message-detail form textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    flex: 1;
+}
+
+#message-detail form button {
+    background: var(--blue-color);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    color: var(--black-color);
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 100%;
+    float: right;
+}
+
+
+
+
+
 /* ======================================== */
 /* New ad page */
 /* ======================================== */
 
 .back-icon a i {
     font-size: 32px;
-    margin-bottom: 48px;
+    margin-bottom: var(--space-1);
 }
 
 .and-title {

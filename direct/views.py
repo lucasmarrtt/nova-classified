@@ -69,7 +69,7 @@ def fetch_messages(request):
     return JsonResponse({'messages': threads_data})
 
 
-
+'''
 @login_required
 def message_detail(request, username):
     current_user = request.user
@@ -92,6 +92,34 @@ def message_detail(request, username):
         'directs': conversation_messages,
         'messages': conversation_threads,
         'active_direct': username,
+    }
+
+    template = loader.get_template('message-detail.html')
+    return HttpResponse(template.render(context, request))
+'''
+
+@login_required
+def message_detail(request, username):
+    current_user = request.user
+    target_user = User.objects.get(username=username)  # Esse é o objeto User real
+
+    conversation_threads = Message.get_conversation_summaries(for_user=current_user)
+
+    conversation_messages = Message.objects.filter(
+        Q(sender=current_user, recipient=target_user) | 
+        Q(sender=target_user, recipient=current_user)
+    ).order_by('date')
+    
+    conversation_messages.update(is_read=True)
+
+    for thread in conversation_threads:
+        if thread['user'].username == username:
+            thread['unread'] = 0
+
+    context = {
+        'directs': conversation_messages,
+        'messages': conversation_threads,
+        'active_direct': target_user,  # <<<< AGORA PASSA O OBJETO USER
     }
 
     template = loader.get_template('message-detail.html')
@@ -143,12 +171,16 @@ def send_message(request):
 @login_required
 def new_message(request, username):
     sender_user = request.user
-    default_message_body = 'Hello...'
+    default_message_body = 'Hi, I would like to know more about your services...'
 
     try:
         recipient_user = User.objects.get(username=username)
     except User.DoesNotExist:
         return redirect('message')
+
+    # Prevents him from sending a message to himself.
+    if sender_user == recipient_user:
+        return redirect('/profile')
 
     if sender_user != recipient_user:
         Message.send_private_message(sender_user, recipient_user, default_message_body)
