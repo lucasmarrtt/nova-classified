@@ -65,15 +65,25 @@
                 
 
                 <div class="message-detail" id="messageDirect" style="max-height: 400px; overflow-y: auto;">
-                    <!-- Mensagens aparecerão aqui dinamicamente -->
+                    {% for message in directs %}
+                        <div class="{% if message.sender == request.user %} right {% else %} left {% endif %}">
+                            <p><strong>{{ message.sender.username }}:</strong> {{ message.body }}</p>
+                            <span class="timestamp">{{ message.date|date:"g:i A" }}</span>
+                        </div>
+                    {% empty %}
+                        <p>Nenhuma mensagem ainda.</p>
+                    {% endfor %}
                 </div>
 
-                <form id="messageForm">
+                <form method="POST" action="{% url 'send-message' %}">
                     {% csrf_token %}
                     <input type="hidden" name="to_user" id="to_user" value="{{ active_direct }}">
                     <textarea name="body" id="messageBody" rows="3" placeholder="Escreva sua mensagem..." required></textarea><br>
                     <button type="submit" id="sendButton"><i class='bx bx-chevrons-up'></i></button>
                 </form>
+
+
+                 
 
                
 
@@ -98,92 +108,7 @@
 
 
     
-    <script>
-    function initializeMessageForm() {
-        const messageForm = document.getElementById("messageForm");
-        const messageBody = document.getElementById("messageBody");
-        const toUser = document.getElementById("to_user").value;
-        const messageDirect = document.getElementById("messageDirect");
-        const sendButton = document.getElementById("sendButton");
-        let isSending = false;
-
-        // Remove qualquer listener duplicado antes de adicionar
-        messageForm.removeEventListener("submit", handleSubmit);
-        messageForm.addEventListener("submit", handleSubmit);
-
-        function handleSubmit(event) {
-            event.preventDefault();
-            if (isSending) return;
-
-            const body = messageBody.value.trim();
-            if (!body) return;
-
-            isSending = true;
-            sendButton.disabled = true;
-
-            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
-
-            fetch("{% url 'send-message' %}", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded",
-                    "X-CSRFToken": csrfToken
-                },
-                body: `to_user=${toUser}&body=${encodeURIComponent(body)}`
-            })
-            .then(response => {
-                if (!response.ok) throw new Error("Erro ao enviar mensagem");
-                messageBody.value = ""; // Limpa o campo após sucesso
-            })
-            .catch(error => console.error("Erro ao enviar:", error))
-            .finally(() => {
-                isSending = false;
-                sendButton.disabled = false;
-            });
-        }
-
-        function fetchMessages() {
-            fetch(`/messages/fetch/${toUser}/`)
-                .then(response => response.json())
-                .then(data => {
-                    const messages = data.messages;
-                    messageDirect.innerHTML = ""; // Garante que o conteúdo anterior seja limpo
-
-                    /*
-                    messages.forEach(msg => {
-                        const li = document.createElement("li");
-                        li.className = msg.is_sender ? "right" : "left";
-                        li.innerHTML = `
-                            <strong>${msg.sender}:</strong> ${msg.body} <br>
-                            <small>${msg.date}</small>
-                        `;
-                        messageDirect.appendChild(li);
-                    });
-                    messageDirect.scrollTop = messageDirect.scrollHeight;
-                    */
-                    messages.forEach(msg => {
-                        const li = document.createElement("li");
-                        li.className = msg.is_sender ? "right" : "left";
-                        li.innerHTML = `${msg.body}`;
-                        messageDirect.appendChild(li);
-                    });
-                    messageDirect.scrollTop = messageDirect.scrollHeight;
-
-                })
-                .catch(error => console.error("Erro ao buscar mensagens:", error));
-        }
-
-        // Atualiza as mensagens a cada 1 segundo
-        setInterval(fetchMessages, 1000);
-        fetchMessages(); // Carrega inicialmente
-    }
-
-    // Garante que o código só seja executado uma vez
-    if (!window.messageFormInitialized) {
-        initializeMessageForm();
-        window.messageFormInitialized = true;
-    }
-    </script>
+    
 
 
 

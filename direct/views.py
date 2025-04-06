@@ -12,6 +12,8 @@ from django.core.serializers import serialize
 from datetime import timedelta
 from django.utils import timezone
 
+# Usar  Server-Sent Events (SSE) em vez de Fetch  Polling
+
 
 @login_required
 def message(request):
@@ -48,42 +50,31 @@ def message(request):
     return render(request, 'message.html')
 
 
-# Fetch View 
-@login_required
-def fetch_messages(request):
-    current_user = request.user
-    conversation_threads = Message.get_conversation_summaries(for_user=current_user)
-
-    threads_data = []
-
-    for thread in conversation_threads:
-        threads_data.append({
-            'username': thread['user'].username,
-            'avatar': thread['user'].profile.avatar.url if thread['user'].profile.avatar else 'https://cdn.goenhance.ai/user/2024/07/19/c0c1400b-abc2-4541-a849-a7e4f361d28d_0.jpg',
-            'name': thread['user'].profile.name if thread['user'].profile.name else thread['user'].username,
-            'body': thread['body'],
-            'is_read': thread['is_read'],
-            'unread': thread['unread']
-        })
-
-    return JsonResponse({'messages': threads_data})
-
-
-'''
 @login_required
 def message_detail(request, username):
     current_user = request.user
-    target_user = User.objects.get(username=username)
 
+    # Garante que o usuário existe
+    try:
+        target_user = User.objects.get(username=username)
+    except User.DoesNotExist:
+        return HttpResponse("Usuário não encontrado.", status=404)
+
+    # Lista de conversas para a sidebar
     conversation_threads = Message.get_conversation_summaries(for_user=current_user)
 
+    # Busca apenas as mensagens visíveis para o usuário logado
     conversation_messages = Message.objects.filter(
         Q(sender=current_user, recipient=target_user) | 
-        Q(sender=target_user, recipient=current_user)
+        Q(sender=target_user, recipient=current_user),
+        user=current_user  # keyword vem DEPOIS
     ).order_by('date')
-    
-    conversation_messages.update(is_read=True)
 
+
+    # Atualiza as mensagens recebidas como lidas
+    conversation_messages.filter(sender=target_user, recipient=current_user).update(is_read=True)
+
+    # Zera o contador de não lidas na sidebar
     for thread in conversation_threads:
         if thread['user'].username == username:
             thread['unread'] = 0
@@ -91,67 +82,11 @@ def message_detail(request, username):
     context = {
         'directs': conversation_messages,
         'messages': conversation_threads,
-        'active_direct': username,
+        'active_direct': target_user,
     }
 
     template = loader.get_template('message-detail.html')
     return HttpResponse(template.render(context, request))
-'''
-
-@login_required
-def message_detail(request, username):
-    current_user = request.user
-    target_user = User.objects.get(username=username)  # Esse é o objeto User real
-
-    conversation_threads = Message.get_conversation_summaries(for_user=current_user)
-
-    conversation_messages = Message.objects.filter(
-        Q(sender=current_user, recipient=target_user) | 
-        Q(sender=target_user, recipient=current_user)
-    ).order_by('date')
-    
-    conversation_messages.update(is_read=True)
-
-    for thread in conversation_threads:
-        if thread['user'].username == username:
-            thread['unread'] = 0
-
-    context = {
-        'directs': conversation_messages,
-        'messages': conversation_threads,
-        'active_direct': target_user,  # <<<< AGORA PASSA O OBJETO USER
-    }
-
-    template = loader.get_template('message-detail.html')
-    return HttpResponse(template.render(context, request))
-
-
-# fETCH 
-@login_required
-def fetch_direct_messages(request, username):
-    current_user = request.user
-    target_user = User.objects.get(username=username)
-
-    # Filtra as mensagens onde o current_user é o "dono" (user)
-    messages = Message.objects.filter(
-        user=current_user,  # Filtro nomeado primeiro
-        sender__in=[current_user, target_user],  # Substituímos Q por filtros mais simples
-        recipient__in=[current_user, target_user]
-    ).order_by('date')
-
-    # Marca como lidas as mensagens recebidas
-    messages.filter(recipient=current_user, is_read=False).update(is_read=True)
-
-    messages_data = []
-    for msg in messages:
-        messages_data.append({
-            'sender': msg.sender.username,
-            'body': msg.body,
-            'date': msg.date.strftime('%d/%m/%Y %H:%M'),
-            'is_sender': msg.sender == current_user,
-        })
-
-    return JsonResponse({'messages': messages_data})  
 
 
 @login_required
@@ -188,6 +123,7 @@ def new_message(request, username):
     return redirect(reverse('message-detail', kwargs={'username': username}))
 
 
+@login_required
 def check_unread_messages(request):
     unread_count = 0
     if request.user.is_authenticated:

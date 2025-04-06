@@ -32,6 +32,13 @@ import stripe
 from django.http import HttpResponseRedirect
 import redis
 import logging
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth import update_session_auth_hash, logout
+from django.shortcuts import render, redirect
+from profiles.forms import ProfileModelForm
+from profiles.models import Profile
+from django.contrib import messages
 
 logger = logging.getLogger(__name__)
 
@@ -568,7 +575,7 @@ def checkout_cancel(request):
 ####################
 
 
-
+@login_required
 def ad_created(request):
 
     ad_list = UserAd.objects.filter(user=request.user).order_by('-created_at')
@@ -583,6 +590,42 @@ def ad_created(request):
 def support(request):
     return render(request, 'support.html')
 
+
+
+@login_required
+def settings(request):
+    user = request.user
+    profile = user.profile  # Assumindo que existe o OneToOne para Profile
+
+    profile_form = ProfileModelForm(instance=profile)
+    password_form = PasswordChangeForm(user=user)
+
+    if request.method == 'POST':
+        if 'update_profile' in request.POST:
+            profile_form = ProfileModelForm(request.POST, request.FILES, instance=profile)
+            if profile_form.is_valid():
+                profile_form.save()
+                messages.success(request, 'Perfil atualizado com sucesso.')
+                return redirect('/settings')
+
+        elif 'change_password' in request.POST:
+            password_form = PasswordChangeForm(user, request.POST)
+            if password_form.is_valid():
+                user = password_form.save()
+                update_session_auth_hash(request, user)
+                messages.success(request, 'Senha alterada com sucesso.')
+                return redirect('/settings')
+
+        elif 'delete_account' in request.POST:
+            user.delete()
+            messages.warning(request, 'Conta excluída com sucesso.')
+            logout(request)
+            return redirect('/')
+
+    return render(request, 'settings.html', {
+        'profile_form': profile_form,
+        'password_form': password_form
+    })
 
 
 def privacy_policy(request):

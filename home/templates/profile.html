@@ -33,27 +33,41 @@
             <!--- ========== Profile area  ========== --->
             <div class="profle-detail">
                 <div class="profile-img">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHxjZOBsm6Bb_zLpzsDMuqdJF3Yy4dm467RA&s">
+                    {% if request.user.profile.avatar %}
+                        <img src="{{ request.user.profile.avatar.url }}">
+                    {% else %}
+                        <img src="{% static 'assets/images/avatar-user.png' %}">
+                    {% endif %}
                 </div>
                 <div class="profile-info">
                     <h3>{{ request.user.username }}</h3>
                     <div class="profile-info-icon">
                         <div class="pii-1">
-                            <i class='bx bx-spreadsheet'></i>
+                            <a href="/ad-created">
+                                <i class='bx bx-spreadsheet'></i>
+                            </a>
                             <small>{{ ad }}</small>
                         </div>
                         <div class="pii-2">
-                            <span>.</span>
-                            <a href="/message"><i class='bx bx-message-square-dots' ></i></a>
+                            {% if unread_message_count > 0 %}
+                                <span>.</span>
+                            {% endif %}
+                            <a href="/message">
+                                <i class='bx bx-message-square-dots'></i>
+                            </a>
+                            {% if unread_message_count > 0 %}
+                                <small>{{ unread_message_count }}</small>
+                            {% else %}
+                                <small>0</small>    
+                            {% endif %}
                         </div>
                         <div class="pii-3">
-                            <i class='bx bx-cog' ></i>
+                            <a href="/settings">
+                                <i class='bx bx-cog' ></i>
+                            </a>
                         </div>
-                        
                     </div>
                 </div>
-                
-
             </div>
             <!--- ========== Profile cads area  ========== --->
             <div class="profile-cards">

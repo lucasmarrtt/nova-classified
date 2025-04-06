@@ -43,44 +43,37 @@
 
                 <h3>Your messages</h3>
 
-                {% comment %}
-                <div class="people-message">
-                    {% for message in messages %}
-                    <!-- Item -->
-                    <div class="pm-item  {% if message.is_read != True %} pmi-active {% endif %}">
-                        <div class="pmi-img">
-                            {% if message.user.profile.avatar %}
-                                <img src="{{ message.user.profile.avatar.url }}">
-                            {% else %}
-                                <img src="https://cdn.goenhance.ai/user/2024/07/19/c0c1400b-abc2-4541-a849-a7e4f361d28d_0.jpg">
-                            {% endif %}
-                        </div>
-                        <div class="pmi-info {% if not message.is_read %} pmii-active {% endif %} ">
-                            <a href="{% url 'message-detail' message.user.username %}">
-                                {% if not message.user.profile.name %}
-                                    <h4>{{ message.user.username|truncatechars:20 }}</h4>
-                                {% else %}
-                                    <h4>{{  message.user.profile.name|truncatechars:20 }}</h4>
-                                {% endif %}
-                            </a>
-                            <p>{{ message.body|truncatechars:30 }}</p>
-                        </div>        
-                    </div>
-                    {% endfor %}                 
-                </div>
-                {% endcomment %}
-
+                
 
                 {% if messages %}
-
-
-                <div class="people-message" id="pmFetch">
-                    <!-- Aqui vai entrar o conteúdo dinamicamente -->
-                </div>
-
+                    <div class="people-message">
+                        {% for message in messages %}
+                        <!-- Item -->
+                        <div class="pm-item  {% if not message.is_read %} pmii-active {% endif %}">
+                            <div class="pmi-img">
+                                {% if message.user.profile.avatar %}
+                                    <img src="{{ message.user.profile.avatar.url }}">
+                                {% else %}
+                                    <img src="{% static 'assets/images/avatar-user.png' %}">
+                                {% endif %}
+                            </div>
+                            <div class="pmi-info">
+                                <a href="{% url 'message-detail' message.user.username %}">
+                                    {% if not message.user.profile.name %}
+                                        <h4>{{ message.user.username|truncatechars:20 }}</h4>
+                                    {% else %}
+                                        <h4>{{  message.user.profile.name|truncatechars:20 }}</h4>
+                                    {% endif %}
+                                </a>
+                                <p>{{ message.body|truncatechars:30 }}</p>
+                            </div>        
+                        </div>
+                        {% endfor %}                 
+                    </div>
+                
                 {% else %}
 
-                <h5>You have not received any messages...</h5>
+                    <h5>You have not received any messages...</h5>
 
                 {% endif %}
 
@@ -133,89 +126,6 @@
     </main>
 
     {% include 'includes/js.html' %}
-
-
-
-
-    <script>
-
-        function fetchMessages() {
-        fetch("{% url 'fetch-messages' %}")
-            .then(response => response.json())
-            .then(data => {
-                console.log("Mensagens recebidas:", data);
-
-                const messages = data.messages; // Corrigido: pega a lista de mensagens
-                const pmFetch = document.getElementById("pmFetch");
-                if (!pmFetch) {
-                    console.error("Elemento #pmFetch não encontrado!");
-                    return;
-                }
-
-                pmFetch.innerHTML = "";
-
-                // Ordena: mensagens não lidas no topo, depois por data
-                try {
-                    messages.sort((a, b) => {
-                        if (a.is_read === b.is_read) {
-                            return new Date(b.last) - new Date(a.last);
-                        }
-                        return a.is_read ? 1 : -1;
-                    });
-                } catch (err) {
-                    console.error("Erro ao ordenar mensagens:", err);
-                }
-
-                messages.forEach(message => {
-                    const avatar = message.avatar || "https://cdn.goenhance.ai/user/2024/07/19/c0c1400b-abc2-4541-a849-a7e4f361d28d_0.jpg";
-
-                    const div = document.createElement("div");
-                    div.className = `pm-item ${!message.is_read ? 'pmi-active' : ''}`;
-
-                    div.innerHTML = `
-                        <div class="pmi-img">
-                            <img src="${avatar}">
-                        </div>
-                        <div class="pmi-info ${!message.is_read ? 'pmii-active' : ''}">
-                            <a href="/message-detail/${message.username}/">
-                                <h4>${message.name || message.username}</h4>
-                            </a>
-                            <p>${message.body?.length > 30 ? message.body.slice(0, 30) + '...' : message.body}</p>
-                        </div>
-                    `;
-
-                    pmFetch.appendChild(div);
-                });
-            })
-            .catch(err => {
-                console.error("Erro ao buscar mensagens:", err);
-            });
-    }
-
-    // Busca mensagens a cada 5 segundos
-    setInterval(fetchMessages, 2000);
-
-    // Opcional: busca imediata ao carregar
-    document.addEventListener("DOMContentLoaded", fetchMessages);
-
-
-    </script>
-
-
-    
-
-   
-    
-
-
-
-
-
-
-
-  
-     
-     
 
 
 </body>

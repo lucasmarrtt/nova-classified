@@ -905,14 +905,14 @@ Detail page
 .profile-info-icon {
     position: absolute;
     display: flex;
-    gap: 32px;
+    gap: var(--space-1);
     bottom: 0;
     left: 96px;
 }
 
 .pii-1 {
     display: flex;
-    flex-direction: column;
+    
     justify-content: center;
     align-items: center;
     gap: 8px;
@@ -920,17 +920,25 @@ Detail page
 
 .pii-2{
     position: relative;
+    display: flex;
+    
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+
 }
 
 .pii-2 span {
     position: absolute;
     background: red;
+    top: 0;
+    right: 15px;
+    border-radius: 100%;
     width: 8px;
     height: 8px;
-    right: 0;
-    border-radius: 100%;
+    color: transparent;
 }
-
 
 
 .pii-1 i,
@@ -938,6 +946,12 @@ Detail page
 .pii-3 i {
     font-size: 24px;
     cursor: pointer;
+}
+
+.pii-1 i:hover,
+.pii-2 i:hover,
+.pii-3 i:hover {
+    color: var(--blue-color);
 }
 
 .profile-cards {
@@ -1195,10 +1209,10 @@ Detail page
 
 .back-icon a i {
     font-size: 32px;
-    margin-bottom: var(--space-1);
+    margin-bottom: var(--space-2);
 }
 
-.and-title {
+.ad-title {
     margin-bottom: 48px;
 
 }
@@ -1451,7 +1465,6 @@ label img.img-preview {
     font-family: "Poppins", sans-serif;
 }
 
-
 .upload-box {
     width: 100%;
     padding: 8px;
@@ -1480,10 +1493,72 @@ label img.img-preview {
     margin-top: 5px;
 }
 
-
-
-
 .spt-error-btn {
     display: flex;
     justify-content: end;
+}
+
+
+/* ======================================== */
+/* Settings page */
+/* ======================================== */
+
+#settings-page h3 {
+    margin-bottom: var(--space-5);
+}
+
+.edit-profile-form {
+    height: 144px;
+    margin-bottom: var(--space-8);
+}
+
+.edit-profile-detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-bottom: var(--space-5);
+}
+
+.edit-profile-detail-img {
+    position: relative;
+    width: 104px;
+    height: 104px;
+}
+
+.edit-profile-detail-img img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 100%;
+}
+
+.edit-profile-form form {
+
+    
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+
+
+}
+
+.edit-profile-form-form-img {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: start;
+    gap: var(--space-1);
+    border: 1px dashed var(--orange-color);
+    padding: 16px;
+    border-radius: 16px;
+}
+
+.edit-profile-form-form-img span {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    
+    
+
 }

@@ -30,7 +30,7 @@ urlpatterns = [
     path('page-not-found/', views.page_not_found, name='page-not-found'),
 
     
-
+    path('settings/', views.settings, name='settings'),
     path('privacy-policy/', views.privacy_policy, name='privacy-policy')
 
 

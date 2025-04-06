@@ -3,10 +3,10 @@ from . import views
 
 urlpatterns = [
     path('message/', views.message, name='message'),
-    path('fetch-messages/', views.fetch_messages, name='fetch-messages'),
+
 
     path('message-detail/<username>/', views.message_detail, name='message-detail'),
-    path('messages/fetch/<str:username>/', views.fetch_direct_messages, name='fetch-direct-messages'),
+    
 
 
 
