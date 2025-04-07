@@ -67,7 +67,9 @@
                 <div class="message-detail" id="messageDirect" style="max-height: 400px; overflow-y: auto;">
                     {% for message in directs %}
                         <div class="{% if message.sender == request.user %} right {% else %} left {% endif %}">
-                            <p><strong>{{ message.sender.username }}:</strong> {{ message.body }}</p>
+                            <p>
+                                <!--<strong>{{ message.sender.username }}:</strong>-->
+                                {{ message.body }}</p>
                             <span class="timestamp">{{ message.date|date:"g:i A" }}</span>
                         </div>
                     {% empty %}
@@ -104,6 +106,18 @@
     </main>
 
     {% include 'includes/js.html' %}
+
+
+    <script>
+        function scrollToBottom() {
+            const messageContainer = document.getElementById('messageDirect');
+            messageContainer.scrollTop = messageContainer.scrollHeight;
+        }
+
+        // Chama essa função ao carregar a página (ou após envio de nova mensagem via Ajax)
+        window.addEventListener('load', scrollToBottom);
+    </script>
+
 
 
 

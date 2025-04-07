@@ -5,8 +5,8 @@
 .btn-orange {
 	background: var(--orange-color);
     border: none;
-    width: 89px;
-    height: 34px;
+    width: 88px;
+    height: 32px;
     border-radius: 8px;
     cursor: pointer;
 }
