@@ -18,6 +18,32 @@
 }
 */
 
+/* WebKit (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+    width: 6px; /* fininha */
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0a; /* fundo escuro */
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #49beff, #ff00ff); /* neon degradê */
+    border-radius: 10px;
+    box-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #49beff, #00ffff); /* invertido no hover */
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #00ffff #0a0a0a;
+}
+
+
 :root {
     /* --black-color: #0c0f14; */
 
@@ -244,12 +270,16 @@ main {
 /* ===== Header ===== */
 header {
     margin-bottom: 32px;
-    position: relative;
+    position: sticky;
+    top: 0;
     width: 100%;
     height: 56px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    background: var(--black-color);
+    z-index: 2;
 }
 
 .logo-mobile {

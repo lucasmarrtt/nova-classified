@@ -112,6 +112,57 @@
     {% include 'includes/js.html' %}
 
 
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+  const chatBlock = document.querySelector('.message-detail');
+  const messageForm = document.querySelector('#message-form');
+
+  function scrollToBottomOfChat() {
+    if (chatBlock) {
+      chatBlock.scrollTop = chatBlock.scrollHeight;
+    }
+  }
+
+  function scrollToBottomIfNearBottom() {
+    const threshold = 100; // distância do fim em pixels
+    if (
+      chatBlock.scrollTop + chatBlock.clientHeight >=
+      chatBlock.scrollHeight - threshold
+    ) {
+      scrollToBottomOfChat();
+    }
+  }
+
+  // Quando novas mensagens forem adicionadas, espera um pouco e rola pro fim
+  function handleNewMessage() {
+    setTimeout(() => {
+      scrollToBottomIfNearBottom();
+    }, 100); // garante que o DOM renderizou
+  }
+
+  // Detecta se o usuário chegou ao fim do chat e rola a página até o form
+  if (chatBlock && messageForm) {
+    chatBlock.addEventListener('scroll', () => {
+      const isAtBottom =
+        chatBlock.scrollTop + chatBlock.clientHeight >= chatBlock.scrollHeight - 5;
+
+      if (isAtBottom) {
+        messageForm.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
+
+  // Chama isso sempre que uma nova mensagem for adicionada
+  // Exemplo de uso:
+  // handleNewMessage();
+
+  // Se quiser já rolar pro fim ao carregar a página:
+  scrollToBottomOfChat();
+});
+
+    </script>
+
+
        
 
 
