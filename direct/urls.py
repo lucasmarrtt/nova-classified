@@ -6,7 +6,7 @@ urlpatterns = [
 
 
     path('message-detail/<username>/', views.message_detail, name='message-detail'),
-    
+
 
 
 

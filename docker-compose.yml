@@ -39,3 +39,7 @@ services:
     depends_on:
       - redis
     restart: always
+
+
+
+# USANDO CELERY, BEAT E WORKER COM REDIS

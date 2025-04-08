@@ -11,3 +11,8 @@ services:
     environment:
       DJANGO_SETTINGS_MODULE: "system.settings"  # Ajuste isso se o caminho for diferente
     command: python manage.py runserver 0.0.0.0:8000
+
+
+
+
+# ARQUIVO CRU DO DJANGO

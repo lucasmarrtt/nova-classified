@@ -44,38 +44,53 @@
                 <h3>Your messages</h3>
 
                 
+                
+                
 
                 {% if messages %}
+                    
                     <div class="people-message">
                         {% for message in messages %}
-                        <!-- Item -->
-                        <div class="pm-item  {% if not message.is_read %} pmii-active {% endif %}">
-                            <div class="pmi-img">
-                                {% if message.user.profile.avatar %}
-                                    <img src="{{ message.user.profile.avatar.url }}">
-                                {% else %}
-                                    <img src="{% static 'assets/images/avatar-user.png' %}">
-                                {% endif %}
-                            </div>
-                            <div class="pmi-info">
-                                <a href="{% url 'message-detail' message.user.username %}">
-                                    {% if not message.user.profile.name %}
-                                        <h4>{{ message.user.username|truncatechars:20 }}</h4>
+                            <!-- Item -->
+                            <div class="pm-item">
+                                <div class="pmi-img">
+                                    {% if message.user.profile.avatar %}
+                                        <img src="{{ message.user.profile.avatar.url }}">
                                     {% else %}
-                                        <h4>{{  message.user.profile.name|truncatechars:20 }}</h4>
+                                        <img src="{% static 'assets/images/avatar-user.png' %}">
                                     {% endif %}
-                                </a>
-                                <p>{{ message.body|truncatechars:30 }}</p>
-                            </div>        
-                        </div>
-                        {% endfor %}                 
+                                </div>
+                                <div class="pmi-info ">
+                                    <a href="{% url 'message-detail' message.user.username %}">
+                                        {% if not message.user.profile.name %}
+                                            <h4>{{ message.user.username|truncatechars:20 }}</h4>
+                                        {% else %}
+                                            <h4>{{ message.user.profile.name|truncatechars:20 }}</h4>
+                                        {% endif %}
+                                    </a>
+                                    <p> 
+                                        {% if message.sent_by_user and message.is_read_by_recipient %}
+                                            <i class='bx bx-check-double' style="color: #35ff35"></i>
+                                        {% endif %}
+                                        {{ message.body|truncatechars:30 }}
+                                    </p>
+                                </div>  
+                                <div class="pmi-data">
+                                    {{ message.last|timesince }}
+                                </div>
+                            </div>    
+                        {% endfor %}
+
+
                     </div>
-                
+                    
                 {% else %}
 
                     <h5>You have not received any messages...</h5>
 
                 {% endif %}
+
+                
 
 
                 
@@ -126,6 +141,8 @@
     </main>
 
     {% include 'includes/js.html' %}
+
+    
 
 
 </body>

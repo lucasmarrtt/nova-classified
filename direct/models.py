@@ -38,7 +38,6 @@ class Message(models.Model):
     def get_conversation_summaries(for_user):
         conversation_list = []
 
-        # Normaliza os pares: menor_id, maior_id
         latest_messages = (
             Message.objects.filter(Q(sender=for_user) | Q(recipient=for_user))
             .annotate(
@@ -59,7 +58,6 @@ class Message(models.Model):
         )
 
         for convo in latest_messages:
-            # Define o outro usuário da conversa
             other_user_id = convo['user1'] if convo['user1'] != for_user.id else convo['user2']
             other_user = User.objects.get(pk=other_user_id)
 
@@ -72,13 +70,27 @@ class Message(models.Model):
                 sender=other_user, recipient=for_user, is_read=False
             ).count()
 
+            # Verifica se o último mensagem foi enviado por for_user
+            sent_by_user = last_message.sender == for_user if last_message else False
+
+            # Se for_user enviou o último mensagem, verifica se o destinatário leu
+            is_read_by_recipient = None
+            if sent_by_user and last_message:
+                recipient_copy = Message.objects.filter(
+                    user=last_message.recipient,
+                    sender=last_message.sender,
+                    recipient=last_message.recipient,
+                    date=last_message.date
+                ).first()
+                is_read_by_recipient = recipient_copy.is_read if recipient_copy else False
+
             conversation_list.append({
                 'user': other_user,
                 'last': convo['last'],
                 'unread': unread_count,
                 'body': last_message.body if last_message else '',
-                'is_read': last_message.is_read if last_message else True
+                'sent_by_user': sent_by_user,
+                'is_read_by_recipient': is_read_by_recipient
             })
 
         return conversation_list
-

@@ -241,12 +241,14 @@ AWS_QUERYSTRING_AUTH = False
 
 ''' User no modolo de desenvolvedor '''
 
-#CELERY_BROKER_URL = 'redis://localhost:6379/0'  # Assumindo que o Redis esteja rodando na porta padrão
+
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
-#CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
 CELERY_TIMEZONE = 'UTC'
 
+''' Para localhost '''
+#CELERY_BROKER_URL = 'redis://localhost:6379/0'  # Assumindo que o Redis esteja rodando na porta padrão
+#CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
 
 # settings.py se for rodar em produção via docker composer, user  nome da imagem docke e a porta
 CELERY_BROKER_URL = 'redis://redis:6379/0'
@@ -256,8 +258,6 @@ CELERY_RESULT_BACKEND = 'redis://redis:6379/0'
 # system/settings.py
 
 from celery.schedules import crontab
-
-
 
 CELERY_BEAT_SCHEDULE = {
     'delete-expired-ads-every-minute': {

@@ -18,3 +18,10 @@ EXPOSE 8000
 
 # Rodar o Django server por padrão
 CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+
+
+
+
+
+
+# USANDO CELERY, BEAT E WORKER COM REDIS

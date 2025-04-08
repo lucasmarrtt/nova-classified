@@ -40,7 +40,11 @@
                     {% endif %}
                 </div>
                 <div class="profile-info">
-                    <h3>{{ request.user.username }}</h3>
+                    {% if request.user.profile.name %}
+                        <h3>{{ request.user.profile.name }}</h3>
+                    {% else %}
+                        <h3>{{ request.user.username }}</h3>
+                    {% endif %}
                     <div class="profile-info-icon">
                         <div class="pii-1">
                             <a href="/ad-created">
