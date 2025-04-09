@@ -35,6 +35,7 @@ urlpatterns = [
 
 
     path('coin-promotion-modal/', views.coin_promotion_modal, name='coin-promotion-modal'),
+    path('coin-promotion-modal-success/', views.coin_promotion_modal_success, name='coin-promotion-modal-success'),
 
 
 

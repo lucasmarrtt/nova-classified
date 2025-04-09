@@ -673,3 +673,7 @@ def coin_promotion_modal(request):
         # GET: renderiza o formulário
         form = RegisterUserForm()
         return render(request, 'coin-promotion-modal.html', {'form': form})
+
+
+def coin_promotion_modal_success(request):
+    return render(request, 'coin-promotion-modal-success.html')
