@@ -39,6 +39,12 @@ from django.shortcuts import render, redirect
 from profiles.forms import ProfileModelForm
 from profiles.models import Profile
 from django.contrib import messages
+from django.contrib.auth import login, authenticate
+from django.contrib.auth.models import User
+from django.http import JsonResponse
+from django.shortcuts import redirect
+from .models import Coin
+from .forms import RegisterUserForm
 
 logger = logging.getLogger(__name__)
 
@@ -634,3 +640,36 @@ def privacy_policy(request):
 
 
 
+# Coin promotion modal 
+
+def coin_promotion_modal(request):
+    if request.user.is_authenticated:
+        return redirect('/profile')  # Usuário já logado? Vai direto pro perfil
+
+    if request.method == 'POST':
+        form = RegisterUserForm(request.POST)
+
+        if form.is_valid():
+            user = form.save()
+
+            # Cria ou recupera Coin (evita IntegrityError)
+            coin, created = Coin.objects.get_or_create(user=user)
+            coin.quantity += 5
+            coin.save()
+
+            # Login automático
+            authenticated_user = authenticate(
+                username=user.username,
+                password=request.POST['password1']
+            )
+            if authenticated_user:
+                login(request, authenticated_user)
+                return redirect('/profile')
+
+        # Se o form não for válido, renderiza com erros
+        return render(request, 'coin-promotion-modal.html', {'form': form})
+
+    else:
+        # GET: renderiza o formulário
+        form = RegisterUserForm()
+        return render(request, 'coin-promotion-modal.html', {'form': form})

@@ -32,7 +32,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-k4okc__5v6knz%ja1ig8=9c7z15imy9#97ck&6h85s%49_k%h!'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False 
+DEBUG = True 
 
 ALLOWED_HOSTS = ['*', 'novaclassified.me', 'e087-177-75-56-236.ngrok-free.app']
 
@@ -47,9 +47,9 @@ if DEBUG:
     STRIPE_SECRET_KEY = 'sk_test_51MgDrhKbZAbxWmJjGT4sAIkwz2kf2jz0hbgnD6dIXEiWh3PRmYq9DY9wf8j7Hjqu0O9wZWIbGMzsi0xYAMH8VKqt00lt7RbuBY'
     STRIPE_WEBHOOK_SECRET = 'whsec_iVKC6vWOHVohSq26xDGGu9BBSPQnaJrd'
 else:
-    STRIPE_PUBLIC_KEY = 'pk_live_51QvJB7GSYMPUroGdbpjILzGUmzaZiokEPoBxEG2unyBkUazUSddalK2ESHTaYip9Wqvk2rYuwBFXaVGqX17Lsmru001VaBt48Z'
-    STRIPE_SECRET_KEY = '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'
-    STRIPE_WEBHOOK_SECRET = 'whsec_j27Nkd7jWNdCAkqTrpztLFUz2hnMieUa'
+    STRIPE_PUBLIC_KEY = 'pk_test_51MgDrhKbZAbxWmJjEer8A4bRK4TaHcIDXhmjTY4nxkArcZj3XDohTxDK9MYZFNNNDxxGwFJsGcVGZt0vW2uCPNFS00MD2aqJLu'
+    STRIPE_SECRET_KEY = 'sk_test_51MgDrhKbZAbxWmJjGT4sAIkwz2kf2jz0hbgnD6dIXEiWh3PRmYq9DY9wf8j7Hjqu0O9wZWIbGMzsi0xYAMH8VKqt00lt7RbuBY'
+    STRIPE_WEBHOOK_SECRET = 'whsec_iVKC6vWOHVohSq26xDGGu9BBSPQnaJrd'
 
 
 STRIPE_API_VERSION = '2020-08-27'

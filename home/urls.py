@@ -31,7 +31,10 @@ urlpatterns = [
 
     
     path('settings/', views.settings, name='settings'),
-    path('privacy-policy/', views.privacy_policy, name='privacy-policy')
+    path('privacy-policy/', views.privacy_policy, name='privacy-policy'),
+
+
+    path('coin-promotion-modal/', views.coin_promotion_modal, name='coin-promotion-modal'),
 
 
 
