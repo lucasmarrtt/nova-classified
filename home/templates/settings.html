@@ -71,7 +71,7 @@
                             <input type="checkbox" name="avatar-clear" id="avatar-clear_id">
                             <small>Check to delete the current one</small>
                         </span>
-                        <input type="file" name="avatar" accept="image/*" id="id_avatar">
+                        <input type="file" name="avatar" accept="image/*" id="id_avatar" onchange="validateImageSize(this)">
                     </div>
                     <input type="text" value="{{ profile_form.instance.name }}" name="name" class="input" maxlength="255" id="id_name" placeholder="Your name...">
                     <button type="submit" class="btn-orange" name="update_profile">Save</button>
@@ -116,6 +116,23 @@
     </main>
 
     {% include 'includes/js.html' %}
+
+    <script>
+        // Não aceita imagem maior que 5 MB
+        function validateImageSize(input) {
+            const file = input.files[0]; // Apenas o primeiro (e único) arquivo
+            const maxSizeInBytes = 5 * 1024 * 1024; // 5 MB
+
+            if (file && file.size > maxSizeInBytes) {
+                alert("A imagem selecionada é muito grande. Por favor, selecione uma imagem menor que 5 MB.");
+                input.value = ""; // Limpa o campo
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+
 
 </body>
 </html>

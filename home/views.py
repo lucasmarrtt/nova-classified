@@ -1,50 +1,48 @@
-from base64 import urlsafe_b64decode
-from django.shortcuts import render, redirect
-from django.http import Http404, HttpResponse, HttpResponseRedirect, JsonResponse
-from django.contrib.auth.models import User
-from django.views.decorators.csrf import csrf_exempt
-from django.conf import settings
-from django.template import loader
 import os
 import time
 import json
-from django.views.generic import View
-from profiles.models import Profile
+import stripe
+import redis
+import logging
+from datetime import timedelta
+from base64 import urlsafe_b64decode
+
+from django.shortcuts import render, redirect
+from django.http import Http404, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.contrib import messages
-from django.contrib.auth.forms import UserCreationForm, PasswordResetForm
-from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth.decorators import login_required, user_passes_test
+from django.views.decorators.csrf import csrf_exempt
+from django.conf import settings
+from django.template import loader
+from django.views.generic import View
+from django.urls import reverse_lazy
+from django.utils import timezone
+from django.db.models.query_utils import Q
+from django.db.models.functions import Random
+from django.db.models import Count
 from django.core.paginator import Paginator
 from django.core.mail import send_mail, BadHeaderError
 from django.template.loader import render_to_string
-from django.db.models.query_utils import Q
+from django.core.files.storage import default_storage
+from django.core.files.base import ContentFile
+
+from django.contrib.auth import (
+    authenticate, login, logout, update_session_auth_hash
+)
+from django.contrib.auth.decorators import (
+    login_required, user_passes_test
+)
+from django.contrib.auth.models import User
+from django.contrib.auth.forms import (
+    UserCreationForm, PasswordResetForm, PasswordChangeForm
+)
 from django.contrib.auth.tokens import default_token_generator
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
-from django.db.models.functions import Random
-from django.db.models import Count
-from django.urls import reverse_lazy
-from django.utils import timezone
-from datetime import timedelta
+
+from profiles.models import Profile
+from profiles.forms import ProfileModelForm
 from .models import UserAd, Coin
 from .forms import FreeUserAdForm, UserAdForm, RegisterUserForm
-import stripe
-from django.http import HttpResponseRedirect
-import redis
-import logging
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth.forms import PasswordChangeForm
-from django.contrib.auth import update_session_auth_hash, logout
-from django.shortcuts import render, redirect
-from profiles.forms import ProfileModelForm
-from profiles.models import Profile
-from django.contrib import messages
-from django.contrib.auth import login, authenticate
-from django.contrib.auth.models import User
-from django.http import JsonResponse
-from django.shortcuts import redirect
-from .models import Coin
-from .forms import RegisterUserForm
 
 logger = logging.getLogger(__name__)
 
@@ -664,7 +662,7 @@ def coin_promotion_modal(request):
             )
             if authenticated_user:
                 login(request, authenticated_user)
-                return redirect('/profile')
+                return redirect('/coin-promotion-modal-success')
 
         # Se o form não for válido, renderiza com erros
         return render(request, 'coin-promotion-modal.html', {'form': form})
@@ -675,5 +673,6 @@ def coin_promotion_modal(request):
         return render(request, 'coin-promotion-modal.html', {'form': form})
 
 
+@login_required
 def coin_promotion_modal_success(request):
     return render(request, 'coin-promotion-modal-success.html')

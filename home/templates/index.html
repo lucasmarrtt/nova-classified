@@ -306,70 +306,88 @@
 
     <script>
         // Funções para manipular cookies
-        function setCookie(name, value, days) {
-            const date = new Date();
-            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-            const expires = "expires=" + date.toUTCString();
-            document.cookie = name + "=" + value + ";" + expires + ";path=/";
+function setCookie(name, value, days) {
+    const date = new Date();
+    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+    const expires = "expires=" + date.toUTCString();
+    document.cookie = name + "=" + value + ";" + expires + ";path=/";
+}
+
+function getCookie(name) {
+    const nameEQ = name + "=";
+    const ca = document.cookie.split(';');
+    for(let i = 0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+        if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+    }
+    return null;
+}
+
+// Função para verificar se veio do anúncio específico
+function isFromSpecificGoogleAd() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const utmSource = urlParams.get('utm_source');
+    const utmMedium = urlParams.get('utm_medium');
+    const utmCampaign = urlParams.get('utm_campaign');
+
+    // Só retorna true se todos os parâmetros baterem exatamente com o seu anúncio
+    return utmSource === 'google' && 
+           utmMedium === 'cpc' && 
+           utmCampaign === 'nova-classified-novos-clientes';
+}
+
+// Elementos do DOM
+const modal = document.getElementById('coinPromotionModal');
+const closeModal = document.getElementById('coinPromotionModalClose');
+const actionLink = document.getElementById('coinPromotionModalAction');
+
+// Verifica se o modal deve aparecer
+function shouldShowModal() {
+    const completed = getCookie('coinPromotionModalCompleted');
+    const closed = getCookie('coinPromotionModalClosed');
+    const now = new Date().getTime();
+
+    // Só prossegue se veio do anúncio específico
+    if (!isFromSpecificGoogleAd()) {
+        return false;
+    }
+
+    if (completed === 'true') {
+        return false; // Não mostra se o usuário clicou na ação
+    }
+
+    if (closed) {
+        const closedTime = parseInt(closed);
+        const twoDays = 2 * 24 * 60 * 60 * 1000;
+        if (now - closedTime < twoDays) {
+            return false; // Não mostra se fechado há menos de 2 dias
         }
+    }
+    return true;
+}
 
-        function getCookie(name) {
-            const nameEQ = name + "=";
-            const ca = document.cookie.split(';');
-            for(let i = 0; i < ca.length; i++) {
-                let c = ca[i];
-                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
-                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
-            }
-            return null;
-        }
+// Mostra o modal
+function showModal() {
+    modal.style.display = 'flex';
+}
 
-        // Elementos do DOM
-        const modal = document.getElementById('coinPromotionModal');
-        const closeModal = document.getElementById('coinPromotionModalClose');
-        const actionLink = document.getElementById('coinPromotionModalAction');
+// Fecha o modal
+closeModal.onclick = function() {
+    modal.style.display = 'none';
+    setCookie('coinPromotionModalClosed', new Date().getTime(), 2); // Cookie expira em 2 dias
+};
 
-        // Verifica se o modal deve aparecer
-        function shouldShowModal() {
-            const completed = getCookie('coinPromotionModalCompleted');
-            const closed = getCookie('coinPromotionModalClosed');
-            const now = new Date().getTime();
+// Ação do link
+actionLink.onclick = function(e) {
+    modal.style.display = 'none';
+    setCookie('coinPromotionModalCompleted', 'true', 365); // Cookie expira em 1 ano
+};
 
-            if (completed === 'true') {
-                return false; // Não mostra se o usuário clicou na ação
-            }
-
-            if (closed) {
-                const closedTime = parseInt(closed);
-                const twoDays = 2 * 24 * 60 * 60 * 1000;
-                if (now - closedTime < twoDays) {
-                    return false; // Não mostra se fechado há menos de 2 dias
-                }
-            }
-            return true;
-        }
-
-        // Mostra o modal
-        function showModal() {
-            modal.style.display = 'flex';
-        }
-
-        // Fecha o modal
-        closeModal.onclick = function() {
-            modal.style.display = 'none';
-            setCookie('coinPromotionModalClosed', new Date().getTime(), 2); // Cookie expira em 2 dias
-        };
-
-        // Ação do link
-        actionLink.onclick = function(e) {
-            modal.style.display = 'none';
-            setCookie('coinPromotionModalCompleted', 'true', 365); // Cookie expira em 1 ano
-        };
-
-        // Verifica e mostra o modal após 15 segundos
-        if (shouldShowModal()) {
-            setTimeout(showModal, 10000); // 15 segundos
-        }
+// Verifica e mostra o modal após 10 segundos
+if (shouldShowModal()) {
+    setTimeout(showModal, 10000); // 10 segundos
+}
     </script>
 
     {% endif %}
