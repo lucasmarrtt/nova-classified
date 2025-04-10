@@ -34,6 +34,8 @@ SECRET_KEY = 'django-insecure-k4okc__5v6knz%ja1ig8=9c7z15imy9#97ck&6h85s%49_k%h!
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False 
 
+#DEBUG = os.getenv('DJANGO_DEBUG', 'False') == 'True'
+
 ALLOWED_HOSTS = ['*', 'novaclassified.me', 'e087-177-75-56-236.ngrok-free.app']
 
 # Precisa disso se não, não funciona mais 
