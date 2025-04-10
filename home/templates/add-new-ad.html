@@ -48,15 +48,15 @@
 
 
             <div class="form-ad">
-                <form method="POST" action="" enctype="multipart/form-data">
+                <form method="POST" action="" enctype="multipart/form-data" id="createAdForm">
                     {% csrf_token %}
                     <div class="ad-form-item">
                         <label>Title:</label>
-                        <input type="text" name="title" class="input" >
+                        <input type="text" name="title" class="input" id="toCheck" >
                     </div>
                     <div class="ad-form-item">
                         <label>Category:</label>
-                        <select name="category" id="category" class="input">
+                        <select name="category" id="category toCheck" class="input">
                             <option value="cleaning" selected>Cleaning Services</option>
                             <option value="construction">Construction Services</option>
                             <option value="delivery">Delivery Services</option>
@@ -87,7 +87,7 @@
                     <input type="hidden" value="cleaning" name="category" >
                     <div class="ad-form-item">
                         <label>Description:</label>
-                        <textarea class="textarea" name="description"></textarea>
+                        <textarea class="textarea" name="description" id="toCheck"></textarea>
                     </div>
                     <div class="ad-form-item afi-img">
                         <label for="img-1">
@@ -141,8 +141,8 @@
                             }
                         });
                     </script>
-                    <div class="ad-form-item send-btn">
-                        <button type="sumit">Send ad</button>
+                    <div class="ad-form-item send-btn" >
+                        <button type="sumit" id="confirmCheck">Send ad</button>
                     </div>                                                         
                 </form>
 
@@ -181,9 +181,9 @@
                     return false;
                 }
             }
-
             return true;
         }
+        
     </script>
    
 </body>

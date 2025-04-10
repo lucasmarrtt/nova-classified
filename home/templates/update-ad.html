@@ -1,0 +1,290 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Ad - Nova Classified</title>
+    <meta name="robots" content="noindex">
+
+    {% include 'includes/css.html' %}
+
+</head>
+<body>
+ 
+    <main class="main">
+        
+        <!-- ====================
+        Header 
+        ==================== -->
+
+        {% include 'includes/header.html' %}
+
+        <!-- ====================
+        Header end 
+        ==================== -->
+
+        <!-- ====================
+        Container  
+        ==================== -->
+        <div class="container">
+            
+
+            <div class="back-icon">
+                <a href="/profile">
+                    <i class='bx bx-left-arrow-alt'></i>
+                </a>
+                
+            </div>
+
+            <div class="ad-title">
+                <h3>Update ad</h3>
+            </div>
+
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% else %}
+
+            <div class="form-ad">
+                <form method="POST" action="" enctype="multipart/form-data" id="createAdForm">
+                    {% csrf_token %}
+                    <div class="ad-form-item">
+                        <label>Title:</label>
+                        <input type="text" name="title" class="input" value="{{ form.instance.title }}">
+                    </div>
+                    <div class="ad-form-item">
+                        <label>Category:</label>
+                        <select name="category" id="category" class="input">
+                            <option value="{{ form.instance.category }}" selected>{{ form.instance.get_category_display }}</option>
+                            <option value="cleaning">Cleaning Services</option>
+                            <option value="construction">Construction Services</option>
+                            <option value="delivery">Delivery Services</option>
+                            <option value="landscaping">Landscaping & Gardening</option>
+                            <option value="moving">Moving & Storage</option>
+                            <option value="it_support">IT Support & Services</option>
+                            <option value="personal_training">Personal Training</option>
+                            <option value="photography">Photography & Videography</option>
+                            <option value="plumbing">Plumbing Services</option>
+                            <option value="electrical">Electrical Services</option>
+                            <option value="painting">Painting Services</option>
+                            <option value="tutoring">Tutoring & Education</option>
+                            <option value="automotive">Automotive Services</option>
+                            <option value="beauty">Beauty & Wellness</option>
+                            <option value="legal">Legal Services</option>
+                            <option value="accounting">Accounting & Financial Services</option>
+                            <option value="pet_care">Pet Care Services</option>
+                            <option value="repair">Appliance Repair</option>
+                            <option value="marketing">Marketing & Advertising</option>
+                            <option value="writing">Writing & Translation</option>
+                            <option value="consulting">Consulting Services</option>
+                            <option value="event_planning">Event Planning & Catering</option>
+                            <option value="healthcare">Healthcare Services</option>
+                            <option value="jobs">Jobs</option>
+                            <option value="other">Other Services</option>
+                        </select>
+                    </div>
+                    <input type="hidden" value="cleaning" name="category" >
+                    <div class="ad-form-item">
+                        <label>Description:</label>
+                        <textarea class="textarea" name="description">{{ form.instance.description }} </textarea>
+                    </div>
+
+
+                    <div class="ad-form-item afi-img">
+                        <label for="edit-img-1">
+                            <i class='bx bx-image-add'></i>
+                            <input type="file" name="image_01" id="edit-img-1" accept="image/*"
+                                   onchange="editPreviewImage(event, 'edit-preview-1', 'edit-remove-1'), validateImageSize(this)">
+                            <img id="edit-preview-1" class="img-preview"
+                                {% if form.instance.image_01 %}
+                                    src="{{ form.instance.image_01.url }}" style="display:block"
+                                {% else %}
+                                    style="display:none"
+                                {% endif %}
+                            />
+                            <button type="button" class="remove-preview" id="edit-remove-1"
+                                    onclick="editRemoveImage('edit-preview-1', 'edit-img-1')"
+                                    {% if form.instance.image_01 %}
+                                        style="display:block"
+                                    {% else %}
+                                        style="display:none"
+                                    {% endif %}
+                            >&times;</button>
+                            <input type="checkbox" name="image_01-clear" id="edit-image_01-clear_id"
+                                   style="display:none;">
+                        </label>
+
+                        <label for="edit-img-2">
+                            <i class='bx bx-image-add'></i>
+                            <input type="file" name="image_02" id="edit-img-2" accept="image/*"
+                                   onchange="editPreviewImage(event, 'edit-preview-2', 'edit-remove-2'), validateImageSize(this)">
+                            <img id="edit-preview-2" class="img-preview"
+                                {% if form.instance.image_02 %}
+                                    src="{{ form.instance.image_02.url }}" style="display:block"
+                                {% else %}
+                                    style="display:none"
+                                {% endif %}
+                            />
+                            <button type="button" class="remove-preview" id="edit-remove-2"
+                                    onclick="editRemoveImage('edit-preview-2', 'edit-img-2')"
+                                    {% if form.instance.image_02 %}
+                                        style="display:block"
+                                    {% else %}
+                                        style="display:none"
+                                    {% endif %}
+                            >&times;</button>
+                            <input type="checkbox" name="image_02-clear" id="edit-image_02-clear_id"
+                                   style="display:none;">
+                        </label>
+
+                        <label for="edit-img-3">
+                            <i class='bx bx-image-add'></i>
+                            <input type="file" name="image_03" id="edit-img-3" accept="image/*"
+                                   onchange="editPreviewImage(event, 'edit-preview-3', 'edit-remove-3'), validateImageSize(this)">
+                            <img id="edit-preview-3" class="img-preview"
+                                {% if form.instance.image_03 %}
+                                    src="{{ form.instance.image_03.url }}" style="display:block"
+                                {% else %}
+                                    style="display:none"
+                                {% endif %}
+                            />
+                            <button type="button" class="remove-preview" id="edit-remove-3"
+                                    onclick="editRemoveImage('edit-preview-3', 'edit-img-3')"
+                                    {% if form.instance.image_03 %}
+                                        style="display:block"
+                                    {% else %}
+                                        style="display:none"
+                                    {% endif %}
+                            >&times;</button>
+                            <input type="checkbox" name="image_03-clear" id="edit-image_03-clear_id"
+                                   style="display:none;">
+                        </label>
+                    </div>
+
+                    <div class="ad-form-item zipcode">
+                        <input value="{{ form.instance.zipcode }}" class="input" type="text" id="zipcode" name="zipcode" placeholder="Enter ZIP code" oninput="formatZipCode()" required>
+                        <button onclick="lookupZipCode()" type="button">
+                            <i class='bx bx-current-location' style="font-size: 24px;"></i>
+                        </button>
+                    </div>  
+                    <div class="ad-form-item">
+                        <label>State:</label>
+                        <input value="{{ form.instance.state }}" class="input" type="text" id="state" name="state" readonly>
+                    </div>
+                    <div class="ad-form-item">
+                        <label>City:</label>
+                        <input value="{{ form.instance.city }}" class="input" type="text" id="city" name="city" readonly>
+                    </div>
+                    <div class="ad-form-item">
+                        <label>Phone:</label>
+                        <input type="text" value="{{ form.instance.phone }}" name="phone" class="input" id="phoneFormat">
+                    </div>
+                    <script>
+                        document.getElementById("phoneFormat").addEventListener("input", function(e) {
+                            let input = e.target.value.replace(/\D/g, ""); // Remove all non-numeric characters
+                            if (input.length <= 3) {
+                                e.target.value = `(${input}`;
+                            } else if (input.length <= 6) {
+                                e.target.value = `(${input.slice(0, 3)}) ${input.slice(3)}`;
+                            } else if (input.length <= 10) {
+                                e.target.value = `(${input.slice(0, 3)}) ${input.slice(3, 6)}-${input.slice(6)}`;
+                            } else {
+                                e.target.value = `(${input.slice(0, 3)}) ${input.slice(3, 6)}-${input.slice(6, 10)}`;
+                            }
+                        });
+                    </script>
+                    <div class="ad-form-item send-btn" >
+                        <button type="sumit" id="confirmCheck">Send ad</button>
+                    </div>                                                         
+                </form>
+
+                
+
+
+               
+                
+            </div>
+
+            {% endif %}
+
+        
+            
+
+            {% include 'includes/utils.html' %}
+
+        </div>
+        <!-- ====================
+        Container end  
+        ==================== -->
+        
+    </main>
+
+    {% include 'includes/js.html' %}
+
+    <script>
+
+        // Não aceita imagens maiores de 5 MB
+        function validateImageSize(input) {
+            const files = input.files;
+            const maxSizeInBytes = 5 * 1024 * 1024; // 5 MB em bytes
+
+            for (let i = 0; i < files.length; i++) {
+                if (files[i].size > maxSizeInBytes) {
+                    alert("A imagem " + files[i].name + " é muito grande. Por favor, selecione uma imagem menor que 5 MB.");
+                    input.value = ""; // Limpar o campo de upload
+                    return false;
+                }
+            }
+            return true;
+        }
+        
+    </script>
+
+
+    <!-- Scripts essenciais da pagina-->
+    <script>
+
+        function editRemoveImage(previewId, inputId) {
+            const preview = document.getElementById(previewId);
+            const input = document.getElementById(inputId);
+            const removeButton = document.getElementById(`edit-remove-${inputId.split('-')[2]}`);
+
+            input.value = '';
+            preview.src = '';
+            preview.style.display = 'none';
+            removeButton.style.display = 'none';
+
+            const clearCheckbox = document.getElementById(`edit-image_0${inputId.split('-')[2]}-clear_id`);
+            if (clearCheckbox) {
+                clearCheckbox.checked = true;
+            }
+        }
+
+        function editPreviewImage(event, previewId, removeId) {
+            const file = event.target.files[0];
+            const preview = document.getElementById(previewId);
+            const removeButton = document.getElementById(removeId);
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    removeButton.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+
+                // Desmarcar o checkbox "clear" se o usuário escolher nova imagem
+                const checkboxId = `edit-image_0${event.target.id.split('-')[2]}-clear_id`;
+                const clearCheckbox = document.getElementById(checkboxId);
+                if (clearCheckbox) {
+                    clearCheckbox.checked = false;
+                }
+            }
+        }
+
+    </script>
+   
+</body>
+</html>

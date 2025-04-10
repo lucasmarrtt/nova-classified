@@ -7,7 +7,7 @@ import logging
 from datetime import timedelta
 from base64 import urlsafe_b64decode
 
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import Http404, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.contrib import messages
 from django.views.decorators.csrf import csrf_exempt
@@ -304,6 +304,26 @@ def add_new_ad(request):
         return redirect('/profile')
     
     return render(request, 'add-new-ad.html', {"error": error_message})
+
+
+
+@login_required
+def update_ad(request, ad_id):
+    ad = get_object_or_404(UserAd, id=ad_id, user=request.user)  # garante que o anúncio pertence ao usuário
+
+    if request.method == 'POST':
+        form = UserAdForm(request.POST, request.FILES, instance=ad)
+        if form.is_valid():
+            updated_ad = form.save(commit=False)
+            updated_ad.user = request.user  # geralmente desnecessário aqui, mas é seguro
+            updated_ad.save()
+            return redirect('/ad-created')  # redirecione para onde quiser
+    else:
+        form = UserAdForm(instance=ad)
+
+    return render(request, 'update-ad.html', {'form': form})
+
+
 
 
 @login_required

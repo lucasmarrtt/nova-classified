@@ -19,6 +19,7 @@ urlpatterns = [
     path('ad-detail-2/<slug:slug>/', views.ad_detail_2, name='ad-detail-2'),
     
     path('add-new-ad/', views.add_new_ad, name='add-new-ad'),
+    path('update-ad/<int:ad_id>/', views.update_ad, name='update-ad'),
     path('buy-coins/', views.buy_coins, name='buy_coins'),
     path('payment-success/', views.payment_success, name='payment_success'),
     path('payment-cancel/', views.payment_cancel, name='payment_cancel'),

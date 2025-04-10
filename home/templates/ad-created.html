@@ -5,7 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ad Created</title>
+    <title>Ads Created</title>
+    <meta name="robots" content="noindex">
 
     {% include 'includes/css.html' %}
 
@@ -37,24 +38,26 @@
                 </a>
             </div>
 
-            <div class="and-title">
+            <div class="ad-title">
                 <h3>Ads created by you</h3>
             </div>
         
             <div class="created-ad-list">
                 {% for ad in ad_list %}
                 <div class="ad-item {% if ad.is_paid == False %} free {% endif %}">
-                    <div class="ad-title">
-                        <a href="{% url 'ad-detail-2' ad.slug %}"><h5>{{ ad.title }}</h5></a>
+                    <div class="ai-ad-title">
+                        <a href="{% url 'ad-detail-2' ad.slug %}">
+                            <h4 class="ad-created-title" data-title="{{ ad.title }}">{{ ad.title }}</h4>
+                        </a>
+                        <span><b>Expires in:</b>{{ ad.expires_at|date:"m/d h:i A" }}</span>
                     </div>
                     <div class="ad-edit">
-                        <i class='bx bx-edit'></i>
+                        <a href="{% url 'update-ad' ad.id %}"><i class='bx bx-edit'></i></a>
                     </div>
                 </div>
                 {% endfor %}
             </div>
 
-    
             {% include 'includes/utils.html' %}                                                                                 
 
         </div>
@@ -65,6 +68,24 @@
     </main>
 
     {% include 'includes/js.html' %}
+
+    <script>
+      function updateTitles() {
+        const titles = document.querySelectorAll('.ad-created-title');
+        titles.forEach(el => {
+          const title = el.getAttribute('data-title');
+          if (window.innerWidth > 600) {
+            el.innerText = title.substring(0, 150) + '...';
+          } else {
+            el.innerText = title.substring(0, 45) + '...';
+          }
+        });
+      }
+
+      updateTitles();
+      window.addEventListener('resize', updateTitles);
+    </script>
+
 
 </body>
 </html>
