@@ -1275,7 +1275,7 @@ Detail page
 
 
 /* ======================================== */
-/* New ad page */
+/* Add new add page */
 /* ======================================== */
 
 .back-icon a i {
@@ -1291,7 +1291,7 @@ Detail page
 .form-ad form {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: var(--space-3);
 }
 
 .ad-form-item {
@@ -1306,6 +1306,8 @@ Detail page
     justify-content: space-between;
 }
 
+
+
 .afi-img label {
     position: relative;
     width: 33%;
@@ -1316,6 +1318,8 @@ Detail page
     align-items: center;
     cursor: pointer;
 }
+
+
 
 .afi-img label i {
     font-size: 24px;
@@ -1395,15 +1399,16 @@ label img.img-preview {
 .send-btn {
     margin-bottom: 48px;
     float: right;
+    align-self: flex-end;
 }
 
 .send-btn button {
     height: 32px;
     float: left;
-    background: var(--white-color);
     color: var(--black-color);
     border: none;
     cursor: pointer;
+    font-weight: 700;
 }
 
 /* ==================== */
@@ -1478,6 +1483,12 @@ label img.img-preview {
     cursor: pointer;
 }
 
+.ad-edit i:hover {
+    font-size: 32px;
+    cursor: pointer;
+    color: var(--blue-color);
+    transition: 0.5s;
+}
 
 /* ======================================== */
 /* Support page */
