@@ -43,6 +43,7 @@ urlpatterns = [
     path('', include('home.urls')),
     path('', include('profiles.urls')),
     path('', include('direct.urls')),
+    path('', include('reset_password.urls')),
 
     # Sitemap
     path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="django.contrib.sitemaps.views.sitemap"),

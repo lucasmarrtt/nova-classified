@@ -57,16 +57,19 @@ else:
 STRIPE_API_VERSION = '2020-08-27'
 STRIPE_PRICE_ID = 'price_1MgE2bKbZAbxWmJj2Jzstcm0' # ID do preço definido no painel do Stripe
 
-# E-mail config 
+
+# SEND MAIL CONFIG 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'mail.nexxt.space'
-EMAIL_HOST_USER = 'contato@nexxt.space'
-EMAIL_HOST_PASSWORD = 'Niaw6ied91039944'
+EMAIL_HOST = 'smtp.zoho.com'
+EMAIL_HOST_USER = 'support@novaclassified.me'
+EMAIL_HOST_PASSWORD = 'Niaw6ied*'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
+EMAIL_USE_SSL = False
+DEFAULT_FROM_EMAIL = 'support@novaclassified.me'
+
 
 # Application definition
-
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -81,6 +84,7 @@ INSTALLED_APPS = [
     'home',
     'profiles', 
     'direct',
+    'reset_password',
 
     # API
     'widget_tweaks',
