@@ -10,4 +10,21 @@ def check_email(request):
     return JsonResponse({'exists': exists})
 
 
+from django.contrib.auth.views import PasswordResetView, PasswordResetDoneView, PasswordResetConfirmView, PasswordResetCompleteView
+from .utils import AnonymousRequiredMixin
 
+class CustomPasswordResetView(AnonymousRequiredMixin, PasswordResetView):
+    template_name = "password-reset-form.html"
+    email_template_name = "password_reset_email.html"
+    subject_template_name = "password_reset_subject.txt"
+    success_url = "/reset-password/send/"
+
+class CustomPasswordResetDoneView(AnonymousRequiredMixin, PasswordResetDoneView):
+    template_name = "reset-password-send.html"
+
+class CustomPasswordResetConfirmView(AnonymousRequiredMixin, PasswordResetConfirmView):
+    template_name = "password-reset-confirm.html"
+    success_url = "/password-reset-successfully/"
+
+class CustomPasswordResetCompleteView(AnonymousRequiredMixin, PasswordResetCompleteView):
+    template_name = "password_reset_complete.html"
