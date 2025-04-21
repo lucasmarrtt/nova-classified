@@ -9,6 +9,8 @@ from requests.exceptions import RequestException
 import re
 import time
 from home . models import UserAd
+from django.db.models import Q
+
 
 
 BASE_CRAIGSLIST_URL = 'https://newyork.craigslist.org/search/bbb?query={}#search=1~thumb~0~100'

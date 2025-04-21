@@ -142,7 +142,7 @@
                         });
                     </script>
                     <div class="ad-form-item send-btn" >
-                        <button type="sumit" class="btn-orange">Send ad</button>
+                        <button type="sumit" class="btn-orange" id="submit-btn">Send ad</button>
                     </div>                                                         
                 </form>
 
@@ -185,6 +185,47 @@
         }
         
     </script>
+
+    <!-- Impede envio de variosa psts por vez -->
+    <script>
+      const form = document.getElementById('createAdForm');
+      const submitBtn = document.getElementById('submit-btn');
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault(); // Impede o comportamento padrão do formulário
+
+        // Desativa o botão e dá feedback visual
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        try {
+          // Coleta os dados do formulário
+          const formData = new FormData(form);
+
+          // Envia a requisição POST
+          const response = await fetch('/add-new-ad/', {
+            method: 'POST',
+            body: formData,
+          });
+
+          if (response.ok) {
+            // Sucesso: exibe mensagem ou limpa o formulário
+            console.log('Anúncio enviado com sucesso!');
+            form.reset(); // Opcional: limpa o formulário
+          } else {
+            // Trata erro do servidor
+            console.error('Erro ao enviar o anúncio:', response.statusText);
+          }
+        } catch (error) {
+          // Trata erro de rede
+          console.error('Erro de rede:', error);
+        } finally {
+          // Reativa o botão, independentemente de sucesso ou falha
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Enviar';
+        }
+      });
+</script>
    
 </body>
 </html>
