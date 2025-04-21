@@ -248,28 +248,28 @@ AWS_QUERYSTRING_AUTH = False
 ''' User no modolo de desenvolvedor '''
 
 
+# Celery Configuration
+
+# Define as configurações de conteúdo e serialização de tarefas
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_TIMEZONE = 'UTC'
 
-''' Para localhost '''
-#CELERY_BROKER_URL = 'redis://localhost:6379/0'  # Assumindo que o Redis esteja rodando na porta padrão
-#CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
-
-# settings.py se for rodar em produção via docker composer, user  nome da imagem docke e a porta
+# Para ambiente de produção via Docker (use o nome da imagem e a porta do Docker)
 CELERY_BROKER_URL = 'redis://redis:6379/0'
 CELERY_RESULT_BACKEND = 'redis://redis:6379/0'
 
+# Para localhost (descomente se necessário e comente a configuração de produção)
+# CELERY_BROKER_URL = 'redis://localhost:6379/0'  # Assumindo que o Redis esteja rodando na porta padrão
+# CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
 
-# system/settings.py
-
+# Beat schedule para tarefas periódicas
 from celery.schedules import crontab
 
 CELERY_BEAT_SCHEDULE = {
     'delete-expired-ads-every-minute': {
         'task': 'home.tasks.delete_expired_ads',
-        #'schedule': 60.0,  # A cada 60 segundos (1 minuto)
-        'schedule': 14400.0,  # A cada 14400 segundos (4 horas)
-
+        # 'schedule': 60.0,  # A cada 60 segundos (1 minuto)
+        'schedule': 1800.0,  # A cada 1800.0 segundos (30 minutos)
     },
 }
