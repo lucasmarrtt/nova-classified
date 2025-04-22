@@ -48,11 +48,11 @@
                 
 
                 {% if messages %}
-                    
                     <div class="people-message">
                         {% for message in messages %}
                             <!-- Item -->
-                            <div class="pm-item">
+                            <div class="pm-item {% if not message.is_read_by_recipient and message.recipient == user %} pm-item-active {% endif %}">
+                                {% if message.recipient == request.user and not message.is_read %} <h6> No read </h6> {% endif %}
                                 <div class="pmi-img">
                                     {% if message.user.profile.avatar %}
                                         <img src="{{ message.user.profile.avatar.url }}">
@@ -69,25 +69,31 @@
                                         {% endif %}
                                     </a>
                                     <p> 
+                                        {% comment %}
                                         {% if message.sent_by_user and message.is_read_by_recipient %}
                                             <i class='bx bx-check-double' style="color: #35ff35"></i>
                                         {% endif %}
+                                        {% endcomment %}
+
+                                        {% if message.sent_by_user %}
+                                            {% if message.is_read_by_recipient %}
+                                                <i class='bx bx-check-double' style="color: #35ff35"></i>
+                                            {% else %}
+                                                <i class='bx bx-check-double' style="color: #a0a0a0"></i>
+                                            {% endif %}
+                                        {% endif %}
+
                                         {{ message.body|truncatechars:30 }}
                                     </p>
                                 </div>  
                                 <div class="pmi-data">
-                                    {{ message.last|timesince }}
+                                    {{ message.last|date:"m/d/y" }}
                                 </div>
                             </div>    
                         {% endfor %}
-
-
                     </div>
-                    
                 {% else %}
-
                     <h5>You have not received any messages...</h5>
-
                 {% endif %}
 
                 

@@ -24,24 +24,17 @@ def message(request):
         first_thread = conversation_threads[0]
         active_chat_user = first_thread['user'].username
 
-        # Pega todas as mensagens da conversa ativa (enviadas ou recebidas)
+        # Busca as mensagens da conversa ativa para exibição (SEM marcar como lidas)
         conversation_messages = Message.objects.filter(
             Q(sender=current_user, recipient=first_thread['user']) |
-            Q(sender=first_thread['user'], recipient=current_user)
+            Q(sender=first_thread['user'], recipient=current_user),
+            user=current_user
         ).order_by('date')
 
-        # Marca como lidas as mensagens recebidas
-        conversation_messages.filter(recipient=current_user, is_read=False).update(is_read=True)
-
-        # Atualiza a contagem de não lidas nos threads
-        for thread in conversation_threads:
-            if thread['user'].username == active_chat_user:
-                thread['unread'] = 0
-
         context = {
-            'directs': conversation_messages,        # Todas as mensagens da conversa ativa
-            'messages': conversation_threads,        # Lista de todas as conversas
-            'active_direct': active_chat_user,       # Usuário da conversa atual
+            'directs': conversation_messages,        # Mensagens da conversa ativa
+            'messages': conversation_threads,         # Lista de conversas
+            'active_direct': active_chat_user,         # Quem está ativo no momento
         }
 
         template = loader.get_template('message.html')
@@ -63,18 +56,17 @@ def message_detail(request, username):
     # Lista de conversas para a sidebar
     conversation_threads = Message.get_conversation_summaries(for_user=current_user)
 
-    # Busca apenas as mensagens visíveis para o usuário logado
+    # Busca mensagens trocadas (só as visíveis para o current_user)
     conversation_messages = Message.objects.filter(
         Q(sender=current_user, recipient=target_user) | 
         Q(sender=target_user, recipient=current_user),
-        user=current_user  # keyword vem DEPOIS
+        user=current_user
     ).order_by('date')
 
+    # Marca como lidas APENAS as mensagens recebidas pelo current_user
+    conversation_messages.filter(sender=target_user, recipient=current_user, is_read=False).update(is_read=True)
 
-    # Atualiza as mensagens recebidas como lidas
-    conversation_messages.filter(sender=target_user, recipient=current_user).update(is_read=True)
-
-    # Zera o contador de não lidas na sidebar
+    # Atualiza a contagem de não lidas na lista de conversas
     for thread in conversation_threads:
         if thread['user'].username == username:
             thread['unread'] = 0
@@ -87,6 +79,7 @@ def message_detail(request, username):
 
     template = loader.get_template('message-detail.html')
     return HttpResponse(template.render(context, request))
+
 
 
 @login_required

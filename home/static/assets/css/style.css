@@ -1098,7 +1098,6 @@ Detail page
     overflow-y: scroll;
     flex: 1;
     scrollbar-width: none;
-    box-shadow: 0px 5px 15px rgba(0,0,0,0.25);
     border-radius: 16px;
     
 }
@@ -1113,6 +1112,11 @@ Detail page
     align-items: center;
     border-radius: 8px;
     padding: 8px;
+
+}
+
+.pm-item-active {
+    background: green;
 }
 
 
@@ -1278,9 +1282,12 @@ Detail page
 /* Add new add page */
 /* ======================================== */
 
+.back-icon {
+    margin-bottom: var(--space-8);
+}
+
 .back-icon a i {
     font-size: 32px;
-    margin-bottom: var(--space-2);
 }
 
 .ad-title {
