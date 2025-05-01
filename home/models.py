@@ -51,7 +51,7 @@ class UserAd(models.Model):
         variations={'thumb': {'width': 500, 'height': 300, 'crop': True}},
         null=True, blank=True
     )
-    title = models.CharField(max_length=255)
+    title = models.CharField(max_length=255, default='I am advertising in the Nova Classified')
     slug = models.SlugField(max_length=255, unique=True, null=True, blank=True)
     CATEGORY_CHOICES = [
         ('cleaning', 'Cleaning Services'),

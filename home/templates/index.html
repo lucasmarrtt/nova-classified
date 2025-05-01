@@ -129,7 +129,7 @@
                                  </div>
                                  <div class="icon-item">
                                      <i class='bx bxs-category' ></i>
-                                     {{ user_ad.category|truncatechars:20 }}
+                                     {{ user_ad.get_category_display|truncatechars:20 }}
                                  </div>
                                  <div class="icon-item">
                                      <i class='bx bxs-phone' ></i>
@@ -181,6 +181,7 @@
                     </div>
                     <div class="card-item-info">
                         <a href="{% url 'ad-detail' ad.slug %}"><h4>{{ ad.ad_title|truncatechars:35 }}</h4></a>
+                        <p>{{ ad.content|truncatechars:120 }}</p>
                         <div class="location-icon">
                             <i class='bx bx-map'></i>
                             <small>{{ ad.location|truncatechars:20 }}</small>
