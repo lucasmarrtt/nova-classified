@@ -1,19 +1,16 @@
 from cgitb import handler
 from unicodedata import name
 from django.urls import path, include 
-
-
-
 from home import views 
 
 
 urlpatterns = [
-    #path('', views.index, name='index'),
+    path('', views.index, name='index'),
     path('pricing/', views.pricing, name='pricing'),
     path('sign-up/', views.sign_up, name='sign-up'),
     path('sign-in/', views.sign_in, name='sign-in'),
     path('sign-out/', views.sign_out, name='sign-out'),
-    path('profile/', views.profile, name='profle'),
+    path('profile/', views.profile, name='profile'),
     path('support/', views.support, name='support'),
 
     path('ad-detail-2/<slug:slug>/', views.ad_detail_2, name='ad-detail-2'),
@@ -37,8 +34,5 @@ urlpatterns = [
 
     path('coin-promotion-modal/', views.coin_promotion_modal, name='coin-promotion-modal'),
     path('coin-promotion-modal-success/', views.coin_promotion_modal_success, name='coin-promotion-modal-success'),
-
-
-
 
 ]

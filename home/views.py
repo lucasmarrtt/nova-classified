@@ -43,6 +43,7 @@ from profiles.models import Profile
 from profiles.forms import ProfileModelForm
 from .models import UserAd, Coin
 from .forms import FreeUserAdForm, UserAdForm, RegisterUserForm
+from ad . models import Ad
 
 logger = logging.getLogger(__name__)
 
@@ -55,59 +56,35 @@ stripe.api_key = settings.STRIPE_SECRET_KEY
 
 # Create your views here.
 
+
+
+
+
+
+
+
+
 def page_not_found(request, exception):
 	return render(request, 'not-found.html')
+
 
 # View not used
 def index(request):
 
-    if request.user.is_authenticated:
-        review_count = Review.objects.filter(profile__user=request.user).count()
-    else:
-        review_count = 0
+    ad = Ad.objects.all()
+    user_ad = UserAd.objects.all().order_by('?')
 
-    profiles = Profile.objects.filter(advertiser=True, is_premium=True).order_by('?')
-    filtered_profiles = ProfileFilter(request.GET, queryset=profiles).qs
-
-    paginator = Paginator(filtered_profiles, 11)
-    page_number = request.GET.get('page')
-    page_obj = paginator.get_page(page_number)
+    # Paginator Block
+    paginator = Paginator(ad, 10)   
+    page_number = request.GET.get("page")
+    ad = paginator.get_page(page_number)
 
     context = {
-        'review_count': review_count,
-        'filter': ProfileFilter(request.GET, queryset=profiles),
-        'person_page_obj': page_obj,
+        'ad_list': ad,
+        'user_ad_list': user_ad,
     }
 
-    return render(request, 'new/index.html', context)
-
-
-'''
-def index(request):
-	context = {}
-
-	if request.user.is_authenticated:
-		review = Review.objects.filter(user=request.user).count()	
-		context['review_count'] = review
-	
-	filter = ProfileFilter(
-		request.GET, 
-		queryset = Profile.objects.filter(advertiser=True)
-	)
-
-	def get_template_names(self):
-		if self.request.htmx:
-			print("xxxx")
-		return "index.html"	
-
-	context['filter'] = filter
-	paginated_filtered_persons = Paginator(filter.qs, 12)
-	page_number = request.GET.get('page')
-	person_page_obj = paginated_filtered_persons.get_page(page_number)
-	context['person_page_obj'] = person_page_obj
-	return render(request, 'index.html', context)
-'''
-
+    return render(request, 'index.html', context)
 
 
 def pricing(request):
@@ -181,76 +158,6 @@ def ad_detail_2(request, slug):
 
     context = {'ad_detail': ad}
     return render(request, 'ad-detail-2.html', context)    
-
-
-
-'''
-@login_required
-def add_new_ad(request):
-    user = request.user
-    coins = Coin.objects.filter(user=user).first()
-
-    if not coins:
-        coins = Coin(user=user, quantity=0)  # Criar o modelo de Coin se não existir
-        coins.save()
-
-    # Verificar se o usuário já possui um anúncio gratuito
-    has_free_ad = UserAd.objects.filter(user=user, is_paid=False).exists()
-
-    if not has_free_ad:
-        # Permitir criar um anúncio gratuito
-        if request.method == "POST":
-            title = request.POST['title']
-            category = request.POST['category']
-            description = request.POST['description']
-            image_01 = request.FILES.get('image_01')  
-            image_02 = request.FILES.get('image_02')
-            image_03 = request.FILES.get('image_03')
-            zipcode = request.POST['zipcode']
-            state = request.POST['state']
-            city = request.POST['city']
-            phone = request.POST['phone']
-            
-            ad = UserAd(
-                user=user, title=title, category=category, description=description, 
-                image_01=image_01, image_02=image_02, image_03=image_03,
-                zipcode=zipcode, state=state, city=city, phone=phone, is_paid=False
-            )
-            ad.save()
-            return redirect('/profile')
-        
-        return render(request, 'add-new-ad.html')
-
-    # Caso já tenha usado o anúncio gratuito, verificar se ele tem coins suficientes
-    if coins.quantity > 0:
-        # Deduzir 1 coin para criar um anúncio pago
-        if request.method == "POST":
-            title = request.POST['title']
-            category = request.POST['category']
-            description = request.POST['description']
-            image_01 = request.FILES.get('image_01')  
-            image_02 = request.FILES.get('image_02')
-            image_03 = request.FILES.get('image_03')
-            zipcode = request.POST['zipcode']
-            state = request.POST['state']
-            city = request.POST['city']
-            phone = request.POST['phone']
-            
-            ad = UserAd(
-                user=user, title=title, category=category, description=description, 
-                image_01=image_01, image_02=image_02, image_03=image_03,
-                zipcode=zipcode, state=state, city=city, phone=phone, is_paid=True
-            )
-            ad.save()
-
-            # Deduzir uma coin
-            coins.quantity -= 1
-            coins.save()
-            return redirect('/profile')
-    
-    # Se o usuário não tem coins e já usou o anúncio gratuito, mostrar mensagem de erro
-    return render(request, 'add-new-ad.html', {"error": "Você não possui créditos suficientes para criar um novo anúncio."})
-'''
 
 
 @login_required
@@ -416,187 +323,6 @@ def stripe_webhook(request):
         coin.save()
 
     return HttpResponse(status=200)
-
-
-
-
-
-
-########################################
-# Strip Configuration Start #
-########################################
-
-
-'''
-def add_new_ad(request):
-    if request.method == 'POST':
-        user = request.user
-        form = UserAdForm(request.POST, request.FILES)
-
-        existing_free_ad = UserAd.objects.filter(user=user, is_paid=False).exists()
-
-        if existing_free_ad:
-            try:
-                if form.is_valid():
-                    ad_data = {
-                        'title': form.cleaned_data.get('title', ''),
-                        'category': form.cleaned_data.get('category', ''),
-                        'description': form.cleaned_data.get('description', ''),
-                        'zipcode': form.cleaned_data.get('zipcode', ''),
-                        'city': form.cleaned_data.get('city', ''),
-                        'state': form.cleaned_data.get('state', ''),
-                        'phone': form.cleaned_data.get('phone', ''),
-                        'user_id': user.id
-                    }
-
-                    # Salvar as imagens temporariamente
-                    for img_field in ['image_01', 'image_02', 'image_03']:
-                        if img_field in request.FILES:
-                            file = request.FILES[img_field]
-                            temp_path = default_storage.save(f'temp/{file.name}', ContentFile(file.read()))
-                            ad_data[img_field] = temp_path
-
-                    request.session['ad_data'] = ad_data
-
-                    checkout_session = stripe.checkout.Session.create(
-                        payment_method_types=['card'],
-                        line_items=[{
-                            'price_data': {
-                                'currency': 'usd',
-                                'product_data': {
-                                    'name': 'User Ad',
-                                },
-                                'unit_amount': 99,
-                            },
-                            'quantity': 1,
-                        }],
-                        mode='payment',
-                        success_url=request.build_absolute_uri('/ads/success/'),
-                        cancel_url=request.build_absolute_uri('/ads/cancel/'),
-                    )
-
-                    return HttpResponseRedirect(checkout_session.url)
-
-                else:
-                    return JsonResponse({'error': 'Dados inválidos'}, status=400)
-
-            except Exception as e:
-                return JsonResponse({'error': str(e)}, status=500)
-
-        else:
-            if form.is_valid():
-                ad = form.save(commit=False)
-                ad.user = user
-                ad.is_paid = False
-                ad.save()
-
-                return HttpResponseRedirect('/profile')
-            else:
-                return JsonResponse({'error': 'Dados inválidos'}, status=400)
-
-    else:
-        form = UserAdForm()
-
-    return render(request, 'add-new-ad.html', {'form': form})
-
-
-
-
-
-@csrf_exempt
-def stripe_webhook(request):
-    payload = request.body
-    sig_header = request.META.get('HTTP_STRIPE_SIGNATURE')
-    endpoint_secret = settings.STRIPE_WEBHOOK_SECRET
-    event = None
-
-    try:
-        event = stripe.Webhook.construct_event(
-            payload, sig_header, endpoint_secret
-        )
-    except ValueError as e:
-        logger.error("Payload inválido recebido no webhook.")
-        return JsonResponse({'error': 'Invalid payload'}, status=400)
-    except stripe.error.SignatureVerificationError as e:
-        logger.error("Assinatura inválida no webhook.")
-        return JsonResponse({'error': 'Invalid signature'}, status=400)
-
-    if event['type'] == 'checkout.session.completed':
-        session = event['data']['object']
-        try:
-            ad_data = session.get('metadata', {})
-            user_id = ad_data.get('user_id')
-            user = User.objects.get(id=user_id)
-
-            ad = UserAd(
-                user=user,
-                title=ad_data.get('title'),
-                category=ad_data.get('category'),
-                description=ad_data.get('description'),
-                zipcode=ad_data.get('zipcode'),
-                city=ad_data.get('city'),
-                state=ad_data.get('state'),
-                phone=ad_data.get('phone'),
-                is_paid=True
-            )
-
-            # Carregar as imagens salvas temporariamente
-            for img_field in ['image_01', 'image_02', 'image_03']:
-                temp_path = ad_data.get(img_field)
-                if temp_path:
-                    with default_storage.open(temp_path, 'rb') as f:
-                        file_content = ContentFile(f.read())
-                        setattr(ad, img_field, file_content)
-
-            ad.save()
-
-            # Remover arquivos temporários
-            for temp_path in ad_data.values():
-                if temp_path and default_storage.exists(temp_path):
-                    default_storage.delete(temp_path)
-
-        except Exception as e:
-            logger.error(f"Erro ao processar evento de webhook: {str(e)}")
-            return JsonResponse({'error': 'Erro ao processar o evento de pagamento.'}, status=500)
-
-    return JsonResponse({'status': 'success'})
-
-
-
-
-def checkout_success(request):
-    ad_data = request.session.pop('ad_data', None)
-
-    if ad_data:
-        user = request.user
-        ad = UserAd(
-            user=user,
-            title=ad_data['title'],
-            category=ad_data['category'],
-            description=ad_data['description'],
-            zipcode=ad_data['zipcode'],
-            city=ad_data['city'],
-            state=ad_data['state'],
-            phone=ad_data['phone'],
-            image_01=ad_data['image_01'],  # URL das imagens
-            image_02=ad_data['image_02'],
-            image_03=ad_data['image_03'],
-            is_paid=True
-        )
-        ad.save()
-        return render(request, 'checkout-success.html', {'ad': ad})
-
-    return JsonResponse({'error': 'Dados do anúncio não encontrados na sessão.'}, status=400)
-
-def checkout_cancel(request):
-    return render(request, 'checkout_cancel.html', {
-        'message': 'Pagamento cancelado. Tente novamente.'
-    })
-'''
-
-####################
-# Strip Configuration End #
-####################
 
 
 @login_required

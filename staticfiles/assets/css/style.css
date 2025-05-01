@@ -1098,7 +1098,6 @@ Detail page
     overflow-y: scroll;
     flex: 1;
     scrollbar-width: none;
-    box-shadow: 0px 5px 15px rgba(0,0,0,0.25);
     border-radius: 16px;
     
 }
@@ -1113,6 +1112,11 @@ Detail page
     align-items: center;
     border-radius: 8px;
     padding: 8px;
+
+}
+
+.pm-item-active {
+    background: green;
 }
 
 
@@ -1275,12 +1279,15 @@ Detail page
 
 
 /* ======================================== */
-/* New ad page */
+/* Add new add page */
 /* ======================================== */
+
+.back-icon {
+    margin-bottom: var(--space-8);
+}
 
 .back-icon a i {
     font-size: 32px;
-    margin-bottom: var(--space-2);
 }
 
 .ad-title {
@@ -1291,7 +1298,7 @@ Detail page
 .form-ad form {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: var(--space-3);
 }
 
 .ad-form-item {
@@ -1306,6 +1313,8 @@ Detail page
     justify-content: space-between;
 }
 
+
+
 .afi-img label {
     position: relative;
     width: 33%;
@@ -1316,6 +1325,8 @@ Detail page
     align-items: center;
     cursor: pointer;
 }
+
+
 
 .afi-img label i {
     font-size: 24px;
@@ -1395,15 +1406,16 @@ label img.img-preview {
 .send-btn {
     margin-bottom: 48px;
     float: right;
+    align-self: flex-end;
 }
 
 .send-btn button {
     height: 32px;
     float: left;
-    background: var(--white-color);
     color: var(--black-color);
     border: none;
     cursor: pointer;
+    font-weight: 700;
 }
 
 /* ==================== */
@@ -1415,23 +1427,25 @@ label img.img-preview {
 /* Ad created page */
 /* ======================================== */
 
+#ad-created-page {
+    
+}
+
 #ad-created-page h2 {
     margin-bottom: 128px;
 }
 
 .created-ad-list {
-
-        
     display: flex;
     flex-direction: column;
-    gap: 48px;
-
+    gap: var(--space-3);
 }
 
 .ad-item {
     border: 1px solid var(--orange-color);
     border-radius: 16px;
-    min-height: 72px;
+    min-height: 88px;
+    max-height: 88px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1442,9 +1456,27 @@ label img.img-preview {
     border: 1px solid var(--blue-color) !important;
 }
 
-.ad-title {
+.ai-ad-title {
     flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
+
+.ai-ad-title span {
+    display: flex;
+    gap: 8px;
+    justify-content: start;
+    align-items: center;
+    font-size: 13px;
+}
+
+.ai-ad-title span b {
+    color: var(--orange-color);
+}
+
+
 
 .ad-edit {
     width: 56px;
@@ -1458,6 +1490,12 @@ label img.img-preview {
     cursor: pointer;
 }
 
+.ad-edit i:hover {
+    font-size: 32px;
+    cursor: pointer;
+    color: var(--blue-color);
+    transition: 0.5s;
+}
 
 /* ======================================== */
 /* Support page */
@@ -1626,3 +1664,26 @@ label img.img-preview {
     align-items: center;
     gap: var(--space-1);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ======================================== */
+/* Coin promotion modal */
+/* ======================================== */
+

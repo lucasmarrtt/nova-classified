@@ -68,3 +68,4 @@ admin.AdminSite.index_title = 'Sistema de gerenciamento Nexxt'
 
 
 handler404 = 'home.views.page_not_found'
+

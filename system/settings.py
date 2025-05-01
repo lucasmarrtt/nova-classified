@@ -34,12 +34,10 @@ SECRET_KEY = 'django-insecure-k4okc__5v6knz%ja1ig8=9c7z15imy9#97ck&6h85s%49_k%h!
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False 
 
-#DEBUG = os.getenv('DJANGO_DEBUG', 'False') == 'True'
-
-ALLOWED_HOSTS = ['*', 'novaclassified.me', 'e087-177-75-56-236.ngrok-free.app']
+ALLOWED_HOSTS = ['*', 'novaclassified.me', 'e087-177-75-56-236.ngrok-free.app', '127.0.0.1']
 
 # Precisa disso se não, não funciona mais 
-CSRF_TRUSTED_ORIGINS = ['https://novaclassified.me', 'https://www.novaclassified.me', 'http://novaclassified.me', 'http://wwww.novaclassified.me', 'http://localhost:8000/']
+CSRF_TRUSTED_ORIGINS = ['https://novaclassified.me', 'https://www.novaclassified.me', 'http://novaclassified.me', 'http://www.novaclassified.me', 'http://localhost:8000']
 #CSRF_TRUSTED_ORIGINS = ['https://e087-177-75-56-236.ngrok-free.app' ]
 
 
@@ -273,3 +271,44 @@ CELERY_BEAT_SCHEDULE = {
         'schedule': 1800.0,  # A cada 1800.0 segundos (30 minutos)
     },
 }
+
+
+
+'''
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'verbose': {
+            'format': '{levelname} {asctime} {module} {process:d} {thread:d} {message}',
+            'style': '{',
+        },
+    },
+    'handlers': {
+        'file': {
+            'level': 'DEBUG',
+            'class': 'logging.FileHandler',
+            'filename': os.path.join(BASE_DIR, 'django_errors.log'),
+            'formatter': 'verbose',
+        },
+        'console': {
+            'level': 'DEBUG',
+            'class': 'logging.StreamHandler',
+            'formatter': 'verbose',
+        },
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['file', 'console'],
+            'level': 'DEBUG',
+            'propagate': True,
+        },
+        'django.request': {
+            'handlers': ['file', 'console'],
+            'level': 'DEBUG',
+            'propagate': False,
+        },
+    },
+}
+
+'''
