@@ -1,5 +1,5 @@
 aiohappyeyeballs==2.4.6
-aiohttp==3.11.13
+aiohttp==3.11.2
 aiosignal==1.2.0
 amqp==5.3.1
 asgiref==3.8.1
@@ -18,7 +18,7 @@ click-didyoumean==0.3.1
 click-plugins==1.1.1
 click-repl==0.3.0
 cron-descriptor==1.4.5
-dj-database-url==1.0.0
+dj-database-url<1.0
 dj-static==0.0.6
 Django==3.2
 django-ckeditor-5==0.2.13
