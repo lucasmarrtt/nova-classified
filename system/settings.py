@@ -32,7 +32,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-k4okc__5v6knz%ja1ig8=9c7z15imy9#97ck&6h85s%49_k%h!'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False 
+DEBUG = True 
 
 ALLOWED_HOSTS = ['*', 'novaclassified.me', 'e087-177-75-56-236.ngrok-free.app', '127.0.0.1']
 
@@ -148,7 +148,7 @@ WSGI_APPLICATION = 'system.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/3.2/ref/settings/#databases
 
-'''
+
 
 DATABASES = {
     'default': {
@@ -164,10 +164,10 @@ import dj_database_url
 
 DATABASES = {
     'default': dj_database_url.config(
-        default='postgres://avnadmin:AVNS_BZv2xommXM-Adc2rZmv@nova-classified-lucasschnneider009-5267.i.aivencloud.com:15492/defaultdb?sslmode=require'
+        default='postgres://avnadmin:AVNS_0wOfJ-Xi9jkiXr0p3Ib@nexxt-lucasschnneider-7266.c.aivencloud.com:16450/defaultdb?sslmode=require'
     )
 }
-
+'''
 
 
 # Password validation

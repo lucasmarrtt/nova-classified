@@ -108,7 +108,7 @@
 
 
 
-
+           {% if user_ad_list %}
            <div class="user-ad-slider">
                  {% for user_ad in user_ad_list %}
                  <a href="{% url 'ad-detail-2' user_ad.slug %}">
@@ -141,6 +141,7 @@
                  </a>
                  {% endfor %}
              </div>
+             {% endif %}
 
 
 
