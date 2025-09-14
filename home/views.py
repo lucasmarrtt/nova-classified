@@ -71,7 +71,7 @@ def page_not_found(request, exception):
 # View not used
 def index(request):
 
-    ad = Ad.objects.all()
+    ad = Ad.objects.all().order_by('-created')
     user_ad = UserAd.objects.all().order_by('?')
 
     # Paginator Block

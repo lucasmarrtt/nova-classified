@@ -371,7 +371,9 @@
 
         
 
-        /* ==========  Get zipcode add new ad page ========== */
+        /* ====================
+        Get zipcode add new ad page 
+        ==================== */
 
         function formatZipCode() {
             const zipcodeInput = document.getElementById('zipcode');
@@ -410,6 +412,14 @@
                 alert('Failed to fetch data. ZIP code might be incorrect, or the API could be down. Please check and try again.');
             }
         }
+
+
+        /* ==================== 
+        Slider automático + arrastar
+        ==================== */
+
+        
+
 
 
 

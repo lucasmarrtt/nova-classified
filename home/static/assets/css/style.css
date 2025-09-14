@@ -47,9 +47,9 @@
 :root {
     /* --black-color: #0c0f14; */
 
-    --black-color: #2a3447;
-    --white-color: #FEFFFE;
-    --independence-color: #465670;
+    --black-color: #191919;
+    --white-color: #F8FFE5;
+    --independence-color: #333333;
     --blue-color: #49beff;
     --orange-color: #FFB140;
 
@@ -247,6 +247,7 @@ body {
     font-family: "Poppins", sans-serif;
     margin: 0;
     padding: 0;
+    overflow-x: hidden;
 }
 
 body {
@@ -256,7 +257,7 @@ body {
 
 main {
     color: white;
-    padding: 3% 5%;
+    padding: 0 5%;
     min-height: 100dvh;
     /*   apagar esses estilos baixo se de problemas no layout */
     display: flex;
@@ -269,15 +270,14 @@ main {
 
 /* ===== Header ===== */
 header {
-    margin-bottom: 32px;
+    margin-bottom: var(--space-5);
     position: sticky;
     top: 0;
     width: 100%;
-    height: 56px;
+    height: 88px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     background: var(--black-color);
     z-index: 2;
 }
@@ -449,61 +449,84 @@ header {
     border: 0;
 }
 
-/* ====== Swiper ====== */
-.swiper {
-    margin-bottom: 32px;
-    width: 100%;
-    height: 144px;
-}
 
-.swiper-slide {
-    text-align: center;
-    font-size: 16px; 
+.hero-slider {
     display: flex;
-    justify-content: center;
+    justify-content: start;
     align-items: center;
+    height: auto;
+    overflow-x: scroll;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+    margin-right: -5%;
+
+    scroll-behavior: smooth; /* animação suave */
+    -ms-overflow-style: none;  /* IE e Edge */
+    scrollbar-width: none;     /* Firefox */
 }
 
-.swiper-slide img {
+.hero-slider ::-webkit-scrollbar {
+    display: none; /* Safari e Chrome */
+}
+
+.hero-slider-img {
+    position: relative;
+    width: 272px;
+    height: 144px;
+    flex: 0 0 250px;
+    background: yellow;
     border-radius: 16px;
-    display: block;
+}
+
+.hero-slider-img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    position: relative; /* ou pode remover completamente o position */
+    border-radius: var(--space-1);
 }
 
-.swiper-slide {
-    width: 80%;
+
+.categories {
+    min-height: auto;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    overflow-x: scroll;
+    margin-right: -5%;
+    gap: var(--space-1);
+    margin-bottom: 32px;
+
+    scroll-behavior: smooth; /* animação suave */
+    -ms-overflow-style: none;  /* IE e Edge */
+    scrollbar-width: none;     /* Firefox */
 }
 
-.swiper-slide:nth-child(1n) {
-    width: 80%;
+.categories::-webkit-scrollbar {
+    display: none; /* Safari e Chrome */
 }
 
-.swiper-slide:nth-child(2n) {
-    width: 80%;
+.categories-item  {
+    position: relative;
+    min-height: 56px;
+    min-width: 56px;
+    background: var(--independence-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100%;
+    flex: 0 0 56px;
 }
 
-.swiper-slide:nth-child(3n) {
-    width: 80%;
+.categories-item  img {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    color red;
 }
-
-.swiper-slide:nth-child(4n) {
-    width: 80%;
-}
-
-.swiper-slide:nth-child(5n) {
-    width: 80%;
-}
-/* ====== Swiper end ====== */
-
-
-
-
-
 
 .text-description-one {
-    margin-bottom: 32px;
+    margin-bottom: var(--space-2);
 }
 
 .text-description-one span{
@@ -525,49 +548,47 @@ header {
     margin-bottom: 32px;
 }
 
-/* Estilos do Novo Slider de Categorias */
 
 
-.myCategorySwiper .swiper-slide {
-    width: 80%;
-}
 
-#category-icon {
-    height: 100px;
-    margin-bottom: 48px;
-}
 
-#category-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-}
-
-#category-item a img {
-    width: 32px;
-    height: auto;
-}
 
 .card {
+    /*
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(calc(50% - 6.5px), 1fr)); /* Definindo duas colunas */
+    grid-template-columns: repeat(auto-fit, minmax(calc(50% - 6.5px), 1fr)); /* Definindo duas colunas 
     gap: 13px;
     margin: 34px 0;
+    */
+    overflow-x: scroll;
+    display: flex;
+    gap: var(--space-1);
+    scroll-behavior: smooth; /* animação suave */
+    -ms-overflow-style: none;  /* IE e Edge */
+    scrollbar-width: none;     /* Firefox */
+
+    margin-right: -5%;
+    margin-bottom: var(--space-5);
 }
 
 .card-item {
     position: relative;
-    min-height: 200px;
-    border-radius: 16px;
-    margin-bottom: 8px;
+    height: 124px;
+    border-radius: 8px;
+    
     background: var(--independence-color);
     padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 290px;
+    flex: 0 0 290px;
+
 }
 
 .card-item-img {
-    width: 100%;
+
+    width: 88px;
     height: 88px;
 }
 
@@ -575,25 +596,25 @@ header {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 16px;
+    border-radius: 8px;
 }
 
 .card-item-info {
+    flex: 1;
     position: relative;
-    padding: 16px 0;
     word-wrap: break-word; /* Quebra palavras longas para caberem no contêiner */
 }
 .card-item-info a h4 {
     white-space: normal; /* Permite que o texto quebre automaticamente */
-    margin-bottom: var(--space-1);
+
 }
 
 .location-icon {
+    
     display: flex;
     justify-content: flex-start;
     align-items: center;
     gap: 8px;
-    margin: 16px 0 24px 0;
     color: var(--blue-color);
 }
 

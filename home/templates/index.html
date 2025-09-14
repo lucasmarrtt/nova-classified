@@ -36,15 +36,20 @@
                 <h1>Nova Classified - Connecting you to what matters.</h1>
             </div>
             
-            <!-- Swiper -->
-            <div class="swiper mySwiper">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide"><img src="{% static 'assets/images/the-best-classified-ad-plataform.png' %}" alt="nova classified"></div>
-                    <div class="swiper-slide"><img src="{% static 'assets/images/optional-services-classified.png' %}" alt="nova classified ad"></div>
-                    <div class="swiper-slide"><img src="{% static 'assets/images/optional-services-ad.png' %}" alt="nova classified new york"></div>
+
+            <div class="hero-slider auto-scroll">
+                <div class="hero-slider-img">
+                    <img src="{% static 'assets/images/optional-services-ad.png' %}">
                 </div>
-                <!-- <div class="swiper-pagination"></div> -->
+                <div class="hero-slider-img">
+                    <img src="{% static 'assets/images/classified-ad.png' %}">
+                </div>
+                <div class="hero-slider-img">
+                    <img src="{% static 'assets/images/optional-services-ad.png' %}">
+                </div>
             </div>
+
+
             <!-- Text Start -->
             <div class="text-description-one">
                 <span >
@@ -52,64 +57,57 @@
                     <h5>Categories</h5>
                 </span>
             </div>
-            <!-- Category item -->
 
-            <!-- Novo Slider de Categorias -->
-            <div class="swiper myCategorySwiper" id="category-icon">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/cleaning.svg' %}" alt="classified ad"></a>
-                        <small>Cleaning</small>
-                    </div>
-                    <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/real-estate.svg' %}" alt="Craigslist ad"></a>
-                        <small>Real Estate</small>
-                    </div>
-                    <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/shipping.svg' %}" alt="craigslist"></a>
-                        <small>shipping</small>
-                    </div>
-                    <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/service.svg' %}" alt="the best classified ad"></a>
-                        <small>Services</small>
-                    </div>
-                    <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/sale.svg' %}" alt="classified plataform"></a>
-                        <small>Sale</small>
-                    </div>
-                    <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/computer.svg' %}" alt="classified usa"></a>
-                        <small>Computer</small>
-                    </div>
-                    <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/car.svg' %}" alt="classified ad los angeles"></a>
-                        <small>Car</small>
-                    </div>
-                    <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/repair.svg' %}" alt="nova classified los angeles"></a>
-                        <small>Repair</small>
-                    </div>
-                    <div class="swiper-slide" id="category-item">
-                        <a href=""><img src="{% static 'assets/images/fitness.svg' %}" alt="classified ad miami"></a>
-                        <small>Fitness</small>
-                    </div>
-                </div>   
+            <!--- ===============
+            Categories 
+            =============== --->
+            <div class="categories">
+                <div class="categories-item">
+                    <img src="{% static 'assets/images/cleaning.svg' %}">
+                </div>
+                <div class="categories-item">
+                    <img src="{% static 'assets/images/real-estate.svg' %}" alt="Craigslist ad">
+                </div>
+                <div class="categories-item">
+                    <img src="{% static 'assets/images/shipping.svg' %}" alt="craigslist">
+                </div>
+                <div class="categories-item">
+                    <img src="{% static 'assets/images/service.svg' %}" alt="the best classified ad">
+                </div>
+                <div class="categories-item">
+                    <img src="{% static 'assets/images/sale.svg' %}" alt="classified plataform">
+                </div>
+                <div class="categories-item">
+                    <img src="{% static 'assets/images/computer.svg' %}" alt="classified usa">
+                </div>
+                <div class="categories-item">
+                    <img src="{% static 'assets/images/car.svg' %}" alt="classified ad los angeles">
+                </div>
+                <div class="categories-item">
+                    <img src="{% static 'assets/images/repair.svg' %}" alt="nova classified los angeles">
+                </div>
+                <div class="categories-item">
+                    <img src="{% static 'assets/images/fitness.svg' %}" alt="classified ad miami">
+                </div>
             </div>
 
+        
 
 
+            {% if user_ad_list %}
             <div class="text-description-one separator">
                 <span >
                     <i class='bx bxs-star' ></i>
                     <h5>featured ads</h5>
                 </span>
             </div>
+            {% endif %}
 
 
 
 
            {% if user_ad_list %}
-           <div class="user-ad-slider">
+           <article class="user-ad-slider">
                  {% for user_ad in user_ad_list %}
                  <a href="{% url 'ad-detail-2' user_ad.slug %}">
                      <div class="uas-item">
@@ -140,7 +138,7 @@
                      </div>
                  </a>
                  {% endfor %}
-             </div>
+             </article>
              {% endif %}
 
 
@@ -170,7 +168,7 @@
 
 
             <!-- ========== Card start ========== -->
-            <div class="card">
+            <div class="card auto-scroll">
                 {% for ad in ad_list %}
                 <div class="card-item">
                     <div class="card-item-img">
@@ -181,8 +179,8 @@
                         {% endif %}
                     </div>
                     <div class="card-item-info">
-                        <a href="{% url 'ad-detail' ad.slug %}"><h4>{{ ad.ad_title|truncatechars:35 }}</h4></a>
-                        <p>{{ ad.content|truncatechars:120 }}</p>
+                        <a href="{% url 'ad-detail' ad.slug %}"><h5>{{ ad.ad_title|truncatechars:35 }}</h5></a>
+                        {% comment %}<p>{{ ad.content|truncatechars:120 }}</p>{% endcomment %}
                         <div class="location-icon">
                             <i class='bx bx-map'></i>
                             <small>{{ ad.location|truncatechars:20 }}</small>
@@ -192,6 +190,42 @@
                 </div>
                 {% endfor %}
             </div>
+
+
+            <div class="text-description-one">
+                <span >
+                    <i class='bx bxs-hot'></i>
+                    <h5>Featured Ads</h5>
+                </span>
+            </div>
+             <!-- ========== Card start ========== -->
+            <div class="card auto-scroll">
+                {% for ad in ad_list %}
+                <div class="card-item">
+                    <div class="card-item-img">
+                        {% if ad.img_src == 'No image' %}
+                        <img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad chicago">
+                        {% else %}
+                        <img src="{{ ad.img_src }}" alt="nova classified is best">
+                        {% endif %}
+                    </div>
+                    <div class="card-item-info">
+                        <a href="{% url 'ad-detail' ad.slug %}"><h5>{{ ad.ad_title|truncatechars:35 }}</h5></a>
+                        {% comment %}<p>{{ ad.content|truncatechars:120 }}</p>{% endcomment %}
+                        <div class="location-icon">
+                            <i class='bx bx-map'></i>
+                            <small>{{ ad.location|truncatechars:20 }}</small>
+                        </div>
+                        <a class="card-item-open"><i class='bx bxs-right-top-arrow-circle'></i></a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+
+
+
+
 
             {% if ad_list %}
             <!-- ========== Paginator ========== -->
@@ -308,88 +342,236 @@
 
     <script>
         // Funções para manipular cookies
-function setCookie(name, value, days) {
-    const date = new Date();
-    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-    const expires = "expires=" + date.toUTCString();
-    document.cookie = name + "=" + value + ";" + expires + ";path=/";
-}
-
-function getCookie(name) {
-    const nameEQ = name + "=";
-    const ca = document.cookie.split(';');
-    for(let i = 0; i < ca.length; i++) {
-        let c = ca[i];
-        while (c.charAt(0) === ' ') c = c.substring(1, c.length);
-        if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
-    }
-    return null;
-}
-
-// Função para verificar se veio do anúncio específico
-function isFromSpecificGoogleAd() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const utmSource = urlParams.get('utm_source');
-    const utmMedium = urlParams.get('utm_medium');
-    const utmCampaign = urlParams.get('utm_campaign');
-
-    // Só retorna true se todos os parâmetros baterem exatamente com o seu anúncio
-    return utmSource === 'google' && 
-           utmMedium === 'cpc' && 
-           utmCampaign === 'nova-classified-novos-clientes';
-}
-
-// Elementos do DOM
-const modal = document.getElementById('coinPromotionModal');
-const closeModal = document.getElementById('coinPromotionModalClose');
-const actionLink = document.getElementById('coinPromotionModalAction');
-
-// Verifica se o modal deve aparecer
-function shouldShowModal() {
-    const completed = getCookie('coinPromotionModalCompleted');
-    const closed = getCookie('coinPromotionModalClosed');
-    const now = new Date().getTime();
-
-    // Só prossegue se veio do anúncio específico
-    if (!isFromSpecificGoogleAd()) {
-        return false;
-    }
-
-    if (completed === 'true') {
-        return false; // Não mostra se o usuário clicou na ação
-    }
-
-    if (closed) {
-        const closedTime = parseInt(closed);
-        const twoDays = 2 * 24 * 60 * 60 * 1000;
-        if (now - closedTime < twoDays) {
-            return false; // Não mostra se fechado há menos de 2 dias
+        function setCookie(name, value, days) {
+            const date = new Date();
+            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+            const expires = "expires=" + date.toUTCString();
+            document.cookie = name + "=" + value + ";" + expires + ";path=/";
         }
-    }
-    return true;
-}
 
-// Mostra o modal
-function showModal() {
-    modal.style.display = 'flex';
-}
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for(let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+            }
+            return null;
+        }
 
-// Fecha o modal
-closeModal.onclick = function() {
-    modal.style.display = 'none';
-    setCookie('coinPromotionModalClosed', new Date().getTime(), 2); // Cookie expira em 2 dias
-};
+        // Função para verificar se veio do anúncio específico
+        function isFromSpecificGoogleAd() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const utmSource = urlParams.get('utm_source');
+            const utmMedium = urlParams.get('utm_medium');
+            const utmCampaign = urlParams.get('utm_campaign');
 
-// Ação do link
-actionLink.onclick = function(e) {
-    modal.style.display = 'none';
-    setCookie('coinPromotionModalCompleted', 'true', 365); // Cookie expira em 1 ano
-};
+            // Só retorna true se todos os parâmetros baterem exatamente com o seu anúncio
+            return utmSource === 'google' && 
+                   utmMedium === 'cpc' && 
+                   utmCampaign === 'nova-classified-novos-clientes';
+        }
 
-// Verifica e mostra o modal após 10 segundos
-if (shouldShowModal()) {
-    setTimeout(showModal, 10000); // 10 segundos
-}
+        // Elementos do DOM
+        const modal = document.getElementById('coinPromotionModal');
+        const closeModal = document.getElementById('coinPromotionModalClose');
+        const actionLink = document.getElementById('coinPromotionModalAction');
+
+        // Verifica se o modal deve aparecer
+        function shouldShowModal() {
+            const completed = getCookie('coinPromotionModalCompleted');
+            const closed = getCookie('coinPromotionModalClosed');
+            const now = new Date().getTime();
+
+            // Só prossegue se veio do anúncio específico
+            if (!isFromSpecificGoogleAd()) {
+                return false;
+            }
+
+            if (completed === 'true') {
+                return false; // Não mostra se o usuário clicou na ação
+            }
+
+            if (closed) {
+                const closedTime = parseInt(closed);
+                const twoDays = 2 * 24 * 60 * 60 * 1000;
+                if (now - closedTime < twoDays) {
+                    return false; // Não mostra se fechado há menos de 2 dias
+                }
+            }
+            return true;
+        }
+
+        // Mostra o modal
+        function showModal() {
+            modal.style.display = 'flex';
+        }
+
+        // Fecha o modal
+        closeModal.onclick = function() {
+            modal.style.display = 'none';
+            setCookie('coinPromotionModalClosed', new Date().getTime(), 2); // Cookie expira em 2 dias
+        };
+
+        // Ação do link
+        actionLink.onclick = function(e) {
+            modal.style.display = 'none';
+            setCookie('coinPromotionModalCompleted', 'true', 365); // Cookie expira em 1 ano
+        };
+
+        // Verifica e mostra o modal após 10 segundos
+        if (shouldShowModal()) {
+            setTimeout(showModal, 10000); // 10 segundos
+        }
+
+
+
+
+
+
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Seleciona todos os sliders com a classe .auto-scroll
+    const sliders = document.querySelectorAll('.auto-scroll');
+
+    sliders.forEach(slider => {
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+        let raf;
+        let isAutoScrolling = false;
+        let autoScrollStartTime;
+        let moveTimeout;
+
+        // Configurações personalizáveis
+        const SCROLL_DURATION = 15000; // duração do auto-scroll (15s)
+        const SCROLL_SPEED = 10;       // pixels por tick (mais lento)
+        const TICK_INTERVAL = 50;      
+        const RESET_TRANSITION = 500;  
+
+        // Função para iniciar o auto-scroll suave
+        function startAutoScroll() {
+            if (isAutoScrolling) return;
+            isAutoScrolling = true;
+            autoScrollStartTime = Date.now();
+
+            function scrollStep() {
+                if (!isAutoScrolling || Date.now() - autoScrollStartTime > SCROLL_DURATION) {
+                    stopAutoScroll();
+                    return;
+                }
+
+                slider.scrollLeft += SCROLL_SPEED / (1000 / TICK_INTERVAL);
+                raf = requestAnimationFrame(scrollStep);
+
+                // Se chegou no final, agenda reset suave
+                if (slider.scrollLeft >= slider.scrollWidth - slider.clientWidth) {
+                    setTimeout(() => {
+                        slider.style.transition = `scroll-left ${RESET_TRANSITION}ms ease`;
+                        slider.scrollLeft = 0;
+                        setTimeout(() => {
+                            slider.style.transition = ''; // Remove transição após completar
+                        }, RESET_TRANSITION);
+                    }, 100);
+                }
+            }
+
+            raf = requestAnimationFrame(scrollStep);
+        }
+
+        function stopAutoScroll() {
+            isAutoScrolling = false;
+            if (raf) {
+                cancelAnimationFrame(raf);
+                raf = null;
+            }
+        }
+
+        // Cada slider começa com delay aleatório pra não ficar sincronizado
+        setTimeout(() => {
+            setInterval(() => {
+                if (!isDown && !isAutoScrolling) startAutoScroll();
+            }, 20000 + Math.random() * 5000); // 20-25s entre ciclos
+        }, Math.random() * 5000); // atraso inicial aleatório
+
+        // Eventos para drag com mouse
+        slider.addEventListener('mousedown', (e) => {
+            isDown = true;
+            slider.classList.add('active');
+            startX = e.pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+            stopAutoScroll();
+            e.preventDefault();
+        }, true);
+
+        slider.addEventListener('mouseleave', () => {
+            isDown = false;
+            slider.classList.remove('active');
+        }, true);
+
+        slider.addEventListener('mouseup', (e) => {
+            isDown = false;
+            slider.classList.remove('active');
+            e.preventDefault();
+        }, true);
+
+        slider.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            if (moveTimeout) clearTimeout(moveTimeout);
+            moveTimeout = setTimeout(() => {
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 2; // Sensibilidade
+                slider.scrollLeft = scrollLeft - walk;
+            }, 10);
+        }, true);
+
+        // Eventos para drag com touch
+        slider.addEventListener('touchstart', (e) => {
+            isDown = true;
+            startX = e.touches[0].pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+            stopAutoScroll();
+            e.preventDefault();
+        }, true);
+
+        slider.addEventListener('touchend', (e) => {
+            isDown = false;
+            e.preventDefault();
+        }, true);
+
+        slider.addEventListener('touchmove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.touches[0].pageX - slider.offsetLeft;
+            const walk = (x - startX) * 2;
+            slider.scrollLeft = scrollLeft - walk;
+        }, true);
+
+        // Suporte a teclado (setas esquerda/direita)
+        slider.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                slider.scrollLeft -= 100;
+                stopAutoScroll();
+            } else if (e.key === 'ArrowRight') {
+                slider.scrollLeft += 100;
+                stopAutoScroll();
+            }
+        });
+
+        // Torna o slider focável para teclado
+        slider.setAttribute('tabindex', '0');
+
+        // Cleanup no unload da página
+        window.addEventListener('beforeunload', () => {
+            stopAutoScroll();
+        });
+    });
+});
+
     </script>
 
     {% endif %}
