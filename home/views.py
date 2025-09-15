@@ -136,6 +136,9 @@ def sign_in(request):
 	    #return JsonResponse({'success': False, 'message': 'Invalid request method'}, status=400)
 	    return redirect('/')
 
+def login_in(request):
+    return render(request, 'sign-in.html')
+
 
 def sign_out(request):
 	logout(request)

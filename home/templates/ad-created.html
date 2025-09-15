@@ -12,59 +12,36 @@
 
 </head>
 <body>
+
+    {% include 'includes/header.html' %}
     
-    <main class="main">
-        
-        <!-- ====================
-        Header 
-        ==================== -->
-
-        {% include 'includes/header.html' %}
-
-        <!-- ====================
-        Header end 
-        ==================== -->
-
-        
-
-        <!-- ====================
-        Container  
-        ==================== -->
-        <div class="container" id="ad-created-page">
-
-            <div class="back-icon">
-                <a href="/profile">
-                    <i class='bx bx-left-arrow-alt'></i>
-                </a>
-            </div>
-
-            <div class="ad-title">
-                <h3>Ads created by you</h3>
-            </div>
-        
-            <div class="created-ad-list">
-                {% for ad in ad_list %}
-                <div class="ad-item {% if ad.is_paid == False %} free {% endif %}">
-                    <div class="ai-ad-title">
-                        <a href="{% url 'ad-detail-2' ad.slug %}">
-                            <h4 class="ad-created-title" data-title="{{ ad.title }}">{{ ad.title }}</h4>
-                        </a>
-                        <span><b>Expires in:</b>{{ ad.expires_at|date:"m/d h:i A" }}</span>
-                    </div>
-                    <div class="ad-edit">
-                        <a href="{% url 'update-ad' ad.id %}"><i class='bx bx-edit'></i></a>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-
-            {% include 'includes/utils.html' %}                                                                                 
-
+    <main class="main" id="ad-created-page">
+        <div class="back-icon">
+            <a href="/profile">
+                <i class='bx bx-left-arrow-alt'></i>
+            </a>
         </div>
-        <!-- ====================
-        Container end  
-        ==================== -->
-        
+        <div class="ad-title">
+            <h3>Ads created by you</h3>
+        </div>
+        <div class="created-ad-list">
+            {% for ad in ad_list %}
+            <div class="ad-item {% if ad.is_paid == False %} free {% endif %}">
+                <div class="ai-ad-title">
+                    <a href="{% url 'ad-detail-2' ad.slug %}">
+                        <h4 class="ad-created-title" data-title="{{ ad.title }}">{{ ad.title }}</h4>
+                    </a>
+                    <span><b>Expires in:</b>{{ ad.expires_at|date:"m/d h:i A" }}</span>
+                </div>
+                <div class="ad-edit">
+                    <a href="{% url 'update-ad' ad.id %}"><i class='bx bx-edit'></i></a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% include 'includes/utils.html' %}                                                                                 
+
     </main>
 
     {% include 'includes/js.html' %}

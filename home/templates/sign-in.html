@@ -1,0 +1,36 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Perfect Login - Nova Classified</title>
+    <meta name="robots" content="noindex">
+
+    {% include 'includes/css.html' %}
+
+</head>
+<body>
+
+    {% include 'includes/header.html' %}
+    
+    <main class="main" id="sign-in">
+        <div class="sign-in-block">
+            <div class="sign-in-block-title">
+                <h1>Perfect Login</h1>
+                <h3>quickly log in using one of your accounts</h3>
+            </div>
+            <div class="sign-in-block-btns">
+                <button><i class='bx bxl-apple'></i>Login with Apple</button>
+                <button><i class='bx bxl-google'></i>Login with Google</button>
+            </div>
+        </div>
+        {% include 'includes/utils.html' %}                                                                                 
+    </main>
+
+    {% include 'includes/js.html' %}
+
+</body>
+</html>

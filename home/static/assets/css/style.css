@@ -240,47 +240,40 @@ a {
 
 html, 
 body {
-    position: relative;
     height: 100%;
-    background: var(--black-color);
-    color: var(--white-color);
-    font-family: "Poppins", sans-serif;
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
 }
 
 body {
-    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: 5rem 1fr; /* header | main  */
+    
+    height: 100dvh;
     position: relative;
+    box-sizing: border-box;
+    background: var(--black-color);
+    color: var(--white-color);
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
 }
 
 main {
-    color: white;
-    padding: 0 5%;
-    min-height: 100dvh;
-    /*   apagar esses estilos baixo se de problemas no layout */
-    display: flex;
-    flex-direction: column;
-}
-
-.container {
-    flex: 1;
+    padding: 8% 5%;
+    overflow-Y: scroll;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
 }
 
 /* ===== Header ===== */
 header {
-    margin-bottom: var(--space-5);
-    position: sticky;
-    top: 0;
+    padding: 0 5%;
     width: 100%;
-    height: 88px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: var(--black-color);
     z-index: 2;
 }
+
+
 
 .logo-mobile {
     position: relative;
@@ -456,6 +449,7 @@ header {
     align-items: center;
     height: auto;
     overflow-x: scroll;
+    overflow-y: hidden;
     gap: var(--space-2);
     margin-bottom: var(--space-5);
     margin-right: -5%;
@@ -573,23 +567,23 @@ header {
 
 .card-item {
     position: relative;
-    height: 124px;
+    height: auto;
     border-radius: 8px;
     
     background: var(--independence-color);
     padding: 8px;
     display: flex;
-    align-items: center;
-    gap: 16px;
-    width: 290px;
-    flex: 0 0 290px;
+    align-items: start;
+    gap: 24px;
+    width: 310px;
+    flex: 0 0 310px;
 
 }
 
 .card-item-img {
 
-    width: 88px;
-    height: 88px;
+    width: 120px;
+    height: 120px;
 }
 
 .card-item-img img {
@@ -600,19 +594,25 @@ header {
 }
 
 .card-item-info {
+    height: 100%;
     flex: 1;
     position: relative;
     word-wrap: break-word; /* Quebra palavras longas para caberem no contêiner */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
 }
+
+
 .card-item-info a h4 {
     white-space: normal; /* Permite que o texto quebre automaticamente */
-
 }
 
 .location-icon {
     
     display: flex;
-    justify-content: flex-start;
+    justify-content: space-between;
     align-items: center;
     gap: 8px;
     color: var(--blue-color);
@@ -746,7 +746,7 @@ Pricing page
 ======================================== */
 
 #pricing-page {
-    margin-top: 80px;
+    
 }
 
 #pricing-page h1 {
@@ -1531,7 +1531,6 @@ label img.img-preview {
 /* ======================================== */
 
 #support-page {
-    margin-top: 80px;
 }
 
 #support-page h1 {
@@ -1713,6 +1712,55 @@ label img.img-preview {
 
 
 /* ======================================== */
-/* Coin promotion modal */
+/* Sign in */
 /* ======================================== */
 
+#sign-in {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.sign-in-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.sign-in-block-title{
+    text-align: center;
+    margin-bottom: var(--space-3);
+}
+
+.sign-in-block-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sign-in-block-btns button {
+    background: var(--independence-color);
+    color: var(--white-color);
+    width: 250px;
+    height: 48px;
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    cursor: pointer;
+
+}
+
+.sign-in-block-btns button:hover {
+    transition: 0.3s;
+    border: 1px solid var(--orange-color);
+}
+
+.sign-in-block-btns button i {
+    font-size: 16px;
+}

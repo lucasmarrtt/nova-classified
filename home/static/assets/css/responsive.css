@@ -6,8 +6,13 @@
 /* Media query para desktop */
 @media (min-width: 861px) {
 
-    header {
-        height: 89px;
+
+    body {
+        grid-template-rows: 6rem 1fr; /* header | main  */
+    }
+
+    main {
+        padding: 5%;
     }
 
     .filter-modal {
@@ -22,7 +27,12 @@
         padding: 1% 5%;
     }
     
-
+    .input-search {
+        background: var(--independence-color);
+        width: 800px;
+        border: none;
+        border-radius: 8px;
+    }
 
     .input-search form input {
         border: none;
@@ -47,19 +57,16 @@
     }
 
     #openFilterSearchModal{
-        background: var(--orange-color);
-        width: 64px;
+        
+        width: 62px;
     }
 
-
-
-
     .logo-mobile {
-        display: none;
+        display: block;
     }
 
     .logo-desktop {
-        display: block;
+        display: none;
     }
 
     .hero-slider {
@@ -86,26 +93,26 @@
     .categories {
         min-height: auto;
         display: flex;
-        justify-content: space-between;
+        justify-content: center;
         align-items: center;
         margin-right: -8%;
-        gap: 56px;
         margin-bottom: 89px;
+        gap: 88px;
     }
 
     .categories-item  {
         position: relative;
-        min-height: 113px;
-        min-width: 113px;
-        background: var(--independence-color);
-        flex: 0 0 113px;
+        min-height: 96px;
+        min-width: 96px;
+        flex: 0 0 96px;
         cursor: pointer;
+    ;
     }
 
     .categories-item  img {
         position: absolute;
-        width: 40px;
-        height: 40px;
+        width: 32px;
+        height: 32px;
         color red;
     }
 
@@ -388,4 +395,61 @@
         justify-content: center;
         align-items: center;
     }
+
+
+
+/* ======================================== */
+/* Sign in */
+/* ======================================== */
+
+#sign-in {
+    display: flex;
+    align-items: start;
+    justify-content: center;
+}
+
+.sign-in-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.sign-in-block-title{
+    text-align: center;
+    margin-bottom: var(--space-5);
+}
+
+.sign-in-block-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sign-in-block-btns button {
+    background: var(--independence-color);
+    color: var(--white-color);
+    width: 250px;
+    height: 48px;
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    cursor: pointer;
+
+}
+
+.sign-in-block-btns button:hover {
+    transition: 0.3s;
+    border: 1px solid var(--orange-color);
+}
+
+.sign-in-block-btns button i {
+    font-size: 16px;
+}
+
+
 }
