@@ -297,51 +297,29 @@
     /* Detail page  */
     /* ======================================== */
 
-    #ad-detail-page {
-        display: flex;
-        flex-direction: row-reverse;
-        justify-content: space-between;
-        gap: 16px;
-    }
-
-    .detail-img {
-        margin-top: 34px;
-        position: relative;
-        width: 100%;
-        height: 404px;
-    }
-
-    #back-icon-mobile {
-        display: none;
-    }
-
-    #back-icon-web {
-        display: block;
-    }
-
-    .detail-img img {
-        position: absolute;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-bottom-left-radius: 24px;
-        border-top-right-radius: 24px;
-    }
-
    
 
-    .detail-img {
-        margin-bottom: 144px;
-        flex: 1;
-    }
 
-    .detail-info {
-        flex: 1;
-    }
+
+
     /* ==================== */
     /* Detail page end */
     /* ==================== */
+    .ad-detail-slider {
+        height: 416px;
+        gap: 24px;
+        margin-bottom: var(--space-5);
+    }
+
+    .ad-detail-slider-item {
+        background: var(--independence-color);
+        height: 352px;
+        width: 348px;
+        max-width: 350px;
+        position: relative;
+        border-radius: 16px;
+        flex: 0 0 auto; /* evita esticar quando tem scroll */
+    }
 
 
     /* ======================================== */

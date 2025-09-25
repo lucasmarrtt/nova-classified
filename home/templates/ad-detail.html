@@ -33,67 +33,50 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: #465670;
+      background: #333333;
     }
 
     </style>
 
 </head>
 <body>
+
+    {% include 'includes/header.html' %}
     
-    <main class="main">
-        
-        <!-- ====================
-        Header 
-        ==================== -->
-
-        {% include 'includes/header.html' %}
-
-        <!-- ====================
-        Header end 
-        ==================== -->
-
-        <!-- ====================
-        Container  
-        ==================== -->
-        <div class="container" id="ad-detail-page">
+    <main class="main" id="ad-detail">
 
 
-
-
-            <div class="detail-img">
-
+            <div class="ad-detail-slider">
                 
-                <div class="back-icon" id="back-icon-mobile">
-                    <a href="javascript:history.back()">
-                        <i class='bx bx-left-arrow-alt'></i>
-                    </a>
+                <div class="ad-detail-slider-item">
+                    <img src="{% static 'assets/images/exemple.jpg' %}">
                 </div>
-                <!---
-                {% if ad_detail.img_src == 'N/A' %}
-                <img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad nova classified">
-                {% else %}
-                <img src="{{ ad_detail.img_src }}">
-                {% endif %}
-                   -->
-                <div class="detail-ad-slider swiper">
-                    <div class="swiper-wrapper">
-                    <div class="detail-ad-slider-slide swiper-slide"><img src="{{ ad_detail.img_src }}"></div>
-                    <div class="detail-ad-slider-slide swiper-slide"><img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad nova classified"></div>
-                    <div class="detail-ad-slider-slide swiper-slide"><img src="{{ ad_detail.img_src }}"></div>
-                    </div>
-                    <!-- Navegação do Swiper -->
-                    <div class="detail-ad-slider-button-next swiper-button-next"></div>
-                    <div class="detail-ad-slider-button-prev swiper-button-prev"></div>
+                  <div class="ad-detail-slider-item">
+                    <img src="{{ ad_detail.img_src }}">
                 </div>
+                  <div class="ad-detail-slider-item">
+                    <img src="{{ ad_detail.img_src }}">
+                </div>
+                
             </div>
+        
+
+
+
+
+
+
+
+            
 
             <div class="detail-info">
+                <!---
                 <div class="back-icon" id="back-icon-web">
                     <a href="javascript:history.back()">
                         <i class='bx bx-left-arrow-alt'></i>
                     </a>
                 </div>
+                -->
                 <div class="ad-detail-title">
                     <div class="ad-title">
                         <h1>{{ ad_detail.ad_title }}</h1>
@@ -119,7 +102,7 @@
             
             {% include 'includes/utils.html' %}                                                                                 
 
-        </div>
+    
         <!-- ====================
         Container end  
         ==================== -->
