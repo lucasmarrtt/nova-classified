@@ -266,11 +266,11 @@ input:focus {
 }
 
 input::placeholder {
-    color: var(--blue-color); 
+    color: var(--orange-color); 
 }
 
 select option {
-    color: var(--blue-color);
+    color: var(--orange-color);
 }
 
 ul,
@@ -384,7 +384,7 @@ header {
 }
 
 .menu a {
-    background: var(--blue-color);
+    background: var(--orange-color);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -457,13 +457,14 @@ header {
 }
 
 .menu-item a i {
-    color: var(--blue-color);
+    color: var(--independence-color);
     font-size: 24px;
     font-weight: 700;
 }
 
 .menu-item a small {
-    color: var(--independence-color);
+    font-weight: 500;
+    color: var(--black-color);
 }
 /* ===== Header end ===== */
 
@@ -658,7 +659,7 @@ header {
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    color: var(--blue-color);
+    color: var(--orange-color);
 }
 
 .card-item-open i {
@@ -670,7 +671,7 @@ header {
 }
 
 .back-to-top {
-    background: var(--blue-color);
+    background: var(--orange-color);
     position: fixed;
     bottom: 16px;
     width: 32px;
@@ -833,7 +834,7 @@ Pricing page
 
 #pricing-page form label h3 {
     margin-bottom: 16px;
-    color: var(--blue-color);
+    color: var(--orange-color);
 }
 
 .item-price {
@@ -843,7 +844,7 @@ Pricing page
 }
 
 .item-price span {
-    color: var(--blue-color);
+    color: var(--orange-color);
     position: absolute;
     top: 0px;
 }
@@ -1017,7 +1018,7 @@ Detail page
 
 .detail-info-item li i {
     font-size: 24px;
-    color: var(--blue-color);
+    color: var(--orange-color);
 }
 
 
@@ -1099,7 +1100,7 @@ Detail page
 .pii-1 i:hover,
 .pii-2 i:hover,
 .pii-3 i:hover {
-    color: var(--blue-color);
+    color: var(--orange-color);
 }
 
 .profile-cards {
@@ -1327,7 +1328,7 @@ Detail page
 
 .right {
     text-align: left;
-    background: var(--blue-color);
+    background: var(--orange-color);
     padding: 16px;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
@@ -1369,7 +1370,7 @@ Detail page
 }
 
 #message-detail form button {
-    background: var(--blue-color);
+    background: var(--orange-color);
     width: 40px;
     height: 40px;
     display: flex;
@@ -1562,7 +1563,7 @@ label img.img-preview {
 }
 
 .free {
-    border: 1px solid var(--blue-color) !important;
+    border: 1px solid var(--orange-color) !important;
 }
 
 .ai-ad-title {
@@ -1602,7 +1603,7 @@ label img.img-preview {
 .ad-edit i:hover {
     font-size: 32px;
     cursor: pointer;
-    color: var(--blue-color);
+    color: var(--orange-color);
     transition: 0.5s;
 }
 
@@ -1639,7 +1640,7 @@ label img.img-preview {
 }
 
 .spt-icon {
-    background: var(--blue-color);
+    background: var(--orange-color);
     width: 32px;
     height: 32px;
     display: flex;
@@ -1677,7 +1678,7 @@ label img.img-preview {
 }
 
 .spt-error-item textarea::placeholder {
-    color: var(--blue-color);
+    color: var(--orange-color);
     opacity: 1;
     font-family: "Poppins", sans-serif;
 }

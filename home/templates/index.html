@@ -164,9 +164,9 @@
 
 
             <!-- ========== Card start ========== -->
-            <article class="card auto-scroll">
+            <div class="card auto-scroll">
                 {% for ad in ad_list %}
-                <div class="card-item">
+                <article class="card-item">
                     <div class="card-item-img">
                         {% if ad.img_src == 'No image' %}
                         <img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad chicago">
@@ -185,18 +185,49 @@
                         {% endcomment %}
                         <div class="location-icon">
                             <div>
-                                
                                 <small>{{ ad.location|truncatechars:15 }}</small>
                             </div>
                             <a class="card-item-open">
                                 <i class='bx bxs-right-top-arrow-circle'></i>
                             </a>
                         </div>
-
                     </div>
-                </div>
+                </article>
                 {% endfor %}
-            </article>
+            </div>
+
+            <!-- ========== Card start ========== -->
+            <div class="card auto-scroll">
+                {% for ad in ad_list %}
+                <article class="card-item">
+                    <div class="card-item-img">
+                        {% if ad.img_src == 'No image' %}
+                        <img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad chicago">
+                        {% else %}
+                        <img src="{{ ad.img_src }}" alt="nova classified is best">
+                        {% endif %}
+                    </div>
+                    <div class="card-item-info">
+                        <a href="{% url 'ad-detail' ad.slug %}">
+                            <h5>{{ ad.ad_title|truncatechars:50 }}</h5>
+                        </a>
+                        {% comment %}
+                        <p>
+                            {{ ad.content|truncatechars:120 }}
+                        </p>
+                        {% endcomment %}
+                        <div class="location-icon">
+                            <div>
+                                <small>{{ ad.location|truncatechars:15 }}</small>
+                            </div>
+                            <a class="card-item-open">
+                                <i class='bx bxs-right-top-arrow-circle'></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
 
 
 
