@@ -6,6 +6,8 @@ from home import views
 
 urlpatterns = [
     path('', views.index, name='index'),
+    path('api/ads/', views.load_ads, name='load_ads'),
+    
     path('pricing/', views.pricing, name='pricing'),
     path('sign-up/', views.sign_up, name='sign-up'),
     path('sign-in/', views.sign_in, name='sign-in'),
@@ -35,7 +37,6 @@ urlpatterns = [
     path('privacy-policy/', views.privacy_policy, name='privacy-policy'),
 
 
-    path('coin-promotion-modal/', views.coin_promotion_modal, name='coin-promotion-modal'),
-    path('coin-promotion-modal-success/', views.coin_promotion_modal_success, name='coin-promotion-modal-success'),
+
 
 ]

@@ -1,10 +1,64 @@
 
 @import url('style.css'); 
 
+/* Tablets ou telas >= 700px */
+@media (min-width: 700px) {
+  .card-list {
+    grid-template-columns: repeat(2, 1fr); /* 2 cards por linha */
+  }
+}
+
+/* Telas >= 1000px */
+@media (min-width: 1000px) {
+  .card-list {
+    grid-template-columns: repeat(3, 1fr); /* 3 cards por linha */
+  }
+}
+
+/* Telas >= 1300px */
+@media (min-width: 1300px) {
+  .card-list {
+    grid-template-columns: repeat(4, 1fr); /* 4 cards por linha */
+  }
+}
+
 
 
 /* Media query para desktop */
 @media (min-width: 861px) {
+
+    h1 {
+    font-size: 1.476rem;
+    }
+
+    h2 {
+    font-size: 1.387rem;
+    }
+
+    h3 {
+    font-size: 1.296rem;
+    }
+
+    h4 {
+    font-size: 1.215rem;
+    }
+
+    h5 {
+    font-size: 1.138rem;
+    }
+
+    h6 {
+    font-size: 1.067rem;
+    }
+
+    p {
+    font-size: 1rem;
+    }
+
+    small {
+    font-size: 0.937rem;
+    }
+
 
 
     body {
@@ -91,29 +145,11 @@
     }
 
     .categories {
-        min-height: auto;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin-right: -8%;
-        margin-bottom: 89px;
-        gap: 88px;
+        gap: var(--space-5);
+        margin-bottom: var(--space-8);
     }
-
-    .categories-item  {
-        position: relative;
-        min-height: 96px;
-        min-width: 96px;
-        flex: 0 0 96px;
+    .categories-item {
         cursor: pointer;
-    ;
-    }
-
-    .categories-item  img {
-        position: absolute;
-        width: 32px;
-        height: 32px;
-        color red;
     }
 
     .card {
@@ -186,6 +222,8 @@
     
         width: 152px;
     }
+
+    
 
     /* ===== Slider item user ad ===== */
 

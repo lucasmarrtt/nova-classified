@@ -69,13 +69,13 @@ def page_not_found(request, exception):
 
 
 # View not used
-def index(request):
 
+def index(request):
     ad = Ad.objects.all().order_by('-created')
     user_ad = UserAd.objects.all().order_by('?')
 
     # Paginator Block
-    paginator = Paginator(ad, 10)   
+    paginator = Paginator(ad, 5)   
     page_number = request.GET.get("page")
     ad = paginator.get_page(page_number)
 
@@ -85,6 +85,40 @@ def index(request):
     }
 
     return render(request, 'index.html', context)
+
+
+# View da API (Permanece IDÊNTICA)
+def load_ads(request):
+    page = int(request.GET.get('page', 1))
+    per_page = 8  # Apenas 1 item por página
+
+    ads = Ad.objects.all().order_by('id')
+    paginator = Paginator(ads, per_page)
+
+    if page > paginator.num_pages:
+        return JsonResponse({'ads': [], 'has_more': False})
+
+    page_obj = paginator.page(page)
+
+    data = [
+        {
+            'id': ad.id,
+            'ad_title': ad.ad_title or 'Sem título',
+            'image': ad.img_src if ad.img_src else 'NO-IMAGE',
+            'price': ad.price or '',
+            'url': ad.url or '#',
+            'location': ad.location or ''
+        }
+        for ad in page_obj
+    ]
+
+    return JsonResponse({
+        'ads': data,
+        'has_more': page_obj.has_next(),
+        'current_page': page,
+        'total_pages': paginator.num_pages
+    })
+
 
 
 def pricing(request):
@@ -387,41 +421,3 @@ def privacy_policy(request):
 
 
 
-# Coin promotion modal 
-
-def coin_promotion_modal(request):
-    if request.user.is_authenticated:
-        return redirect('/profile')  # Usuário já logado? Vai direto pro perfil
-
-    if request.method == 'POST':
-        form = RegisterUserForm(request.POST)
-
-        if form.is_valid():
-            user = form.save()
-
-            # Cria ou recupera Coin (evita IntegrityError)
-            coin, created = Coin.objects.get_or_create(user=user)
-            coin.quantity += 5
-            coin.save()
-
-            # Login automático
-            authenticated_user = authenticate(
-                username=user.username,
-                password=request.POST['password1']
-            )
-            if authenticated_user:
-                login(request, authenticated_user)
-                return redirect('/coin-promotion-modal-success')
-
-        # Se o form não for válido, renderiza com erros
-        return render(request, 'coin-promotion-modal.html', {'form': form})
-
-    else:
-        # GET: renderiza o formulário
-        form = RegisterUserForm()
-        return render(request, 'coin-promotion-modal.html', {'form': form})
-
-
-@login_required
-def coin_promotion_modal_success(request):
-    return render(request, 'coin-promotion-modal-success.html')

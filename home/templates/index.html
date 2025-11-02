@@ -59,31 +59,34 @@
             ============================== --->
             <div class="categories">
                 <div class="categories-item">
-                    <img src="{% static 'assets/images/cleaning.svg' %}">
+                    <p>Jobs & Careers</p>
                 </div>
                 <div class="categories-item">
-                    <img src="{% static 'assets/images/real-estate.svg' %}" alt="Craigslist ad">
+                    <p>For Sale</p>
                 </div>
                 <div class="categories-item">
-                    <img src="{% static 'assets/images/shipping.svg' %}" alt="craigslist">
+                    <p>Real Estate</p>
                 </div>
                 <div class="categories-item">
-                    <img src="{% static 'assets/images/service.svg' %}" alt="the best classified ad">
+                    <p>Vehicles</p>
                 </div>
                 <div class="categories-item">
-                    <img src="{% static 'assets/images/sale.svg' %}" alt="classified plataform">
+                    <p>Community</p>
                 </div>
                 <div class="categories-item">
-                    <img src="{% static 'assets/images/computer.svg' %}" alt="classified usa">
+                    <p>Pets & Animals</p>
                 </div>
                 <div class="categories-item">
-                    <img src="{% static 'assets/images/car.svg' %}" alt="classified ad los angeles">
+                    <p>Electronics</p>
                 </div>
                 <div class="categories-item">
-                    <img src="{% static 'assets/images/repair.svg' %}" alt="nova classified los angeles">
+                    <p>Services</p>
                 </div>
                 <div class="categories-item">
-                    <img src="{% static 'assets/images/fitness.svg' %}" alt="classified ad miami">
+                    <p>Education & Classes</p>
+                </div>
+                <div class="categories-item">
+                    <p>Personals & Dating</p>
                 </div>
             </div>
 
@@ -99,7 +102,7 @@
             </div>
             {% endif %}
 
-
+            
 
 
            {% if user_ad_list %}
@@ -162,83 +165,85 @@
 
 
 
-
-            <!-- ========== Card start ========== -->
-            <div class="card auto-scroll">
-                {% for ad in ad_list %}
-                <article class="card-item">
-                    <div class="card-item-img">
-                        {% if ad.img_src == 'No image' %}
-                        <img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad chicago">
-                        {% else %}
-                        <img src="{{ ad.img_src }}" alt="nova classified is best">
-                        {% endif %}
-                    </div>
-                    <div class="card-item-info">
-                        <a href="{% url 'ad-detail' ad.slug %}">
-                            <h5>{{ ad.ad_title|truncatechars:50 }}</h5>
-                        </a>
-                        {% comment %}
-                        <p>
-                            {{ ad.content|truncatechars:120 }}
-                        </p>
-                        {% endcomment %}
-                        <div class="location-icon">
-                            <div>
-                                <small>{{ ad.location|truncatechars:15 }}</small>
-                            </div>
-                            <a class="card-item-open">
-                                <i class='bx bxs-right-top-arrow-circle'></i>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-                {% endfor %}
-            </div>
-
-            <!-- ========== Card start ========== -->
-            <div class="card auto-scroll">
-                {% for ad in ad_list %}
-                <article class="card-item">
-                    <div class="card-item-img">
-                        {% if ad.img_src == 'No image' %}
-                        <img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad chicago">
-                        {% else %}
-                        <img src="{{ ad.img_src }}" alt="nova classified is best">
-                        {% endif %}
-                    </div>
-                    <div class="card-item-info">
-                        <a href="{% url 'ad-detail' ad.slug %}">
-                            <h5>{{ ad.ad_title|truncatechars:50 }}</h5>
-                        </a>
-                        {% comment %}
-                        <p>
-                            {{ ad.content|truncatechars:120 }}
-                        </p>
-                        {% endcomment %}
-                        <div class="location-icon">
-                            <div>
-                                <small>{{ ad.location|truncatechars:15 }}</small>
-                            </div>
-                            <a class="card-item-open">
-                                <i class='bx bxs-right-top-arrow-circle'></i>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-                {% endfor %}
-            </div>
-
-
-
             
+            <!-- ========== Card start ========== --
+            <div class="card auto-scroll">
+                {% for ad in ad_list %}
+                <article class="card-item">
+                    <div class="card-item-img">
+                        {% if ad.img_src == 'No image' %}
+                        <img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad chicago">
+                        {% else %}
+                        <img src="{{ ad.img_src }}" alt="nova classified is best">
+                        {% endif %}
+                    </div>
+                    <div class="card-item-info">
+                        <a href="{% url 'ad-detail' ad.slug %}">
+                            <h5>{{ ad.ad_title|truncatechars:50 }}</h5>
+                        </a>
+                        {% comment %}
+                        <p>
+                            {{ ad.content|truncatechars:120 }}
+                        </p>
+                        {% endcomment %}
+                        <div class="location-icon">
+                            <div>
+                                <small>{{ ad.location|truncatechars:15 }}</small>
+                            </div>
+                            <a class="card-item-open">
+                                <i class='bx bxs-right-top-arrow-circle'></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            --
 
+            <!-- ========== Card list ========== -
+            <div class="card-list">
+                {% for ad in ad_list %}
+                <article class="card-list-item">
+                    <div class="card-list-item-img">
+                        {% if ad.img_src == 'No image' %}
+                            <img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad chicago">
+                        {% else %}
+                            <img src="{{ ad.img_src }}" alt="nova classified is best">
+                        {% endif %}
+                    </div>
+                    <div class="card-list-item-info">
+                        <div class="card-list-item-info-title">
+                            <h5>{{ ad.ad_title|truncatechars:45 }}</h5>
+                        </div>
+                        <div class="card-list-item-info-action">
+                            <div>
+                                <small>{{ ad.location|truncatechars:15 }}</small>
+                            </div>
+                            <a class="card-item-open">
+                                <i class='bx bxs-right-top-arrow-circle'></i>
+                            </a>
+                        </div>
+                        
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            -->
 
+            <!-- ======================================== 
+             Fetch Ad
+            ======================================== -->
+            <div class="card-list" id="gallery" style="margin-bottom: 32px;">
+            </div>
+            <button id="loadMoreBtn" >Carregar Mais</button>
+            <div class="loading" id="loading" style="display:none;">
+                <small>Loading...</small>
+            </div>
 
 
             <!--- ==============================
             Paginator 
-            ============================== --->
+            ============================== ---
             {% if ad_list %}
             <ul class="paginator">
                 {% if ad_list.has_previous %}
@@ -268,192 +273,98 @@
                 {% endif %}
             </ul>
             {% endif %}
+            -->
 
             {% include 'includes/utils.html' %}
 
-        
-
-        
     </main>
 
     {% include 'includes/js.html' %}   
 
 
-    {% if request.user.is_anonymous %}
 
-    <style type="text/css">
+    <script>
+        const STATIC_URL = "{% static 'assets/images/exemple.jpg' %}";
+        const gallery = document.getElementById('gallery');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const loading = document.getElementById('loading');
 
-        .coin-promotion-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
+        let page = 1;
+        let isLoading = false;
+        let hasMore = true;
+
+        // Adiciona um anúncio no DOM usando o template do seu Jinja
+        function addAd(ad) {
+            const card = document.createElement('article');
+            card.className = 'card-list-item';
+
+            // Escolhe a imagem: se não tiver, mostra texto "Sem imagem"
+            let imgContent = ad.image && ad.image !== 'No image' 
+                ? `<img src="${ad.image}" alt="nova classified is best">` 
+                : `<img src="${STATIC_URL}" alt="Imagem padrão">`;
+
+            card.innerHTML = `
+                <div class="card-list-item-img">
+                    ${imgContent}
+                </div>
+                <div class="card-list-item-info">
+                    <div class="card-list-item-info-title">
+                        <h5>${ad.ad_title.length > 45 ? ad.ad_title.substring(0, 45) + '...' : ad.ad_title}</h5>
+                    </div>
+                    <div class="card-list-item-info-action">
+                        <div>
+                            <small>${ad.location.length > 15 ? ad.location.substring(0, 15) + '...' : ad.location}</small>
+                        </div>
+                        <a class="card-item-open">
+                            <i class='bx bxs-right-top-arrow-circle'></i>
+                        </a>
+                    </div>
+                </div>
+            `;
+            gallery.appendChild(card);
         }
 
-        .coin-promotion-modal-content {
-            background-color: #FEFFFE;
-            padding: 24px;
-            border-radius: 16px;
-            width: 80%;
-            max-width: 500px;
-            text-align: center;
-            position: relative;
-            color: #2a3447;
-        }
+        // Carrega anúncios via fetch
+        async function loadAds() {
+            if (isLoading || !hasMore) return;
 
-        .coin-promotion-modal-content h2 {
-            margin-bottom: 16px;
-        }
+            isLoading = true;
+            loading.style.display = 'block';
 
-        .coin-promotion-modal-close {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            font-size: 24px;
-            cursor: pointer;
-        }
+            try {
+                const res = await fetch(`/api/ads/?page=${page}`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
 
-        .coin-promotion-modal-action {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 20px;
-            background-color: #FFB140;
-            color: #2a3447;
-            text-decoration: none;
-            border-radius: 8px;
-        }
-
-        .coin-promotion-modal-action:hover {
-            background-color: #2a3447;
-        }
-        
-    </style>
-
-    <!-- Modal -->
-    <div id="coinPromotionModal" class="coin-promotion-modal">
-        <div class="coin-promotion-modal-content">
-            <span id="coinPromotionModalClose" class="coin-promotion-modal-close">×</span>
-            <h2>Create your free account and earn 5 coins to advertise</h2>
-            <p>When you sign up using the form below, you'll receive 5 free coins to use however you want. 
-                And that's not all — we'll even give you 1   ad completely free! 💰 Total: 6 free ads right off the bat!
-                Take advantage of this chance to sell, advertise, 
-                or find what you need, without paying a thing. It's quick, easy, and worth it.
-            </p>
-            <a href="{% url 'coin-promotion-modal' %}" id="coinPromotionModalAction" class="coin-promotion-modal-action">Start advertising now</a>
-        </div>
-    </div>
-
-    <!-- <script>
-        // Funções para manipular cookies
-        function setCookie(name, value, days) {
-            const date = new Date();
-            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-            const expires = "expires=" + date.toUTCString();
-            document.cookie = name + "=" + value + ";" + expires + ";path=/";
-        }
-
-        function getCookie(name) {
-            const nameEQ = name + "=";
-            const ca = document.cookie.split(';');
-            for(let i = 0; i < ca.length; i++) {
-                let c = ca[i];
-                while (c.charAt(0) === ' ') c = c.substring(1, c.length);
-                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
-            }
-            return null;
-        }
-
-        // Função para verificar se veio do anúncio específico
-        function isFromSpecificGoogleAd() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const utmSource = urlParams.get('utm_source');
-            const utmMedium = urlParams.get('utm_medium');
-            const utmCampaign = urlParams.get('utm_campaign');
-
-            // Só retorna true se todos os parâmetros baterem exatamente com o seu anúncio
-            return utmSource === 'google' && 
-                   utmMedium === 'cpc' && 
-                   utmCampaign === 'nova-classified-novos-clientes';
-        }
-
-        // Elementos do DOM
-        const modal = document.getElementById('coinPromotionModal');
-        const closeModal = document.getElementById('coinPromotionModalClose');
-        const actionLink = document.getElementById('coinPromotionModalAction');
-
-        // Verifica se o modal deve aparecer
-        function shouldShowModal() {
-            const completed = getCookie('coinPromotionModalCompleted');
-            const closed = getCookie('coinPromotionModalClosed');
-            const now = new Date().getTime();
-
-            // Só prossegue se veio do anúncio específico
-            if (!isFromSpecificGoogleAd()) {
-                return false;
-            }
-
-            if (completed === 'true') {
-                return false; // Não mostra se o usuário clicou na ação
-            }
-
-            if (closed) {
-                const closedTime = parseInt(closed);
-                const twoDays = 2 * 24 * 60 * 60 * 1000;
-                if (now - closedTime < twoDays) {
-                    return false; // Não mostra se fechado há menos de 2 dias
+                if (!data.ads || data.ads.length === 0) {
+                    hasMore = false;
+                    loadMoreBtn.style.display = 'none';
+                    loading.textContent = 'Fim dos resultados';
+                    return;
                 }
+
+                data.ads.forEach(addAd);
+                hasMore = data.has_more;
+                page++;
+
+                if (!hasMore) loadMoreBtn.style.display = 'none';
+
+            } catch (err) {
+                console.error('Erro ao carregar anúncios:', err);
+            } finally {
+                isLoading = false;
+                loading.style.display = 'none';
             }
-            return true;
         }
 
-        // Mostra o modal
-        function showModal() {
-            modal.style.display = 'flex';
-        }
+        // Evento do botão
+        loadMoreBtn.addEventListener('click', loadAds);
 
-        // Fecha o modal
-        closeModal.onclick = function() {
-            modal.style.display = 'none';
-            setCookie('coinPromotionModalClosed', new Date().getTime(), 2); // Cookie expira em 2 dias
-        };
+        // Carrega a primeira página ao abrir
+        loadAds();
+    </script>
 
-        // Ação do link
-        actionLink.onclick = function(e) {
-            modal.style.display = 'none';
-            setCookie('coinPromotionModalCompleted', 'true', 365); // Cookie expira em 1 ano
-        };
-
-        // Verifica e mostra o modal após 10 segundos
-        if (shouldShowModal()) {
-            setTimeout(showModal, 10000); // 10 segundos
-        }
-
-
-
-
-
-
-
-
-
-
-
-    </script> -->
-
-    {% endif %}
 
 </body>
-
-
-
-    
-
-
 
 </html>

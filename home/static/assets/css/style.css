@@ -18,47 +18,14 @@
 }
 */
 
-h1 {
-  font-size: 1.476rem;
-}
-
-h2 {
-  font-size: 1.383rem;
-}
-
-h3 {
-  font-size: 1.296rem;
-}
-
-h4 {
-  font-size: 1.215rem;
-}
-
-h5 {
-  font-size: 1.138rem;
-}
-
-h6 {
-  font-size: 1.067rem;
-}
-
-p {
-  font-size: 1rem;
-}
-
-small {
-  font-size: 0.937rem;
-}
-
-.smallest {
-  font-size: 0.878rem; /* opcional, se quiser usar em spans, notas etc. */
-}
-
-
-.smallest {
-  font-size: 0.79rem; /* se quiser usar como classe extra */
-}
-
+h1 { font-size: 1.25rem; }
+h2 { font-size: 1.125rem; }
+h3 { font-size: 1rem; }
+h4 { font-size: 0.9375rem; }
+h5 { font-size: 0.875rem; }
+h6 { font-size: 0.8125rem; }
+p  { font-size: 0.875rem; }
+small { font-size: 0.75rem; }
 
 
 /* WebKit (Chrome, Edge, Safari) */
@@ -289,7 +256,6 @@ body {
 body {
     display: grid;
     grid-template-rows: 5rem 1fr; /* header | main  */
-    
     height: 100dvh;
     position: relative;
     box-sizing: border-box;
@@ -304,6 +270,7 @@ main {
     overflow-Y: scroll;
     overflow-x: hidden;
     scroll-behavior: smooth;
+    background: red;
 }
 
 /* ===== Header ===== */
@@ -314,6 +281,7 @@ header {
     align-items: center;
     justify-content: space-between;
     z-index: 2;
+    background: yellow;
 }
 
 
@@ -344,6 +312,7 @@ header {
     align-items: center;
     border: 1px solid #465670;
     border-radius: 16px;
+    background: green;
 }
 
 .input-search form {
@@ -381,6 +350,7 @@ header {
     display: flex;
     justify-content: flex-end;
     align-items: center;
+    background: red;
 }
 
 .menu a {
@@ -486,7 +456,6 @@ header {
     border: 0;
 }
 
-
 .hero-slider {
     display: flex;
     justify-content: start;
@@ -532,7 +501,7 @@ header {
     align-items: center;
     overflow-x: scroll;
     margin-right: -5%;
-    gap: var(--space-1);
+    gap: var(--space-2);
     margin-bottom: 32px;
 
     scroll-behavior: smooth; /* animação suave */
@@ -546,22 +515,27 @@ header {
 
 .categories-item  {
     position: relative;
-    min-height: 56px;
-    min-width: 56px;
+    min-height: 32px;
+    flex: 0 0 auto;
     background: var(--independence-color);
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 100%;
-    flex: 0 0 56px;
+    border-radius: 16px;
+    padding: 8px 16px;
 }
 
-.categories-item  img {
-    position: absolute;
-    width: 24px;
-    height: 24px;
-    color red;
+.categories-item:hover {
+    background: var(--orange-color);
+    color: var(--black-color);
 }
+
+.categories-item p {
+    white-space: nowrap; /* impede quebra de linha */
+    overflow: hidden;    /* opcional: corta o excesso, mas com scroll já funciona */
+    text-overflow: ellipsis; /* opcional: adiciona "..." se quiser */
+}
+
 
 .text-description-one {
     margin-bottom: var(--space-2);
@@ -669,6 +643,44 @@ header {
     float: right;
     
 }
+
+.card-list {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 card por linha */
+    gap: var(--space-2); /* espaçamento entre cards */
+}
+.card-list-item {
+    position: relative;
+    background: var(--independence-color);
+    aspect-ratio: 16 / 6.5; /* proporção do card */
+    width: 100%;
+    border-radius: 16px;
+    display: flex;
+    gap: 16px;
+}
+.card-list-item-img {
+    position: relative;
+    min-width: 124px;
+}
+.card-list-item-img img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+.card-list-item-info {
+    padding: 8px 8px 8px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card-list-item-info-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
 
 .back-to-top {
     background: var(--orange-color);
