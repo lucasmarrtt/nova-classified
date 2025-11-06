@@ -275,6 +275,7 @@ main {
 
 /* ===== Header ===== */
 header {
+    position: relative;
     padding: 0 5%;
     width: 100%;
     display: flex;
@@ -651,6 +652,7 @@ header {
     border-radius: 16px;
     display: flex;
     gap: 16px;
+    
 }
 .card-list-item-img {
     position: relative;

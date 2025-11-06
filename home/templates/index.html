@@ -283,89 +283,7 @@
 
 
 
-    <!----
-    <script>
-        const STATIC_URL = "{% static 'assets/images/exemple.jpg' %}";
-        const gallery = document.getElementById('gallery');
-        const loadMoreBtn = document.getElementById('loadMoreBtn');
-        const loading = document.getElementById('loading');
-
-        let page = 1;
-        let isLoading = false;
-        let hasMore = true;
-
-        // Adiciona um anúncio no DOM usando o template do seu Jinja
-        function addAd(ad) {
-            const card = document.createElement('article');
-            card.className = 'card-list-item';
-
-            // Escolhe a imagem: se não tiver, mostra texto "Sem imagem"
-            let imgContent = ad.image && ad.image !== 'No image' 
-                ? `<img src="${ad.image}" alt="nova classified is best">` 
-                : `<img src="${STATIC_URL}" alt="Imagem padrão">`;
-
-            card.innerHTML = `
-                <div class="card-list-item-img">
-                    ${imgContent}
-                </div>
-                <div class="card-list-item-info">
-                    <div class="card-list-item-info-title">
-                        <h5>${ad.ad_title.length > 45 ? ad.ad_title.substring(0, 45) + '...' : ad.ad_title}</h5>
-                    </div>
-                    <div class="card-list-item-info-action">
-                        <div>
-                            <small>${ad.location.length > 15 ? ad.location.substring(0, 15) + '...' : ad.location}</small>
-                        </div>
-                        <a class="card-item-open">
-                            <i class='bx bxs-right-top-arrow-circle'></i>
-                        </a>
-                    </div>
-                </div>
-            `;
-            gallery.appendChild(card);
-        }
-
-        // Carrega anúncios via fetch
-        async function loadAds() {
-            if (isLoading || !hasMore) return;
-
-            isLoading = true;
-            loading.style.display = 'block';
-
-            try {
-                const res = await fetch(`/api/ads/?page=${page}`);
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const data = await res.json();
-
-                if (!data.ads || data.ads.length === 0) {
-                    hasMore = false;
-                    loadMoreBtn.style.display = 'none';
-                    loading.textContent = 'Fim dos resultados';
-                    return;
-                }
-
-                data.ads.forEach(addAd);
-                hasMore = data.has_more;
-                page++;
-
-                if (!hasMore) loadMoreBtn.style.display = 'none';
-
-            } catch (err) {
-                console.error('Erro ao carregar anúncios:', err);
-            } finally {
-                isLoading = false;
-                loading.style.display = 'none';
-            }
-        }
-
-        // Evento do botão
-        loadMoreBtn.addEventListener('click', loadAds);
-
-        // Carrega a primeira página ao abrir
-        loadAds();
-    </script>
--->
-
+   
 <script>
     const STATIC_URL = "{% static 'assets/images/exemple.jpg' %}";
     const gallery = document.getElementById('gallery');
@@ -377,19 +295,24 @@
     let isLoading = false;
     let hasMore = true;
 
-    // Adiciona um anúncio no DOM
+    // Adiciona um anúncio no DOM (com fallback para imagem quebrada)
     function addAd(ad) {
         const card = document.createElement('article');
         card.className = 'card-list-item';
 
-        const imgContent = ad.image && ad.image !== 'No image'
-            ? `<img src="${ad.image}" alt="nova classified is best">`
-            : `<img src="${STATIC_URL}" alt="Imagem padrão">`;
+        // cria a imagem de forma dinâmica para capturar erro de carregamento
+        const img = document.createElement('img');
+        img.src = ad.image && ad.image !== 'No image' ? ad.image : STATIC_URL;
+        img.alt = 'nova classified is best';
 
+        // se a imagem quebrar (404, 403, etc), substitui pela imagem padrão do Django
+        img.onerror = () => {
+            img.src = STATIC_URL;
+        };
+
+        // estrutura interna do card
         card.innerHTML = `
-            <div class="card-list-item-img">
-                ${imgContent}
-            </div>
+            <div class="card-list-item-img"></div>
             <div class="card-list-item-info">
                 <div class="card-list-item-info-title">
                     <h5>${ad.ad_title.length > 45 ? ad.ad_title.substring(0, 45) + '...' : ad.ad_title}</h5>
@@ -404,6 +327,9 @@
                 </div>
             </div>
         `;
+
+        // insere a imagem na div correta
+        card.querySelector('.card-list-item-img').appendChild(img);
         gallery.appendChild(card);
     }
 
@@ -453,21 +379,18 @@
         scrollContainer.addEventListener('scroll', handleScroll);
     });
 
-
-    // mantenha aqui para apurar perfomrnace 
+    // Mantém monitoramento de memória
     setInterval(() => {
-    if (performance.memory) {
-        const used = (performance.memory.usedJSHeapSize / 1024 / 1024).toFixed(2);
-        const total = (performance.memory.totalJSHeapSize / 1024 / 1024).toFixed(2);
-        console.log(`💾 Memória usada: ${used} MB / Total: ${total} MB`);
-    } else {
-        console.log("API de memória não suportada neste navegador.");
-    }
+        if (performance.memory) {
+            const used = (performance.memory.usedJSHeapSize / 1024 / 1024).toFixed(2);
+            const total = (performance.memory.totalJSHeapSize / 1024 / 1024).toFixed(2);
+            console.log(`💾 Memória usada: ${used} MB / Total: ${total} MB`);
+        } else {
+            console.log("API de memória não suportada neste navegador.");
+        }
     }, 2000);
-
-
-
 </script>
+
 
 
 
