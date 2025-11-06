@@ -59,7 +59,7 @@ small { font-size: 0.75rem; }
 
     --black-color: #191919;
     --white-color: #F8FFE5;
-    --independence-color: #333333;
+    --independence-color: #323232;
     --blue-color: #49beff;
     --orange-color: #FFB140;
 
@@ -270,7 +270,7 @@ main {
     overflow-Y: scroll;
     overflow-x: hidden;
     scroll-behavior: smooth;
-    background: red;
+
 }
 
 /* ===== Header ===== */
@@ -281,27 +281,22 @@ header {
     align-items: center;
     justify-content: space-between;
     z-index: 2;
-    background: yellow;
+    gap: 8px;
+
 }
 
 
 
 .logo-mobile {
     position: relative;
-    width: 80px;
-    height: 100%;
-    margin-right: 13px;
     display: flex;
     justify-content: flex-start;
     align-items: center;
+    min-width: 40px;
 }
 
-.logo-mobile img {
-    width: 100%;
-}
-
-.logo-desktop {
-    display: none;
+.logo-mobile h2 {
+    font-size: 2rem;
 }
 
 .input-search {
@@ -312,7 +307,7 @@ header {
     align-items: center;
     border: 1px solid #465670;
     border-radius: 16px;
-    background: green;
+    flex: 1;
 }
 
 .input-search form {
@@ -346,11 +341,10 @@ header {
 }
 
 .menu {
-    width: 80px;
+    min-width: 40px;
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    background: red;
 }
 
 .menu a {
