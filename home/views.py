@@ -57,18 +57,9 @@ stripe.api_key = settings.STRIPE_SECRET_KEY
 # Create your views here.
 
 
-
-
-
-
-
-
-
 def page_not_found(request, exception):
 	return render(request, 'not-found.html')
 
-
-# View not used
 
 def index(request):
     ad = Ad.objects.all().order_by('-created')

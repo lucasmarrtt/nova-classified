@@ -461,7 +461,6 @@ header {
     gap: var(--space-2);
     margin-bottom: var(--space-5);
     margin-right: -5%;
-
     scroll-behavior: smooth; /* animação suave */
     -ms-overflow-style: none;  /* IE e Edge */
     scrollbar-width: none;     /* Firefox */
@@ -473,10 +472,10 @@ header {
 
 .hero-slider-img {
     position: relative;
-    width: 272px;
-    height: 144px;
-    flex: 0 0 250px;
-    background: yellow;
+    /* width: 264px;
+    height: 128px; */
+    aspect-ratio: 312 / 128; /* ou simplesmente 2.06 / 1 */
+    flex: 0 0 312px;
     border-radius: 16px;
 }
 
@@ -485,7 +484,7 @@ header {
     height: 100%;
     object-fit: cover;
     position: relative; /* ou pode remover completamente o position */
-    border-radius: var(--space-1);
+    border-radius: 16px;
 }
 
 
@@ -639,25 +638,32 @@ header {
     
 }
 
+
+
 .card-list {
     display: grid;
     grid-template-columns: 1fr; /* 1 card por linha */
     gap: var(--space-2); /* espaçamento entre cards */
 }
+
 .card-list-item {
     position: relative;
     background: var(--independence-color);
-    aspect-ratio: 16 / 6.5; /* proporção do card */
+    /*aspect-ratio: 4 / 2;  proporção do card */
     width: 100%;
     border-radius: 16px;
     display: flex;
-    gap: 16px;
-    
+    justify-content: space-between;
+    gap: 16px; 
+    min-height: 136px;
 }
+
 .card-list-item-img {
     position: relative;
-    min-width: 124px;
+    min-width: 126px;
+    height: 100%;
 }
+
 .card-list-item-img img {
     position: absolute;
     width: 100%;
@@ -665,12 +671,15 @@ header {
     object-fit: cover;
     border-radius: 16px;
 }
+
 .card-list-item-info {
     padding: 8px 8px 8px 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    flex: 1;
 }
+
 .card-list-item-info-action {
     display: flex;
     align-items: center;

@@ -3,23 +3,36 @@
 
 /* Tablets ou telas >= 700px */
 @media (min-width: 700px) {
-  .card-list {
-    grid-template-columns: repeat(2, 1fr); /* 2 cards por linha */
-  }
+    .card-list {
+        grid-template-columns: repeat(2, 1fr); /* 2 cards por linha */
+    }
+    
+    .card-list-item {
+        aspect-ratio: 16 / 4; 
+    }
 }
 
 /* Telas >= 1000px */
 @media (min-width: 1000px) {
-  .card-list {
-    grid-template-columns: repeat(3, 1fr); /* 3 cards por linha */
-  }
+    .card-list {
+        grid-template-columns: repeat(3, 1fr); /* 3 cards por linha */
+    }
+
+    .card-list-item {
+        aspect-ratio: 16 / 4; 
+    }
 }
 
 /* Telas >= 1300px */
 @media (min-width: 1300px) {
-  .card-list {
-    grid-template-columns: repeat(4, 1fr); /* 4 cards por linha */
-  }
+
+    .card-list {
+        grid-template-columns: repeat(3, 1fr); /* 4 cards por linha */
+    }
+
+    .card-list-item {
+        aspect-ratio: 16 / 4; 
+    }
 }
 
 
@@ -40,34 +53,34 @@
     }
 
     h4 {
-    font-size: 1.215rem;
+        font-size: 1.215rem;
     }
 
     h5 {
-    font-size: 1.138rem;
+        font-size: 1.138rem;
     }
 
     h6 {
-    font-size: 1.067rem;
+        font-size: 1.067rem;
     }
 
     p {
-    font-size: 1rem;
+        font-size: 1rem;
     }
 
     small {
-    font-size: 0.937rem;
+        font-size: 0.937rem;
     }
-
-
 
     body {
         grid-template-rows: 6rem 1fr; /* header | main  */
     }
+
     header {
         gap: var(--space-8);
         z-index: 10;
     }
+
     .filter-modal {
         height: 265px;
     }
@@ -109,6 +122,7 @@
     .logo-mobile {
         display: block;
     }
+
     .hero-slider {
         gap: var(--space-2);
         margin-bottom: var(--space-8);
@@ -116,9 +130,9 @@
     }
 
     .hero-slider-img {
-        width: 800px;
-        height: 400px;
-        flex: 0 0 800px;
+        width: 856px;
+        height: 352px;
+        flex: 0 0 856px;
         border-radius: 16px;
     }
 
