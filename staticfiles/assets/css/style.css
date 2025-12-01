@@ -18,6 +18,16 @@
 }
 */
 
+h1 { font-size: 1.25rem; }
+h2 { font-size: 1.125rem; }
+h3 { font-size: 1rem; }
+h4 { font-size: 0.9375rem; }
+h5 { font-size: 0.875rem; }
+h6 { font-size: 0.8125rem; }
+p  { font-size: 0.875rem; }
+small { font-size: 0.75rem; }
+
+
 /* WebKit (Chrome, Edge, Safari) */
 ::-webkit-scrollbar {
     width: 6px; /* fininha */
@@ -28,9 +38,9 @@
 }
 
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #49beff, #ff00ff); /* neon degradê */
+    background: linear-gradient(180deg, var(--blue-color) #ff00ff); /* neon degradê */
     border-radius: 10px;
-    box-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff;
+    box-shadow: 0 0 10px var(--blue-color), 0 0 20px #ff00ff;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -47,9 +57,9 @@
 :root {
     /* --black-color: #0c0f14; */
 
-    --black-color: #2a3447;
-    --white-color: #FEFFFE;
-    --independence-color: #465670;
+    --black-color: #191919;
+    --white-color: #F8FFE5;
+    --independence-color: #323232;
     --blue-color: #49beff;
     --orange-color: #FFB140;
 
@@ -223,11 +233,11 @@ input:focus {
 }
 
 input::placeholder {
-    color: var(--blue-color); 
+    color: var(--orange-color); 
 }
 
 select option {
-    color: var(--blue-color);
+    color: var(--orange-color);
 }
 
 ul,
@@ -240,64 +250,54 @@ a {
 
 html, 
 body {
-    position: relative;
     height: 100%;
-    background: var(--black-color);
-    color: var(--white-color);
-    font-family: "Poppins", sans-serif;
-    margin: 0;
-    padding: 0;
 }
 
 body {
-    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: 5rem 1fr; /* header | main  */
+    height: 100dvh;
     position: relative;
+    box-sizing: border-box;
+    background: var(--black-color);
+    color: var(--white-color);
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
 }
 
 main {
-    color: white;
-    padding: 3% 5%;
-    min-height: 100dvh;
-    /*   apagar esses estilos baixo se de problemas no layout */
-    display: flex;
-    flex-direction: column;
-}
+    padding: 8% 5%;
+    overflow-Y: scroll;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
 
-.container {
-    flex: 1;
 }
 
 /* ===== Header ===== */
 header {
-    margin-bottom: 32px;
-    position: sticky;
-    top: 0;
+    position: relative;
+    padding: 0 5%;
     width: 100%;
-    height: 56px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    background: var(--black-color);
     z-index: 2;
+    gap: 8px;
+
 }
+
+
 
 .logo-mobile {
     position: relative;
-    width: 80px;
-    height: 100%;
-    margin-right: 13px;
     display: flex;
     justify-content: flex-start;
     align-items: center;
+    min-width: 40px;
 }
 
-.logo-mobile img {
-    width: 100%;
-}
-
-.logo-desktop {
-    display: none;
+.logo-mobile h2 {
+    font-size: 2rem;
 }
 
 .input-search {
@@ -308,6 +308,7 @@ header {
     align-items: center;
     border: 1px solid #465670;
     border-radius: 16px;
+    flex: 1;
 }
 
 .input-search form {
@@ -341,14 +342,14 @@ header {
 }
 
 .menu {
-    width: 80px;
+    min-width: 40px;
     display: flex;
     justify-content: flex-end;
     align-items: center;
 }
 
 .menu a {
-    background: var(--blue-color);
+    background: var(--orange-color);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -421,13 +422,14 @@ header {
 }
 
 .menu-item a i {
-    color: var(--blue-color);
+    color: var(--independence-color);
     font-size: 24px;
     font-weight: 700;
 }
 
 .menu-item a small {
-    color: var(--independence-color);
+    font-weight: 500;
+    color: var(--black-color);
 }
 /* ===== Header end ===== */
 
@@ -449,61 +451,95 @@ header {
     border: 0;
 }
 
-/* ====== Swiper ====== */
-.swiper {
-    margin-bottom: 32px;
-    width: 100%;
-    height: 144px;
-}
-
-.swiper-slide {
-    text-align: center;
-    font-size: 16px; 
+.hero-slider {
     display: flex;
-    justify-content: center;
+    justify-content: start;
     align-items: center;
+    height: auto;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+    margin-right: -5%;
+    scroll-behavior: smooth; /* animação suave */
+    -ms-overflow-style: none;  /* IE e Edge */
+    scrollbar-width: none;     /* Firefox */
 }
 
-.swiper-slide img {
+.hero-slider ::-webkit-scrollbar {
+    display: none; /* Safari e Chrome */
+}
+
+.hero-slider-img {
+    position: relative;
+    /* width: 264px;
+    height: 128px; */
+    aspect-ratio: 272 / 120; /* ou simplesmente 2.06 / 1 */
+    flex: 0 0 272px;
     border-radius: 16px;
-    display: block;
+}
+
+.hero-slider-img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    position: relative; /* ou pode remover completamente o position */
+    border-radius: 16px;
 }
 
-.swiper-slide {
-    width: 80%;
+
+.categories {
+    min-height: auto;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    overflow-x: scroll;
+    margin-right: -5%;
+    gap: var(--space-2);
+    margin-bottom: 32px;
+    scroll-behavior: smooth; /* animação suave */
+    -ms-overflow-style: none;  /* IE e Edge */
+    scrollbar-width: none;     /* Firefox */
 }
 
-.swiper-slide:nth-child(1n) {
-    width: 80%;
+.categories::-webkit-scrollbar {
+    display: none; /* Safari e Chrome */
 }
 
-.swiper-slide:nth-child(2n) {
-    width: 80%;
+.categories-item  {
+    position: relative;
+    min-height: 32px;
+    flex: 0 0 auto;
+    background: var(--independence-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 16px;
+    padding: 8px 16px;
 }
 
-.swiper-slide:nth-child(3n) {
-    width: 80%;
+
+
+.categories-item:hover {
+    background: var(--white-color);
+    color: var(--black-color);
 }
 
-.swiper-slide:nth-child(4n) {
-    width: 80%;
+.categories-item i {
+    font-weight: 800;
+    color: var(--blue-color);
 }
 
-.swiper-slide:nth-child(5n) {
-    width: 80%;
+.categories-item p {
+    white-space: nowrap; /* impede quebra de linha */
+    overflow: hidden;    /* opcional: corta o excesso, mas com scroll já funciona */
+    text-overflow: ellipsis; /* opcional: adiciona "..." se quiser */
 }
-/* ====== Swiper end ====== */
-
-
-
-
 
 
 .text-description-one {
-    margin-bottom: 32px;
+    margin-bottom: var(--space-2);
 }
 
 .text-description-one span{
@@ -525,88 +561,139 @@ header {
     margin-bottom: 32px;
 }
 
-/* Estilos do Novo Slider de Categorias */
 
 
-.myCategorySwiper .swiper-slide {
-    width: 80%;
-}
 
-#category-icon {
-    height: 100px;
-    margin-bottom: 48px;
-}
 
-#category-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-}
-
-#category-item a img {
-    width: 32px;
-    height: auto;
-}
 
 .card {
+    /*
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(calc(50% - 6.5px), 1fr)); /* Definindo duas colunas */
+    grid-template-columns: repeat(auto-fit, minmax(calc(50% - 6.5px), 1fr)); /* Definindo duas colunas 
     gap: 13px;
     margin: 34px 0;
+    */
+    overflow-x: scroll;
+    display: flex;
+    gap: var(--space-1);
+    scroll-behavior: smooth; /* animação suave */
+    -ms-overflow-style: none;  /* IE e Edge */
+    scrollbar-width: none;     /* Firefox */
+
+    margin-right: -5%;
+    margin-bottom: var(--space-5);
 }
 
 .card-item {
     position: relative;
-    min-height: 200px;
-    border-radius: 16px;
-    margin-bottom: 8px;
+    height: auto;
+    border-radius: 8px;
+    
     background: var(--independence-color);
     padding: 8px;
+    display: flex;
+    align-items: start;
+    gap: 24px;
+    width: 310px;
+    flex: 0 0 310px;
+
 }
 
 .card-item-img {
-    width: 100%;
-    height: 88px;
+
+    width: 120px;
+    height: 120px;
 }
 
 .card-item-img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 16px;
+    border-radius: 8px;
 }
 
 .card-item-info {
+    height: 100%;
+    flex: 1;
     position: relative;
-    padding: 16px 0;
     word-wrap: break-word; /* Quebra palavras longas para caberem no contêiner */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
 }
+
+
 .card-item-info a h4 {
     white-space: normal; /* Permite que o texto quebre automaticamente */
-    margin-bottom: var(--space-1);
 }
 
 .location-icon {
+    
     display: flex;
-    justify-content: flex-start;
+    justify-content: space-between;
     align-items: center;
     gap: 8px;
-    margin: 16px 0 24px 0;
-    color: var(--blue-color);
+    color: var(--orange-color);
 }
 
 .card-item-open i {
- 
     font-size: 24px;
     color: var(--orange-color);
     float: right;
-    
 }
 
+
+
+.card-list {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 card por linha */
+    gap: var(--space-2); /* espaçamento entre cards */
+}
+
+.card-list-item {
+    position: relative;
+    background: var(--independence-color);
+    /*aspect-ratio: 4 / 2;  proporção do card */
+    width: 100%;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px; 
+    min-height: 120px;
+}
+
+.card-list-item-img {
+    position: relative;
+    min-width: 120px;
+    height: 120px;
+}
+
+.card-list-item-img img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.card-list-item-info {
+    padding: 8px 8px 8px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.card-list-item-info-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
 .back-to-top {
-    background: var(--blue-color);
+    background: var(--orange-color);
     position: fixed;
     bottom: 16px;
     width: 32px;
@@ -725,7 +812,7 @@ Pricing page
 ======================================== */
 
 #pricing-page {
-    margin-top: 80px;
+    
 }
 
 #pricing-page h1 {
@@ -769,7 +856,7 @@ Pricing page
 
 #pricing-page form label h3 {
     margin-bottom: 16px;
-    color: var(--blue-color);
+    color: var(--orange-color);
 }
 
 .item-price {
@@ -779,7 +866,7 @@ Pricing page
 }
 
 .item-price span {
-    color: var(--blue-color);
+    color: var(--orange-color);
     position: absolute;
     top: 0px;
 }
@@ -814,6 +901,43 @@ Pricing page
 /* ====================
 Detail page 
 ==================== */
+.ad-detail-slider {
+    height: 400px;
+    display: flex;
+    justify-content: flex-start; /* começa SEMPRE no primeiro card */
+    align-items: center;
+    gap: 16px;
+    overflow-x: auto; /* continua rolando */
+    scroll-behavior: smooth; /* scroll suave */
+    padding: 8px;
+    -ms-overflow-style: none;  /* IE e Edge */
+    scrollbar-width: none;     /* Firefox */
+    margin-bottom: var(--space-3);
+}
+
+.ad-detail-slider::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.ad-detail-slider-item {
+    background: var(--independence-color);
+    height: 352px;
+    width: 304px;
+    max-width: 350px;
+    position: relative;
+    border-radius: 16px;
+    flex: 0 0 auto; /* evita esticar quando tem scroll */
+}
+
+.ad-detail-slider-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+
+
 
 
 .detail-img {
@@ -846,7 +970,7 @@ Detail page
     display: flex;
     justify-content: space-between;
     align-items: start;
-    margin: 34px 0;
+    
 }
 
 .ad-title {
@@ -916,7 +1040,7 @@ Detail page
 
 .detail-info-item li i {
     font-size: 24px;
-    color: var(--blue-color);
+    color: var(--orange-color);
 }
 
 
@@ -998,7 +1122,7 @@ Detail page
 .pii-1 i:hover,
 .pii-2 i:hover,
 .pii-3 i:hover {
-    color: var(--blue-color);
+    color: var(--orange-color);
 }
 
 .profile-cards {
@@ -1226,7 +1350,7 @@ Detail page
 
 .right {
     text-align: left;
-    background: var(--blue-color);
+    background: var(--orange-color);
     padding: 16px;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
@@ -1268,7 +1392,7 @@ Detail page
 }
 
 #message-detail form button {
-    background: var(--blue-color);
+    background: var(--orange-color);
     width: 40px;
     height: 40px;
     display: flex;
@@ -1461,7 +1585,7 @@ label img.img-preview {
 }
 
 .free {
-    border: 1px solid var(--blue-color) !important;
+    border: 1px solid var(--orange-color) !important;
 }
 
 .ai-ad-title {
@@ -1501,7 +1625,7 @@ label img.img-preview {
 .ad-edit i:hover {
     font-size: 32px;
     cursor: pointer;
-    color: var(--blue-color);
+    color: var(--orange-color);
     transition: 0.5s;
 }
 
@@ -1510,7 +1634,6 @@ label img.img-preview {
 /* ======================================== */
 
 #support-page {
-    margin-top: 80px;
 }
 
 #support-page h1 {
@@ -1539,7 +1662,7 @@ label img.img-preview {
 }
 
 .spt-icon {
-    background: var(--blue-color);
+    background: var(--orange-color);
     width: 32px;
     height: 32px;
     display: flex;
@@ -1577,7 +1700,7 @@ label img.img-preview {
 }
 
 .spt-error-item textarea::placeholder {
-    color: var(--blue-color);
+    color: var(--orange-color);
     opacity: 1;
     font-family: "Poppins", sans-serif;
 }
@@ -1692,6 +1815,55 @@ label img.img-preview {
 
 
 /* ======================================== */
-/* Coin promotion modal */
+/* Sign in */
 /* ======================================== */
 
+#sign-in {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.sign-in-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.sign-in-block-title{
+    text-align: center;
+    margin-bottom: var(--space-3);
+}
+
+.sign-in-block-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sign-in-block-btns button {
+    background: var(--independence-color);
+    color: var(--white-color);
+    width: 250px;
+    height: 48px;
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    cursor: pointer;
+
+}
+
+.sign-in-block-btns button:hover {
+    transition: 0.3s;
+    border: 1px solid var(--orange-color);
+}
+
+.sign-in-block-btns button i {
+    font-size: 16px;
+}

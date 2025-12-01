@@ -63,37 +63,73 @@
             <!--- ==============================
             Categories 
             ============================== --->
-            <div class="categories">
+            <div class="categories auto-scroll">
+                
                 <div class="categories-item">
-                    <p>Jobs & Careers</p>
-                </div>
-                <div class="categories-item">
-                    <p>For Sale</p>
-                </div>
-                <div class="categories-item">
-                    <p>Real Estate</p>
-                </div>
-                <div class="categories-item">
-                    <p>Vehicles</p>
-                </div>
-                <div class="categories-item">
-                    <p>Community</p>
-                </div>
-                <div class="categories-item">
-                    <p>Pets & Animals</p>
-                </div>
-                <div class="categories-item">
-                    <p>Electronics</p>
-                </div>
-                <div class="categories-item">
-                    <p>Services</p>
-                </div>
-                <div class="categories-item">
-                    <p>Education & Classes</p>
-                </div>
-                <div class="categories-item">
-                    <p>Personals & Dating</p>
-                </div>
+    <i class="bx bx-briefcase"></i>
+    <p>Jobs & Careers</p>
+</div>
+
+<div class="categories-item">
+    <i class="bx bx-shopping-bag"></i>
+    <p>For Sale</p>
+</div>
+
+<div class="categories-item">
+    <i class="bx bx-home"></i>
+    <p>Real Estate</p>
+</div>
+
+<div class="categories-item">
+    <i class="bx bx-car"></i>
+    <p>Vehicles</p>
+</div>
+
+<div class="categories-item">
+    <i class="bx bx-group"></i>
+    <p>Community</p>
+</div>
+
+<div class="categories-item">
+    <i class='bx bxs-cat' ></i>
+    <p>Pets & Animals</p>
+</div>
+
+<div class="categories-item">
+    <i class="bx bx-tv"></i>
+    <p>Electronics</p>
+</div>
+
+<div class="categories-item">
+    <i class="bx bx-wrench"></i>
+    <p>Services</p>
+</div>
+
+<div class="categories-item">
+    <i class="bx bx-book"></i>
+    <p>Education & Classes</p>
+</div>
+
+<div class="categories-item">
+    <i class="bx bx-heart"></i>
+    <p>Personals & Dating</p>
+</div>
+
+<!-- Novas categorias -->
+<div class="categories-item">
+    <i class="bx bx-plane"></i>
+    <p>Travel & Tours</p>
+</div>
+
+<div class="categories-item">
+    <i class="bx bx-shirt"></i>
+    <p>Fashion & Beauty</p>
+</div>
+
+<div class="categories-item">
+    <i class="bx bx-dumbbell"></i>
+    <p>Sports & Fitness</p>
+</div>
             </div>
 
         
@@ -291,6 +327,7 @@
 
    
 <script>
+    const URL_TEMPLATE = "{% url 'ad-detail' 'SLUG_AQUI' %}";
     const STATIC_URL = "{% static 'assets/images/exemple.jpg' %}";
     const gallery = document.getElementById('gallery');
     const loadMoreBtn = document.getElementById('loadMoreBtn');
@@ -303,6 +340,7 @@
 
     // Adiciona um anúncio no DOM (com fallback para imagem quebrada)
     function addAd(ad) {
+        const finalURL = URL_TEMPLATE.replace('SLUG_AQUI', ad.slug);
         const card = document.createElement('article');
         card.className = 'card-list-item';
 
@@ -321,7 +359,7 @@
             <div class="card-list-item-img"></div>
             <div class="card-list-item-info">
                 <div class="card-list-item-info-title">
-                    <h5>${ad.ad_title.length > 45 ? ad.ad_title.substring(0, 45) + '...' : ad.ad_title}</h5>
+                    <a href="${finalURL}" ><h5>${ad.ad_title.length > 45 ? ad.ad_title.substring(0, 45) + '...' : ad.ad_title}</h5></a>
                 </div>
                 <div class="card-list-item-info-action">
                     <div>

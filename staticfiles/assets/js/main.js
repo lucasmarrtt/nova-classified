@@ -1,51 +1,7 @@
-        // Inicialize o swiper com autoplay
-         var swiper = new Swiper(".mySwiper", {
-          slidesPerView: "auto",
-          spaceBetween: 13,
-          pagination: {
-            el: ".swiper-pagination",
-            clickable: true,
-          },
-          // Configuração do autoplay
-          autoplay: {
-            delay: 4000, // Tempo em milissegundos (4 segundos)
-            disableOnInteraction: false, // Permite que o autoplay continue mesmo se o usuário interagir com o swiper
-          },
-        });
 
-        // Inicialize o novo swiper de categorias
-        var categorySwiper;
-        function initializeSwiper() {
-            var slidesPerView = window.innerWidth > 750 ? 8 : 4;
-
-            if (categorySwiper) {
-                categorySwiper.destroy(true, true); // Destrua o Swiper anterior antes de criar um novo
-            }
-
-            categorySwiper = new Swiper(".myCategorySwiper", {
-                slidesPerView: slidesPerView,
-                spaceBetween: 2,
-                pagination: {
-                    el: ".swiper-pagination",
-                    clickable: true,
-                },
-                autoplay: {
-                    delay: 3000, // Tempo em milissegundos (3 segundos) para o novo slider
-                    disableOnInteraction: false,
-                },
-            });
-        }
-
-        window.addEventListener('load', initializeSwiper);
-        window.addEventListener('resize', initializeSwiper);
-
-
-
-
-
-        // ========== Slider pure js ========== //
-        // Teve um erro ao abrir o menu em outras paginas fique atento a essa função 
-        
+        /* ======================================== 
+        Slider pure js  -  Teve um erro ao abrir o menu em outras paginas fique atento a essa função 
+        ======================================== */
         const slider = document.querySelector('.user-ad-slider');
 
         if (slider) { // Verifica se o elemento existe antes de adicionar eventos
@@ -76,16 +32,10 @@
             });
         }
 
-
-
-
-
-
-
-       
-
-        // Back to top
-       const backToTopButton = document.getElementById('backToTop');
+        /* ======================================== 
+        back to top
+        ======================================== */
+        const backToTopButton = document.getElementById('backToTop');
 
         window.addEventListener('scroll', () => {
             if (window.scrollY > 300) {
@@ -103,8 +53,9 @@
             });
         });
 
-
-        // Show menu 
+        /* ======================================== 
+        Show menu
+        ======================================== */ 
         document.addEventListener('DOMContentLoaded', function() {
             const menuIcon = document.querySelector('.menu-icon');
             const closeIcon = document.querySelector('.close');
@@ -119,11 +70,9 @@
             });
         });
 
-
-
-        /* =====================
-        Modals 
-        ===================== */
+        /* ======================================== 
+        Modals
+        ======================================== */
         document.addEventListener('DOMContentLoaded', function() {
             console.group("Debugging Modals");
 
@@ -232,14 +181,9 @@
             console.groupEnd(); // Fecha o grupo de debugging geral
         });
 
-        /* =====================
-        Modals end
-        ===================== */
-
-
-        /* =====================
+        /* ======================================== 
         Sign in script
-        ===================== */
+        ======================================== */
         document.getElementById('loginForm').addEventListener('submit', async function(event) {
             event.preventDefault();
 
@@ -271,14 +215,10 @@
                 console.error('Error:', error);
             }
         });
-        /* =====================
-        Sign in end 
-        ===================== */
 
-
-        /* =====================
-        Sign up 
-        ===================== */
+        /* ======================================== 
+        Sign up modal
+        ======================================== */
         document.getElementById('signUpForm').addEventListener('submit', async function(event) {
             event.preventDefault(); // Impede o envio do formulário tradicional
 
@@ -329,19 +269,170 @@
                 }, 5000);
             }
         });
-        /* =====================
-        Sign up end
-        ===================== */
 
 
-       /* ======================================== */
-       /* ADD NEW AD PAGE 
-       /* ======================================== */
+        /* ======================================== 
+        Slider auto scroll
+        ======================================== */
+        document.addEventListener('DOMContentLoaded', function() {
+            // Seleciona todos os sliders com a classe .auto-scroll
+            const sliders = document.querySelectorAll('.auto-scroll');
+
+            sliders.forEach(slider => {
+                let isDown = false;
+                let startX;
+                let scrollLeft;
+                let raf;
+                let isAutoScrolling = false;
+                let autoScrollStartTime;
+                let moveTimeout;
+
+                // Configurações personalizáveis
+                const SCROLL_DURATION = 15000; // duração do auto-scroll (15s)
+                const SCROLL_SPEED = 10;       // pixels por tick (mais lento)
+                const TICK_INTERVAL = 50;      
+                const RESET_TRANSITION = 500;  
+
+                // Função para iniciar o auto-scroll suave
+                function startAutoScroll() {
+                    if (isAutoScrolling) return;
+                    isAutoScrolling = true;
+                    autoScrollStartTime = Date.now();
+
+                    function scrollStep() {
+                        if (!isAutoScrolling || Date.now() - autoScrollStartTime > SCROLL_DURATION) {
+                            stopAutoScroll();
+                            return;
+                        }
+
+                        slider.scrollLeft += SCROLL_SPEED / (1000 / TICK_INTERVAL);
+                        raf = requestAnimationFrame(scrollStep);
+
+                        // Se chegou no final, agenda reset suave
+                        if (slider.scrollLeft >= slider.scrollWidth - slider.clientWidth) {
+                            setTimeout(() => {
+                                slider.style.transition = `scroll-left ${RESET_TRANSITION}ms ease`;
+                                slider.scrollLeft = 0;
+                                setTimeout(() => {
+                                    slider.style.transition = ''; // Remove transição após completar
+                                }, RESET_TRANSITION);
+                            }, 100);
+                        }
+                    }
+
+                    raf = requestAnimationFrame(scrollStep);
+                }
+
+                function stopAutoScroll() {
+                    isAutoScrolling = false;
+                    if (raf) {
+                        cancelAnimationFrame(raf);
+                        raf = null;
+                    }
+                }
+
+                // Cada slider começa com delay aleatório pra não ficar sincronizado
+                setTimeout(() => {
+                    setInterval(() => {
+                        if (!isDown && !isAutoScrolling) startAutoScroll();
+                    }, 20000 + Math.random() * 5000); // 20-25s entre ciclos
+                }, Math.random() * 5000); // atraso inicial aleatório
+
+                // Eventos para drag com mouse
+                slider.addEventListener('mousedown', (e) => {
+                    isDown = true;
+                    slider.classList.add('active');
+                    startX = e.pageX - slider.offsetLeft;
+                    scrollLeft = slider.scrollLeft;
+                    stopAutoScroll();
+                    e.preventDefault();
+                }, true);
+
+                slider.addEventListener('mouseleave', () => {
+                    isDown = false;
+                    slider.classList.remove('active');
+                }, true);
+
+                slider.addEventListener('mouseup', (e) => {
+                    isDown = false;
+                    slider.classList.remove('active');
+                    e.preventDefault();
+                }, true);
+
+                slider.addEventListener('mousemove', (e) => {
+                    if (!isDown) return;
+                    if (moveTimeout) clearTimeout(moveTimeout);
+                    moveTimeout = setTimeout(() => {
+                        e.preventDefault();
+                        const x = e.pageX - slider.offsetLeft;
+                        const walk = (x - startX) * 2; // Sensibilidade
+                        slider.scrollLeft = scrollLeft - walk;
+                    }, 10);
+                }, true);
+
+                // Eventos para drag com touch
+                slider.addEventListener('touchstart', (e) => {
+                    isDown = true;
+                    startX = e.touches[0].pageX - slider.offsetLeft;
+                    scrollLeft = slider.scrollLeft;
+                    stopAutoScroll();
+                    e.preventDefault();
+                }, true);
+
+                slider.addEventListener('touchend', (e) => {
+                    isDown = false;
+                    e.preventDefault();
+                }, true);
+
+                slider.addEventListener('touchmove', (e) => {
+                    if (!isDown) return;
+                    e.preventDefault();
+                    const x = e.touches[0].pageX - slider.offsetLeft;
+                    const walk = (x - startX) * 2;
+                    slider.scrollLeft = scrollLeft - walk;
+                }, true);
+
+                // Suporte a teclado (setas esquerda/direita)
+                slider.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowLeft') {
+                        slider.scrollLeft -= 100;
+                        stopAutoScroll();
+                    } else if (e.key === 'ArrowRight') {
+                        slider.scrollLeft += 100;
+                        stopAutoScroll();
+                    }
+                });
+
+                // Torna o slider focável para teclado
+                slider.setAttribute('tabindex', '0');
+
+                // Cleanup no unload da página
+                window.addEventListener('beforeunload', () => {
+                    stopAutoScroll();
+                });
+            });
+
+            
+        });
+
+    document.addEventListener('DOMContentLoaded', function() {
+            const sliders = document.querySelectorAll('.auto-scroll');
+            console.log('Sliders encontrados:', sliders.length, sliders);
+            // Resto do código...
+            });
+
         
 
-       /* ========== Image preview ==========  */
 
-       function removeImage(previewId, inputId) {
+        /* **************************************************************************************************************** 
+        ADD NEW AD PAGE 
+        ******************************************************************************************************************* */
+        
+
+        /* ======================================== 
+        Image preview
+        ======================================== */
+        function removeImage(previewId, inputId) {
             const preview = document.getElementById(previewId);
             const input = document.getElementById(inputId);
             const removeButton = document.getElementById(`remove-${inputId.split('-')[1]}`);
@@ -369,10 +460,10 @@
             }
         }
 
-        
 
-        /* ==========  Get zipcode add new ad page ========== */
-
+        /* ======================================== 
+        Get zipcode add new ad page 
+        ======================================== */
         function formatZipCode() {
             const zipcodeInput = document.getElementById('zipcode');
             zipcodeInput.value = zipcodeInput.value.replace(/\D/g, '').trim();
@@ -410,6 +501,12 @@
                 alert('Failed to fetch data. ZIP code might be incorrect, or the API could be down. Please check and try again.');
             }
         }
+
+
+        
+
+        
+
 
 
 

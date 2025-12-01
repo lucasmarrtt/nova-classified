@@ -94,6 +94,7 @@ def load_ads(request):
     data = [
         {
             'id': ad.id,
+            'slug': ad.slug,  
             'ad_title': ad.ad_title or 'Sem título',
             'image': ad.img_src if ad.img_src else 'NO-IMAGE',
             'price': ad.price or '',

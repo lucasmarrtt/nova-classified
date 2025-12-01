@@ -38,9 +38,9 @@ small { font-size: 0.75rem; }
 }
 
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #49beff, #ff00ff); /* neon degradê */
+    background: linear-gradient(180deg, var(--blue-color) #ff00ff); /* neon degradê */
     border-radius: 10px;
-    box-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff;
+    box-shadow: 0 0 10px var(--blue-color), 0 0 20px #ff00ff;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -459,7 +459,7 @@ header {
     overflow-x: scroll;
     overflow-y: hidden;
     gap: var(--space-2);
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-3);
     margin-right: -5%;
     scroll-behavior: smooth; /* animação suave */
     -ms-overflow-style: none;  /* IE e Edge */
@@ -474,8 +474,8 @@ header {
     position: relative;
     /* width: 264px;
     height: 128px; */
-    aspect-ratio: 312 / 128; /* ou simplesmente 2.06 / 1 */
-    flex: 0 0 312px;
+    aspect-ratio: 272 / 120; /* ou simplesmente 2.06 / 1 */
+    flex: 0 0 272px;
     border-radius: 16px;
 }
 
@@ -497,7 +497,6 @@ header {
     margin-right: -5%;
     gap: var(--space-2);
     margin-bottom: 32px;
-
     scroll-behavior: smooth; /* animação suave */
     -ms-overflow-style: none;  /* IE e Edge */
     scrollbar-width: none;     /* Firefox */
@@ -515,13 +514,21 @@ header {
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 8px;
     border-radius: 16px;
     padding: 8px 16px;
 }
 
+
+
 .categories-item:hover {
-    background: var(--orange-color);
+    background: var(--white-color);
     color: var(--black-color);
+}
+
+.categories-item i {
+    font-weight: 800;
+    color: var(--blue-color);
 }
 
 .categories-item p {
@@ -631,11 +638,9 @@ header {
 }
 
 .card-item-open i {
- 
     font-size: 24px;
     color: var(--orange-color);
     float: right;
-    
 }
 
 
@@ -651,17 +656,17 @@ header {
     background: var(--independence-color);
     /*aspect-ratio: 4 / 2;  proporção do card */
     width: 100%;
-    border-radius: 16px;
+    border-radius: 8px;
     display: flex;
     justify-content: space-between;
-    gap: 16px; 
-    min-height: 136px;
+    gap: 8px; 
+    min-height: 120px;
 }
 
 .card-list-item-img {
     position: relative;
-    min-width: 126px;
-    height: 100%;
+    min-width: 120px;
+    height: 120px;
 }
 
 .card-list-item-img img {
