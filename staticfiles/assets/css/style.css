@@ -283,10 +283,7 @@ header {
     justify-content: space-between;
     z-index: 2;
     gap: 8px;
-
 }
-
-
 
 .logo-mobile {
     position: relative;
@@ -356,7 +353,6 @@ header {
     border-radius: 100%;
     padding: 8px;
 }
-
 
 .menu i {
     font-size: 16px;
@@ -487,7 +483,6 @@ header {
     border-radius: 16px;
 }
 
-
 .categories {
     min-height: auto;
     display: flex;
@@ -519,8 +514,6 @@ header {
     padding: 8px 16px;
 }
 
-
-
 .categories-item:hover {
     background: var(--white-color);
     color: var(--black-color);
@@ -536,7 +529,6 @@ header {
     overflow: hidden;    /* opcional: corta o excesso, mas com scroll já funciona */
     text-overflow: ellipsis; /* opcional: adiciona "..." se quiser */
 }
-
 
 .text-description-one {
     margin-bottom: var(--space-2);
@@ -560,7 +552,6 @@ header {
 .separator {
     margin-bottom: 32px;
 }
-
 
 
 
@@ -1231,7 +1222,6 @@ Detail page
     flex: 1;
     scrollbar-width: none;
     border-radius: 16px;
-    
 }
 
 .pm-item {
@@ -1244,13 +1234,11 @@ Detail page
     align-items: center;
     border-radius: 8px;
     padding: 8px;
-
 }
 
 .pm-item-active {
     background: green;
 }
-
 
 .pmi-img {
     width: 56px !important;
@@ -1282,11 +1270,6 @@ Detail page
     justify-content: start;
     gap: 8px
 }
-
-
-
-
-
 
 /* ======================================== */
 /* Message detail */
@@ -1362,7 +1345,7 @@ Detail page
     font-weight: 500;
 }
 
-.left p ,
+.left p,
 .right p {
     margin-bottom: var(--space-1);
 }
@@ -1405,10 +1388,6 @@ Detail page
     border-radius: 100%;
     float: right;
 }
-
-
-
-
 
 /* ======================================== */
 /* Add new add page */

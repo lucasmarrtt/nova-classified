@@ -34,10 +34,10 @@ SECRET_KEY = 'django-insecure-k4okc__5v6knz%ja1ig8=9c7z15imy9#97ck&6h85s%49_k%h!
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True 
 
-ALLOWED_HOSTS = ['*', 'novaclassified.me', 'e087-177-75-56-236.ngrok-free.app', '127.0.0.1']
+ALLOWED_HOSTS = ['*', 'novaclassified.site', 'e087-177-75-56-236.ngrok-free.app', '127.0.0.1']
 
 # Precisa disso se não, não funciona mais 
-CSRF_TRUSTED_ORIGINS = ['https://novaclassified.me', 'https://www.novaclassified.me', 'http://novaclassified.me', 'http://www.novaclassified.me', 'http://localhost:8000']
+CSRF_TRUSTED_ORIGINS = ['https://novaclassified.site', 'https://www.novaclassified.site', 'http://novaclassified.site', 'http://www.novaclassified.site', 'http://localhost:8000']
 #CSRF_TRUSTED_ORIGINS = ['https://e087-177-75-56-236.ngrok-free.app' ]
 
 
@@ -64,7 +64,7 @@ EMAIL_HOST_PASSWORD = 'Niaw6ied*'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_USE_SSL = False
-DEFAULT_FROM_EMAIL = 'support@novaclassified.me'
+DEFAULT_FROM_EMAIL = 'support@novaclassified.site'
 
 
 # Application definition
@@ -274,41 +274,3 @@ CELERY_BEAT_SCHEDULE = {
 
 
 
-'''
-LOGGING = {
-    'version': 1,
-    'disable_existing_loggers': False,
-    'formatters': {
-        'verbose': {
-            'format': '{levelname} {asctime} {module} {process:d} {thread:d} {message}',
-            'style': '{',
-        },
-    },
-    'handlers': {
-        'file': {
-            'level': 'DEBUG',
-            'class': 'logging.FileHandler',
-            'filename': os.path.join(BASE_DIR, 'django_errors.log'),
-            'formatter': 'verbose',
-        },
-        'console': {
-            'level': 'DEBUG',
-            'class': 'logging.StreamHandler',
-            'formatter': 'verbose',
-        },
-    },
-    'loggers': {
-        'django': {
-            'handlers': ['file', 'console'],
-            'level': 'DEBUG',
-            'propagate': True,
-        },
-        'django.request': {
-            'handlers': ['file', 'console'],
-            'level': 'DEBUG',
-            'propagate': False,
-        },
-    },
-}
-
-'''
