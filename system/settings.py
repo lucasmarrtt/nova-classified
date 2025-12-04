@@ -52,14 +52,10 @@ else:
     STRIPE_WEBHOOK_SECRET = 'whsec_iVKC6vWOHVohSq26xDGGu9BBSPQnaJrd'
 
 
-STRIPE_API_VERSION = '2020-08-27'
-STRIPE_PRICE_ID = 'price_1MgE2bKbZAbxWmJj2Jzstcm0' # ID do preço definido no painel do Stripe
-
-
 # SEND MAIL CONFIG 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.zoho.com'
-EMAIL_HOST_USER = 'support@novaclassified.me'
+EMAIL_HOST_USER = 'support@novaclassified.site'
 EMAIL_HOST_PASSWORD = 'Niaw6ied*'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
@@ -96,8 +92,6 @@ INSTALLED_APPS = [
     # Sitemap
     'django.contrib.sites',
     'django.contrib.sitemaps',
-
-
 ]
 
 
@@ -274,3 +268,13 @@ CELERY_BEAT_SCHEDULE = {
 
 
 
+# Cache de Ad com redis para produção
+CACHES = {
+    "default": {
+        "BACKEND": "django_redis.cache.RedisCache",
+        "LOCATION": "redis://redis:6379/1",
+        "OPTIONS": {
+            "CLIENT_CLASS": "django_redis.client.DefaultClient",
+        }
+    }
+}
