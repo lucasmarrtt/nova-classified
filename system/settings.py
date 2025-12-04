@@ -32,7 +32,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-k4okc__5v6knz%ja1ig8=9c7z15imy9#97ck&6h85s%49_k%h!'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True 
+DEBUG = False 
 
 ALLOWED_HOSTS = ['*', 'novaclassified.site', 'e087-177-75-56-236.ngrok-free.app', '127.0.0.1']
 
@@ -149,25 +149,25 @@ WSGI_APPLICATION = 'system.wsgi.application'
 # https://docs.djangoproject.com/en/3.2/ref/settings/#databases
 
 
+if DEBUG:
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
-}
 
+else:
 
-'''
+    import dj_database_url
 
-import dj_database_url
+    DATABASES = {
+        'default': dj_database_url.config(
+            default='postgres://avnadmin:AVNS_v3b3ludA5QMKjru3Re8@nova-classified-lucasschnneider-7266.b.aivencloud.com:16450/defaultdb?sslmode=require'
+        )
+    }
 
-DATABASES = {
-    'default': dj_database_url.config(
-        default='postgres://avnadmin:AVNS_0wOfJ-Xi9jkiXr0p3Ib@nexxt-lucasschnneider-7266.c.aivencloud.com:16450/defaultdb?sslmode=require'
-    )
-}
-'''
 
 
 # Password validation
