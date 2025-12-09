@@ -32,7 +32,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-k4okc__5v6knz%ja1ig8=9c7z15imy9#97ck&6h85s%49_k%h!'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False 
+DEBUG = True 
 
 ALLOWED_HOSTS = ['*', 'novaclassified.site', 'e087-177-75-56-236.ngrok-free.app', '127.0.0.1']
 
@@ -92,6 +92,13 @@ INSTALLED_APPS = [
     # Sitemap
     'django.contrib.sites',
     'django.contrib.sitemaps',
+
+    # allauth
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',  
+    
 ]
 
 
@@ -110,9 +117,39 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    
     # HTMX
     "django_htmx.middleware.HtmxMiddleware",
+
+    # allauth
+    'allauth.account.middleware.AccountMiddleware',
 ]
+
+# allauth
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+    'allauth.account.auth_backends.AuthenticationBackend',  # Para allauth
+]
+
+# Configurações de Allauth
+ACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_EMAIL_VERIFICATION = 'mandatory'  # Ou 'optional' para dev
+ACCOUNT_AUTHENTICATION_METHOD = 'email'  # Usa email como username
+ACCOUNT_USERNAME_REQUIRED = False  # Não requer username separado
+SOCIALACCOUNT_QUERY_EMAIL = True  # Pega email do Google
+SOCIALACCOUNT_STORE_TOKENS = True  # Armazena tokens (útil para APIs)
+
+# Configurações de Allauth
+SOCIALACCOUNT_PROVIDERS = {
+    'google': {
+        'APP': {
+            'client_id': '1027508979063-nmaolueik5e57oibd7mduulgtscgfr12.apps.googleusercontent.com',  # Cole o ID do Google
+            'secret': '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',  # Cole o Secret do Google
+            'key': 'AIzaSyAGmiDT1mdjcp80q67fT_CR9l-l6w4ZZRk',
+        }
+    }
+}
+
 
 ROOT_URLCONF = 'system.urls'
 
@@ -143,25 +180,25 @@ WSGI_APPLICATION = 'system.wsgi.application'
 # https://docs.djangoproject.com/en/3.2/ref/settings/#databases
 
 
-if DEBUG:
 
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
-        }
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
+}
+'''
 
-else:
 
-    import dj_database_url
+import dj_database_url
 
-    DATABASES = {
-        'default': dj_database_url.config(
-            default='postgres://avnadmin:AVNS_v3b3ludA5QMKjru3Re8@nova-classified-lucasschnneider-7266.b.aivencloud.com:16450/defaultdb?sslmode=require'
-        )
-    }
-
+DATABASES = {
+    'default': dj_database_url.config(
+        default='postgres://avnadmin:AVNS_v3b3ludA5QMKjru3Re8@nova-classified-lucasschnneider-7266.b.aivencloud.com:16450/defaultdb?sslmode=require'
+    )
+}
+'''
 
 
 # Password validation
@@ -268,13 +305,3 @@ CELERY_BEAT_SCHEDULE = {
 
 
 
-# Cache de Ad com redis para produção
-CACHES = {
-    "default": {
-        "BACKEND": "django_redis.cache.RedisCache",
-        "LOCATION": "redis://redis:6379/1",
-        "OPTIONS": {
-            "CLIENT_CLASS": "django_redis.client.DefaultClient",
-        }
-    }
-}

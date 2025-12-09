@@ -52,6 +52,9 @@ urlpatterns = [
     # Well Known folder
     path('.well-known/<path:path>', serve, {'document_root': f"{settings.BASE_DIR}/.well-known"}),
 
+    # Sign in with Google
+    path('accounts/', include('allauth.urls')),
+
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 

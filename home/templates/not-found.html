@@ -10,7 +10,13 @@
 
     {% include 'includes/css.html' %}
 
-    <!--
+    <style>
+        #404 {
+            height: 100%;
+        }
+    </style>
+
+    
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             let countdown = 5; // Define o tempo inicial em segundos
@@ -28,12 +34,12 @@
             }, 1000); // Atualiza a cada 1 segundo (1000ms)
         });
     </script>
-    -->
+
     
 </head>
 <body>
     
-    <main class="main">
+    <main class="main" id="404">
         <h1>404</h1>
         <h3>
             This page has been deleted. Redirecting to the home page in 

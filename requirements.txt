@@ -20,12 +20,11 @@ click-repl==0.3.0
 cron-descriptor==1.4.5
 dj-database-url==1.0.0
 dj-static==0.0.6
-Django==6.0
+Django==4.2
 django-ckeditor-5==0.2.13
 django-filter==21.1
 django-htmx==1.14.0
 django-js-asset==2.0.0
-django-redis==6.0.0
 django-stdimage==5.3.0
 django-storages==1.13.2
 django-timezone-field==7.1

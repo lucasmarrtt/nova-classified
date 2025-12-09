@@ -4,6 +4,8 @@ from django.dispatch import receiver
 from . models import Perfil
 
 
+
+
 # Criação do perfil
 @receiver(post_save, sender=User)
 def post_save_create_profile(sender, instance, created, **kwargs):
@@ -11,3 +13,5 @@ def post_save_create_profile(sender, instance, created, **kwargs):
 	#print('instance', instance)
 	if created:
 		Perfil.objects.create(user=instance)
+
+
