@@ -47,9 +47,9 @@ if DEBUG:
     STRIPE_SECRET_KEY = 'sk_test_51MgDrhKbZAbxWmJjGT4sAIkwz2kf2jz0hbgnD6dIXEiWh3PRmYq9DY9wf8j7Hjqu0O9wZWIbGMzsi0xYAMH8VKqt00lt7RbuBY'
     STRIPE_WEBHOOK_SECRET = 'whsec_iVKC6vWOHVohSq26xDGGu9BBSPQnaJrd'
 else:
-    STRIPE_PUBLIC_KEY = 'pk_test_51MgDrhKbZAbxWmJjEer8A4bRK4TaHcIDXhmjTY4nxkArcZj3XDohTxDK9MYZFNNNDxxGwFJsGcVGZt0vW2uCPNFS00MD2aqJLu'
-    STRIPE_SECRET_KEY = 'sk_test_51MgDrhKbZAbxWmJjGT4sAIkwz2kf2jz0hbgnD6dIXEiWh3PRmYq9DY9wf8j7Hjqu0O9wZWIbGMzsi0xYAMH8VKqt00lt7RbuBY'
-    STRIPE_WEBHOOK_SECRET = 'whsec_iVKC6vWOHVohSq26xDGGu9BBSPQnaJrd'
+    STRIPE_PUBLIC_KEY = 'pk_live_51QvJB7GSYMPUroGdbpjILzGUmzaZiokEPoBxEG2unyBkUazUSddalK2ESHTaYip9Wqvk2rYuwBFXaVGqX17Lsmru001VaBt48Z'
+    STRIPE_SECRET_KEY = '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'
+    STRIPE_WEBHOOK_SECRET = 'whsec_QQEEkAN17m8INiRHajpbyCrVnqyrvel7'
 
 
 # SEND MAIL CONFIG 
@@ -309,3 +309,11 @@ CELERY_BEAT_SCHEDULE = {
 
 
 
+# Configurações de Segurança para Produção (HTTPS)
+# Esta linha diz ao Django que ele está atrás de um proxy seguro
+# e que ele deve confiar no header 'X-Forwarded-Proto'
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+# Se quiser forçar o redirecionamento para HTTPS (opcional, mas boa prática):
+# SECURE_SSL_REDIRECT = True
