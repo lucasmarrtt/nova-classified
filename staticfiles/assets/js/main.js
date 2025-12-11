@@ -76,73 +76,9 @@
         document.addEventListener('DOMContentLoaded', function() {
             console.group("Debugging Modals");
 
-            // ========== Modal Sign In ==========
-            (function setupSignInModal() {
-                console.group("Sign In Modal Setup");
 
-                const openSignInModalBtn = document.getElementById('openSignInModal');
-                const signInModal = document.getElementById('signInModal');
-                const closeSignInModalBtn = signInModal ? signInModal.querySelector('.close-btn') : null;
 
-                if (!openSignInModalBtn || !signInModal) {
-                    console.error("Sign In modal or button not found!");
-                    console.groupEnd();
-                    return;
-                }
-
-                openSignInModalBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    console.log("Opening Sign In modal...");
-                    signInModal.style.display = 'block';
-                    signInModal.querySelector('.modal-content').style.animation = 'slideDown 1s forwards';
-                });
-
-                if (closeSignInModalBtn) {
-                    closeSignInModalBtn.addEventListener('click', function() {
-                        console.log("Closing Sign In modal...");
-                        signInModal.querySelector('.modal-content').style.animation = 'fadeOut 1s forwards';
-                        setTimeout(function() {
-                            signInModal.style.display = 'none';
-                        }, 1000);
-                    });
-                }
-
-                console.groupEnd();
-            })();
-
-            // ========== Modal Sign Up ==========
-            (function setupSignUpModal() {
-                console.group("Sign Up Modal Setup");
-
-                const openSignUpModalBtn = document.getElementById('openSignUpModal');
-                const signUpModal = document.getElementById('signUpModal');
-                const closeSignUpModalBtn = signUpModal ? signUpModal.querySelector('.close-btn') : null;
-
-                if (!openSignUpModalBtn || !signUpModal) {
-                    console.error("Sign Up modal or button not found!");
-                    console.groupEnd();
-                    return;
-                }
-
-                openSignUpModalBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    console.log("Opening Sign Up modal...");
-                    signUpModal.style.display = 'block';
-                    signUpModal.querySelector('.modal-content').style.animation = 'slideDown 1s forwards';
-                });
-
-                if (closeSignUpModalBtn) {
-                    closeSignUpModalBtn.addEventListener('click', function() {
-                        console.log("Closing Sign Up modal...");
-                        signUpModal.querySelector('.modal-content').style.animation = 'fadeOut 1s forwards';
-                        setTimeout(function() {
-                            signUpModal.style.display = 'none';
-                        }, 1000);
-                    });
-                }
-
-                console.groupEnd();
-            })();
+            
 
             // ========== Modal Filter Search ==========
             (function setupFilterSearchModal() {
@@ -181,94 +117,9 @@
             console.groupEnd(); // Fecha o grupo de debugging geral
         });
 
-        /* ======================================== 
-        Sign in script
-        ======================================== */
-        document.getElementById('loginForm').addEventListener('submit', async function(event) {
-            event.preventDefault();
+        
 
-            const form = event.target;
-            const formData = new FormData(form);
-            const errorMessageDiv = document.getElementById('errorMessage');
 
-            try {
-                const response = await fetch(form.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'X-CSRFToken': formData.get('csrfmiddlewaretoken'),
-                    }
-                });
-
-                const data = await response.json();
-
-                if (data.success) {
-                    window.location.href = data.redirect_url;
-                } else {
-                    errorMessageDiv.textContent = data.message;
-                    errorMessageDiv.style.display = 'block';
-                    setTimeout(() => {
-                        errorMessageDiv.style.display = 'none';
-                    }, 5000);
-                }
-            } catch (error) {
-                console.error('Error:', error);
-            }
-        });
-
-        /* ======================================== 
-        Sign up modal
-        ======================================== */
-        document.getElementById('signUpForm').addEventListener('submit', async function(event) {
-            event.preventDefault(); // Impede o envio do formulário tradicional
-
-            const form = event.target;
-            const formData = new FormData(form);
-            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
-
-            try {
-                const response = await fetch(form.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'X-CSRFToken': csrfToken
-                    }
-                });
-
-                const result = await response.json();
-                const messagesDiv = document.getElementById('signUpMessages');
-                
-                if (response.ok) {
-                    messagesDiv.innerHTML = `<div class="success-message">${result.message}</div>`;
-                } else {
-                    console.log(result.errors); // Inspecionar os erros no console
-                    let errorsHtml = '<div class="error-message">';
-                    for (const [field, errorObjects] of Object.entries(result.errors)) {
-                        if (Array.isArray(errorObjects)) {
-                            errorsHtml += `<p>${field}: ${errorObjects.map(errorObj => errorObj.message).join(', ')}</p>`;
-                        } else {
-                            errorsHtml += `<p>${field}: ${errorObjects[0].message}</p>`;
-                        }
-                    }
-                    errorsHtml += '</div>';
-                    messagesDiv.innerHTML = errorsHtml;
-                }
-
-                // Remove a mensagem após 5 segundos
-                setTimeout(() => {
-                    messagesDiv.innerHTML = '';
-                }, 5000);
-
-            } catch (error) {
-                console.error('Erro:', error);
-                const messagesDiv = document.getElementById('signUpMessages');
-                messagesDiv.innerHTML = '<div class="error-message">Erro ao enviar a solicitação. Por favor, tente novamente.</div>';
-                // Remove a mensagem após 5 segundos
-                setTimeout(() => {
-                    messagesDiv.innerHTML = '';
-                }, 5000);
-            }
-        });
 
 
         /* ======================================== 

@@ -439,7 +439,7 @@
 
 #sign-in {
     display: flex;
-    align-items: start;
+    align-items: center;
     justify-content: center;
 }
 
@@ -455,13 +455,17 @@
     margin-bottom: var(--space-5);
 }
 
-.sign-in-block-btns {
+.sign-in-block-title h1 {
+    margin-bottom: var(--space-1);
+}
+
+.sign-in-block-btn {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
-.sign-in-block-btns button {
+.sign-in-block-btn a {
     background: var(--independence-color);
     color: var(--white-color);
     width: 250px;
@@ -477,13 +481,16 @@
 
 }
 
-.sign-in-block-btns button:hover {
+.sign-in-block-btn a:hover {
     transition: 0.3s;
-    border: 1px solid var(--orange-color);
+    background: var(--blue-color);
+    border: none;
+    color: var(--black-color);
 }
 
-.sign-in-block-btns button i {
+.sign-in-block-btn a i {
     font-size: 16px;
+    
 }
 
 

@@ -1824,7 +1824,7 @@ label img.img-preview {
     gap: 16px;
 }
 
-.sign-in-block-btns button {
+.sign-in-block-btn a {
     background: var(--independence-color);
     color: var(--white-color);
     width: 250px;
@@ -1840,7 +1840,7 @@ label img.img-preview {
 
 }
 
-.sign-in-block-btns button:hover {
+.sign-in-block-btn a:hover {
     transition: 0.3s;
     border: 1px solid var(--orange-color);
 }

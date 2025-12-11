@@ -55,15 +55,10 @@
                         <i class='bx bx-support'></i>
                         <small>Support</small>
                     </a>
-
                     {% if request.user.is_anonymous %}
-                    <a href="#" id="openSignInModal">
+                    <a href="{% url 'sign-in-google' %}">
                         <i class='bx bx-log-in-circle' ></i>
                         <small>Sign in</small>
-                    </a>
-                    <a href="#" id="openSignUpModal">
-                        <i class='bx bx-user-plus' ></i>
-                        <small>Sign up</small>
                     </a>
                     {% elif request.user.is_authenticated %}
                     <a href="/profile">
