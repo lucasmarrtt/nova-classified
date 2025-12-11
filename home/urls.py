@@ -12,7 +12,7 @@ urlpatterns = [
     path('sign-up/', views.sign_up, name='sign-up'),
     path('sign-in/', views.sign_in, name='sign-in'),
 
-    path('login-in-google/', views.login_in_google, name='login-in-google'),
+    path('sign-in-google/', views.sign_in_google, name='sign-in-google'),
 
     path('sign-out/', views.sign_out, name='sign-out'),
     path('profile/', views.profile, name='profile'),

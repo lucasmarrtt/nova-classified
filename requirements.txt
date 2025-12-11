@@ -22,7 +22,7 @@ cron-descriptor==1.4.5
 cryptography==46.0.3
 dj-database-url==1.0.0
 dj-static==0.0.6
-Django==6.0
+Django==5.2
 django-allauth==65.13.1
 django-ckeditor-5==0.2.13
 django-filter==25.2
@@ -38,7 +38,6 @@ gunicorn==20.1.0
 idna==3.3
 jmespath==1.0.1
 jsonfield==3.1.0
-jwt==1.4.0
 kombu==5.4.2
 maxminddb==2.2.0
 multidict==6.0.2
@@ -47,6 +46,7 @@ prompt_toolkit==3.0.48
 propcache==0.3.0
 psycopg2-binary==2.9.10
 pycparser==2.23
+PyJWT==2.10.1
 PySocks==1.7.1
 python-crontab==3.2.0
 python-dateutil==2.8.2

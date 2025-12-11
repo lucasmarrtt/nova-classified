@@ -1794,7 +1794,7 @@ label img.img-preview {
 
 
 /* ======================================== */
-/* Sign in */
+/* Sign in Google */
 /* ======================================== */
 
 #sign-in {
@@ -1815,6 +1815,8 @@ label img.img-preview {
     text-align: center;
     margin-bottom: var(--space-3);
 }
+
+
 
 .sign-in-block-btns {
     display: flex;

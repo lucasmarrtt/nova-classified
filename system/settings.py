@@ -32,12 +32,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-k4okc__5v6knz%ja1ig8=9c7z15imy9#97ck&6h85s%49_k%h!'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True 
+DEBUG = False 
 
 ALLOWED_HOSTS = ['*', 'novaclassified.site', 'e087-177-75-56-236.ngrok-free.app', '127.0.0.1']
 
 # Precisa disso se não, não funciona mais 
-CSRF_TRUSTED_ORIGINS = ['https://novaclassified.site', 'https://www.novaclassified.site', 'http://novaclassified.site', 'http://www.novaclassified.site', 'http://localhost:8000']
+CSRF_TRUSTED_ORIGINS = ['https://novaclassified.site', 'https://www.novaclassified.site', 'http://localhost:8000']
 #CSRF_TRUSTED_ORIGINS = ['https://e087-177-75-56-236.ngrok-free.app' ]
 
 
@@ -132,8 +132,8 @@ AUTHENTICATION_BACKENDS = [
 ]
 
 # Configurações de Allauth
-ACCOUNT_EMAIL_REQUIRED = True
-ACCOUNT_EMAIL_VERIFICATION = 'mandatory'  # Ou 'optional' para dev
+ACCOUNT_EMAIL_REQUIRED = False
+ACCOUNT_EMAIL_VERIFICATION = 'none'
 ACCOUNT_AUTHENTICATION_METHOD = 'email'  # Usa email como username
 ACCOUNT_USERNAME_REQUIRED = False  # Não requer username separado
 SOCIALACCOUNT_QUERY_EMAIL = True  # Pega email do Google
@@ -149,6 +149,11 @@ SOCIALACCOUNT_PROVIDERS = {
         }
     }
 }
+
+# Configurações de Allauth
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'
+
 
 
 ROOT_URLCONF = 'system.urls'
@@ -188,9 +193,8 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+
 '''
-
-
 import dj_database_url
 
 DATABASES = {

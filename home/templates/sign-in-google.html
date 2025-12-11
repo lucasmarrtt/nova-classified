@@ -6,8 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Perfect Login - Nova Classified</title>
+    <title>Sign in - Nova Classified</title>
     <meta name="robots" content="noindex">
 
     {% include 'includes/css.html' %}
@@ -24,12 +23,11 @@
                 <p>quickly log in using one of your accounts</p>
             </div>
             <div class="sign-in-block-btns">
-            
-                <button><i class='bx bxl-google'></i>Sign in with Google</button>
+                <a href="{% provider_login_url 'google' %}" id="sign-in-btn">
+			        <i class='bx bxl-google'></i> Entrar com Google
+		        </a>
             </div>
-            <a href="{% provider_login_url 'google' %}" id="sign-in-btn">
-			    <i class='bx bxl-google'></i> Entrar com Google
-		    </a>
+            
         </div>
         {% include 'includes/utils.html' %}                                                                                 
     </main>

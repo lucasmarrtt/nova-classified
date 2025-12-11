@@ -163,8 +163,11 @@ def sign_in(request):
 	    return redirect('/')
 
 
-def login_in_google(request):
-    return render(request, 'sign-in-google.html')
+def sign_in_google(request):
+    if request.user.is_authenticated:
+        return redirect('/profile')
+    else:    
+        return render(request, 'sign-in-google.html')
 
 
 def sign_out(request):
