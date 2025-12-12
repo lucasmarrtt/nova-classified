@@ -36,7 +36,7 @@
                     {% endif %}
                     <div class="profile-info-icon">
                         <div class="pii-1">
-                            <a href="/ad-created">
+                            <a href="{% url 'ad-created' %}">
                                 <i class='bx bx-spreadsheet'></i>
                             </a>
                             <small>{{ ad }}</small>
@@ -45,7 +45,7 @@
                             {% if unread_message_count > 0 %}
                                 <span>.</span>
                             {% endif %}
-                            <a href="/message">
+                            <a href="{% url 'message' %}">
                                 <i class='bx bx-message-square-dots'></i>
                             </a>
                             {% if unread_message_count > 0 %}
@@ -55,7 +55,7 @@
                             {% endif %}
                         </div>
                         <div class="pii-3">
-                            <a href="/settings">
+                            <a href="{% url 'settings' %}">
                                 <i class='bx bx-cog' ></i>
                             </a>
                         </div>
@@ -64,15 +64,15 @@
             </div>
             <!--- ========== Profile cads area  ========== --->
             <div class="profile-cards">
-                <a href="/add-new-ad" class="card-1">
+                <a href="{% url 'add-new-ad' %}" class="card-1">
                     <h3>Create new ad</h3>
                     <h4>New ad</h4>
                 </a>
-                <a href="/ad-created" class="card-2">
+                <a href="{% url 'ad-created' %}" class="card-2">
                     <h3>Ads created</h3>
                     <h4>See the ads I created</h4>
                 </a>
-                <a href="/ad-created" class="card-3">
+                <a href="{% url 'ad-created' %}" class="card-3">
                     <i class='bx bxl-bitcoin' ></i>
                     <h4>{{ coin }} / coins</h4>
                 </a>

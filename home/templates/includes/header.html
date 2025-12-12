@@ -43,11 +43,11 @@
                 </div>
                 <div class="menu-item">
                     <!-- No authenticated -->
-                    <a href="/">
+                    <a href="{% url 'index' %}">
                         <i class='bx bx-home-alt-2'></i>
                         <small>Home</small>
                     </a>
-                    <a href="/pricing">
+                    <a href="{% 'pricing' %}">
                         <i class='bx bx-dollar'></i>
                         <small>Price</small>
                     </a>
@@ -61,15 +61,15 @@
                         <small>Sign in</small>
                     </a>
                     {% elif request.user.is_authenticated %}
-                    <a href="/profile">
+                    <a href="{% url 'profile' %}">
                         <i class='bx bx-user' ></i>
                         <small>Profile</small>
                     </a>
-                    <a href="/message">
+                    <a href="{% url 'message' %}">
                         <i class='bx bx-message-square-dots' ></i>
                         <small>Chat</small>
                     </a>
-                    <a href="/sign-out">
+                    <a href="{% url 'sign-out' %}">
                         <i class='bx bx-log-out-circle' style="color: red;"></i>
                         <small>Sign out</small>
                     </a>
