@@ -48,18 +48,16 @@
 </head>
 <body>
 
-    <main class="main">
-        <div class="container" id="checkout-success-page">
-            <div class="git-image">
-                <img src="{% static 'assets/images/checkout-success.gif' %}">
-            </div>
-            <h1>Success</h1>
-            <p>
-                Congratulations, your ad has been successfully activated. It will be 
-                available for 30 days. After that, it will be permanently deleted.
-            </p>
-            <h4>Redirecting to profile in <span id="countdown">5</span></h4>
+    <main class="main" id="checkout-success-page"> 
+        <div class="git-image">
+            <img src="{% static 'assets/images/checkout-success.gif' %}">
         </div>
+        <h1>Success</h1>
+        <p>
+            Congratulations, your ad has been successfully activated. It will be 
+            available for 30 days. After that, it will be permanently deleted.
+        </p>
+        <h4>Redirecting to profile in <span id="countdown">5</span></h4>
     </main>
 
     {% include 'includes/js.html' %}

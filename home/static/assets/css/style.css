@@ -265,6 +265,15 @@ body {
     overflow: hidden;
 }
 
+/* Condicional para deixar o main do tamanho da tela caso não exista header */
+body:has(header) {
+    grid-template-rows: 5rem 1fr;
+}
+
+body:not(:has(header)) {
+    grid-template-rows: 1fr;
+}
+
 main {
     padding: 8% 5%;
     overflow-Y: scroll;
@@ -1392,6 +1401,10 @@ Detail page
 /* ======================================== */
 /* Add new add page */
 /* ======================================== */
+
+#add-new-ad {
+
+}
 
 .back-icon {
     margin-bottom: var(--space-8);

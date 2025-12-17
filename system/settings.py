@@ -154,7 +154,7 @@ SOCIALACCOUNT_PROVIDERS = {
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'
 
-# Força todos os redirects sociais para https COLOCA ISSO SE NÃO EM PRODUÇÃO N FUNCIONA, DESATIVA PARA DEBUG TRUE
+# Força todos os redirects sociais "Login with Google" para https COLOCA ISSO SE NÃO EM PRODUÇÃO N FUNCIONA, DESATIVA PARA DEBUG TRUE
 ACCOUNT_DEFAULT_HTTP_PROTOCOL = "https"
 
 ROOT_URLCONF = 'system.urls'

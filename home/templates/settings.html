@@ -12,107 +12,75 @@
 
 </head>
 <body>
+
+    {% include 'includes/header.html' %}
     
-    <main class="main">
-        
-        <!-- ====================
-        Header 
-        ==================== -->
-
-        {% include 'includes/header.html' %}
-
-        <!-- ====================
-        Header end 
-        ==================== -->
-
-        
-
-        <!-- ====================
-        Container  
-        ==================== -->
-        <div class="container" id="settings-page">
-
-            <div class="back-icon">
-                <a href="/profile">
-                    <i class='bx bx-left-arrow-alt'></i>
-                </a>
-            </div>
-
-
-
-            <h3>Profile settings</h3>
-
-
-            <div class="edit-profile-form">
-
-                
-
-                <div class="edit-profile-detail">
-                   <div class="edit-profile-detail-img" id='epf-img-preview'>
-                        {% if request.user.profile.avatar %}
-                            <img src="{{ request.user.profile.avatar.url }}">
-                        {% else %}
-                        <img src="{% static 'assets/images/avatar-user.png' %}">
-                        {% endif %}
-                    </div>
-                    {% if request.user.profile.name %}
-                        <h4>{{ request.user.profile.name }}</h4>
-                    {% else %} 
-                        <h4>{{ request.user.username }}</h4>
-                    {% endif %}    
-                </div>
-
-             
-
-
-                <form method="POST" enctype="multipart/form-data">
-                    {% csrf_token %}
-                    <div class="edit-profile-form-form-img">
-                        <span>
-                            <input type="checkbox" name="avatar-clear" id="avatar-clear_id">
-                            <small>Check to delete the current one</small>
-                        </span>
-                        <input type="file" name="avatar" accept="image/*" id="id_avatar" onchange="validateImageSize(this)">
-                    </div>
-                    <input type="text" value="{{ profile_form.instance.name }}" name="name" class="input" maxlength="255" id="id_name" placeholder="Your name...">
-                    <button type="submit" class="btn-orange" name="update_profile">Save</button>
-                </form>
-
-            </div>
-            
-
-        
-
-            <!--
-
-            <form method="POST">
-                {% csrf_token %}
-                <h3>Alterar Senha</h3>
-                {{ password_form.as_p }}
-                <button type="submit" name="change_password">Mudar Senha</button>
-            </form>
-
-            <hr>
-
-            <form method="POST" onsubmit="return confirm('Tem certeza que deseja excluir sua conta? Isso é irreversível!');">
-                {% csrf_token %}
-                <button type="submit" name="delete_account" style="color: red;">Excluir Conta</button>
-            </form>
-
-            -->
-
-            
-
-        
-            
-
-    
-            {% include 'includes/utils.html' %}                                                                                 
-
+    <main class="main" id="settings-page">
+        <div class="back-icon">
+            <a href="{% url 'profile' %}">
+                <i class='bx bx-left-arrow-alt'></i>
+            </a>
         </div>
-        <!-- ====================
-        Container end  
-        ==================== -->
+        <h3>Profile settings</h3>
+        <div class="edit-profile-form">
+            <div class="edit-profile-detail">
+                <div class="edit-profile-detail-img" id='epf-img-preview'>
+                    {% if request.user.profile.avatar %}
+                        <img src="{{ request.user.profile.avatar.url }}">
+                    {% else %}
+                    <img src="{% static 'assets/images/avatar-user.png' %}">
+                    {% endif %}
+                </div>
+                {% if request.user.profile.name %}
+                    <h4>{{ request.user.profile.name }}</h4>
+                {% else %} 
+                    <h4>{{ request.user.username }}</h4>
+                {% endif %}    
+            </div>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="edit-profile-form-form-img">
+                    <span>
+                        <input type="checkbox" name="avatar-clear" id="avatar-clear_id">
+                        <small>Check to delete the current one</small>
+                    </span>
+                    <input type="file" name="avatar" accept="image/*" id="id_avatar" onchange="validateImageSize(this)">
+                </div>
+                <input type="text" value="{{ profile_form.instance.name }}" name="name" class="input" maxlength="255" id="id_name" placeholder="Your name...">
+                <button type="submit" class="btn-orange" name="update_profile">Save</button>
+            </form>
+        </div>
+            
+
+        
+
+        <!--
+
+        <form method="POST">
+            {% csrf_token %}
+            <h3>Alterar Senha</h3>
+            {{ password_form.as_p }}
+            <button type="submit" name="change_password">Mudar Senha</button>
+        </form>
+
+        <hr>
+
+        <form method="POST" onsubmit="return confirm('Tem certeza que deseja excluir sua conta? Isso é irreversível!');">
+            {% csrf_token %}
+            <button type="submit" name="delete_account" style="color: red;">Excluir Conta</button>
+        </form>
+
+        -->
+
+            
+
+        
+            
+
+    
+        {% include 'includes/utils.html' %}                                                                                 
+
+
         
     </main>
 
@@ -125,7 +93,7 @@
             const maxSizeInBytes = 5 * 1024 * 1024; // 5 MB
 
             if (file && file.size > maxSizeInBytes) {
-                alert("A imagem selecionada é muito grande. Por favor, selecione uma imagem menor que 5 MB.");
+                alert("The selected image is too large. Please select an image smaller than 5 MB.");
                 input.value = ""; // Limpa o campo
                 return false;
             }
