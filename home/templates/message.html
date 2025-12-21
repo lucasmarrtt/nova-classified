@@ -17,126 +17,12 @@
     {% include 'includes/header.html' %}
     
     <main class="main" id="message-page">
-        
-       
 
+        <h3>Message contente here...</h3>
 
-
-
-            
-
-                <div class="back-icon">
-                    <a href="{% url 'profile' %}">
-                        <i class='bx bx-left-arrow-alt'></i>
-                    </a>
-                </div>
-
-                <h3>Your messages</h3>
-
-                
-                
-                
-
-                {% if messages %}
-                    <div class="people-message">
-                        {% for message in messages %}
-                            <!-- Item -->
-                            <div class="pm-item {% if not message.is_read_by_recipient and message.recipient == user %} pm-item-active {% endif %}">
-                                {% if message.recipient == request.user and not message.is_read %} <h6> No read </h6> {% endif %}
-                                <div class="pmi-img">
-                                    {% if message.user.profile.avatar %}
-                                        <img src="{{ message.user.profile.avatar.url }}">
-                                    {% else %}
-                                        <img src="{% static 'assets/images/avatar-user.png' %}">
-                                    {% endif %}
-                                </div>
-                                <div class="pmi-info ">
-                                    <a href="{% url 'message-detail' message.user.username %}">
-                                        {% if not message.user.profile.name %}
-                                            <h4>{{ message.user.username|truncatechars:20 }}</h4>
-                                        {% else %}
-                                            <h4>{{ message.user.profile.name|truncatechars:20 }}</h4>
-                                        {% endif %}
-                                    </a>
-                                    <p> 
-                                        {% comment %}
-                                        {% if message.sent_by_user and message.is_read_by_recipient %}
-                                            <i class='bx bx-check-double' style="color: #35ff35"></i>
-                                        {% endif %}
-                                        {% endcomment %}
-
-                                        {% if message.sent_by_user %}
-                                            {% if message.is_read_by_recipient %}
-                                                <i class='bx bx-check-double' style="color: #35ff35"></i>
-                                            {% else %}
-                                                <i class='bx bx-check-double' style="color: #a0a0a0"></i>
-                                            {% endif %}
-                                        {% endif %}
-
-                                        {{ message.body|truncatechars:30 }}
-                                    </p>
-                                </div>  
-                                <div class="pmi-data">
-                                    {{ message.last|date:"m/d/y" }}
-                                </div>
-                            </div>    
-                        {% endfor %}
-                    </div>
-                {% else %}
-                    <h5>You have not received any messages...</h5>
-                {% endif %}
-
-                
-
-
-                
-            
-
-
-
-                {% comment %}
-                {% for message in messages %}
-                    <li>
-                        <a href="{% url 'directs' message.user.username %}">
-                            {{ message.user.username }}
-                            {% if message.unread > 0 %}
-                                ({{ message.unread }} novas)
-                            {% endif %}
-                            - Última: {{ message.last|timesince }} atrás
-                            <br>
-                            <small>
-                                {{ message.body|truncatechars:30 }}  <!-- Mostra só 30 caracteres do body -->
-                                {% if message.is_read %}
-                                    - Lida
-                                {% else %}
-                                    - Não lida
-                                {% endif %}
-                            </small>
-                        </a>
-                    </li>
-                {% endfor %}
-                {% endcomment %}
-                
-
-
-
-
-            
-        
-
-
-
-            
-            {% include 'includes/utils.html' %}                                                                                 
-
-
-        
     </main>
 
     {% include 'includes/js.html' %}
-
-    
-
 
 </body>
 </html>

@@ -1,8 +1,11 @@
 
 from django.db import models
 from django.contrib.auth.models import User, AbstractUser, UserManager
-
+from django.core.files.base import ContentFile
 from . utils import get_random_code, create_new_ref_number
+from PIL import Image
+import io
+
 from PIL import Image
 import io
 
@@ -25,10 +28,13 @@ def resize_image(image_field, max_width=200, max_height=200, quality=85):
     with Image.open(image_field) as img:
         if img.width > max_width or img.height > max_height:
             output_size = (max_width, max_height)
-            img.thumbnail(output_size, Image.ANTIALIAS)
+            img.thumbnail(output_size, Image.Resampling.LANCZOS)
+
         output = io.BytesIO()
         img.save(output, format=img.format, quality=quality, optimize=True)
-        image_field.file = output
+        output.seek(0)  # importante: volta pro início do BytesIO
+        # atribuindo como ContentFile
+        image_field.save(image_field.name, ContentFile(output.read()), save=False)
 
 class Profile(models.Model):  
 	updated = models.DateTimeField(auto_now=True)

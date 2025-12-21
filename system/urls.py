@@ -42,7 +42,6 @@ urlpatterns = [
     path('', include('ad.urls')),
     path('', include('home.urls')),
     path('', include('profiles.urls')),
-    path('', include('direct.urls')),
     path('', include('reset_password.urls')),
 
     # Sitemap

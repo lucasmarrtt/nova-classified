@@ -77,7 +77,6 @@ INSTALLED_APPS = [
     'ad',
     'home',
     'profiles', 
-    'direct',
     'reset_password',
 
     # API
@@ -170,10 +169,6 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-
-                # New messagens 
-                'direct.context_processors.unread_message_counter',
-
             ],
         },
     },

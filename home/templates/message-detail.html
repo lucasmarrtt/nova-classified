@@ -1,197 +1,21 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>{{ active_direct }} - Nova Classified</title>
-    <meta name="robots" content="noindex">
-
-    {% include 'includes/css.html' %}
-
-</head>
-<body>
-    
-    <main class="main">
-        
-        <!-- ====================
-        Header 
-        ==================== -->
-
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Message detail - Nova Classified</title>
+        <meta name="robots" content="noindex">
+        {% include 'includes/css.html' %}
+    </head>
+    <body>
         {% include 'includes/header.html' %}
-
-        <!-- ====================
-        Header end 
-        ==================== -->
-
-        <!-- ====================
-        Container  
-        ==================== -->
-
-
-
-
-            <div class="container" id="message-detail">
-
-                <div class="back-icon">
-                    <a href="{% url 'message' %}">
-                        <i class='bx bx-left-arrow-alt'></i>
-                    </a>
-                </div>
-
-                <div class="chat-user-info">
-                    <div class="cui-img">
-                        {% if active_direct.profile.avatar %}
-                            <img src="{{ active_direct.profile.avatar.url }}">
-                        {% else %}
-                            <img src="{% static 'assets/images/avatar-user.png' %}">
-                        {% endif %}
-                    </div>
-                    <div class="cui-username">
-                        {% if active_direct.profile.name %}
-                            <h3>{{ active_direct.profile.name }}</h3>
-                        {% else %}
-                            <h3>{{ active_direct }}</h3>
-                        {% endif %}
-                    </div>
-                </div>
-
-
-    
+        <main class="main" id="message-detail">
             
+            <h1>Message detail content here</h1>
 
-                
-                
-                <div class="message-detail" id="messageDirect" style="max-height: 400px; overflow-y: auto;">
-                    {% for message in directs %}
-                        <div class="{% if message.sender == request.user %} right {% else %} left {% endif %}">
-                            <p>
-                                <!--<strong>{{ message.sender.username }}:</strong>-->
-                                {{ message.body }}</p>
-                            <span class="timestamp">{{ message.date|date:"g:i A" }}</span>
-                        </div>
-                    {% empty %}
-                        <p>Nenhuma mensagem ainda.</p>
-                    {% endfor %}
-                </div>
-
-                <form method="POST" action="{% url 'send-message' %}">
-                    {% csrf_token %}
-                    <input type="hidden" name="to_user" id="to_user" value="{{ active_direct }}">
-                    <textarea name="body" id="messageBody" rows="3" placeholder="Escreva sua mensagem..." required></textarea><br>
-                    <button type="submit" id="sendButton"><i class='bx bx-chevrons-up'></i></button>
-                </form>
-                
-
-
-
-
-
-                 
-
-               
-
-
-            </div>
-        
-
-
-
-            
             {% include 'includes/utils.html' %}                                                                                 
-
-        </div>
-        <!-- ====================
-        Container end  
-        ==================== -->
-        
-    </main>
-
-    {% include 'includes/js.html' %}
-
-
-    <script type="text/javascript">
-        document.addEventListener("DOMContentLoaded", function () {
-  const chatBlock = document.querySelector('.message-detail');
-  const messageForm = document.querySelector('#message-form');
-
-  function scrollToBottomOfChat() {
-    if (chatBlock) {
-      chatBlock.scrollTop = chatBlock.scrollHeight;
-    }
-  }
-
-  function scrollToBottomIfNearBottom() {
-    const threshold = 100; // distância do fim em pixels
-    if (
-      chatBlock.scrollTop + chatBlock.clientHeight >=
-      chatBlock.scrollHeight - threshold
-    ) {
-      scrollToBottomOfChat();
-    }
-  }
-
-  // Quando novas mensagens forem adicionadas, espera um pouco e rola pro fim
-  function handleNewMessage() {
-    setTimeout(() => {
-      scrollToBottomIfNearBottom();
-    }, 100); // garante que o DOM renderizou
-  }
-
-  // Detecta se o usuário chegou ao fim do chat e rola a página até o form
-  if (chatBlock && messageForm) {
-    chatBlock.addEventListener('scroll', () => {
-      const isAtBottom =
-        chatBlock.scrollTop + chatBlock.clientHeight >= chatBlock.scrollHeight - 5;
-
-      if (isAtBottom) {
-        messageForm.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  }
-
-  // Chama isso sempre que uma nova mensagem for adicionada
-  // Exemplo de uso:
-  // handleNewMessage();
-
-  // Se quiser já rolar pro fim ao carregar a página:
-  scrollToBottomOfChat();
-});
-
-    </script>
-
-
-       
-
-
-
-
-    
-    
-
-
-
-
-
-   
-
-    
-
-   
-    
-
-
-
-
-
-
-
-  
-     
-     
-
-
-</body>
+        </main>
+        {% include 'includes/js.html' %}
+    </body>
 </html>
