@@ -11,6 +11,8 @@ import shortuuid
 from django.utils.text import slugify
 from PIL import Image
 import io
+from django.core.files.base import ContentFile
+
 
 
 def generate_unique_numeric_identifier(length=8):
@@ -23,11 +25,17 @@ def generate_unique_numeric_identifier(length=8):
 def resize_image(image_field, max_width=800, max_height=600, quality=80):
     with Image.open(image_field) as img:
         if img.width > max_width or img.height > max_height:
-            output_size = (max_width, max_height)
-            img.thumbnail(output_size, Image.ANTIALIAS)
+            img.thumbnail((max_width, max_height), Image.Resampling.LANCZOS)
+
         output = io.BytesIO()
         img.save(output, format=img.format, quality=quality, optimize=True)
-        image_field.file = output
+        output.seek(0)
+
+        image_field.save(
+            image_field.name,
+            ContentFile(output.read()),
+            save=False
+        )
 
 
 class UserAd(models.Model):

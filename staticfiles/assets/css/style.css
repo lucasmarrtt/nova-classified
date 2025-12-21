@@ -279,7 +279,6 @@ main {
     overflow-Y: scroll;
     overflow-x: hidden;
     scroll-behavior: smooth;
-
 }
 
 /* ===== Header ===== */
@@ -479,8 +478,8 @@ header {
     position: relative;
     /* width: 264px;
     height: 128px; */
-    aspect-ratio: 272 / 120; /* ou simplesmente 2.06 / 1 */
-    flex: 0 0 272px;
+    aspect-ratio: 280 / 116; /* ou simplesmente 2.06 / 1 */
+    flex: 0 0 280px;
     border-radius: 16px;
 }
 
@@ -500,7 +499,7 @@ header {
     overflow-x: scroll;
     margin-right: -5%;
     gap: var(--space-2);
-    margin-bottom: 32px;
+    margin-bottom: var(--space-3);
     scroll-behavior: smooth; /* animação suave */
     -ms-overflow-style: none;  /* IE e Edge */
     scrollbar-width: none;     /* Firefox */
@@ -744,56 +743,17 @@ header {
 
 .user-ad-slider {
     display: flex;
+    justify-content: flex-start;
     gap: 16px;
     overflow-x: scroll;
     scroll-snap-type: x mandatory;
-    padding: 16px;
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-2);
     scrollbar-width: none;
 }
 
 .user-ad-slider.active {
     background-color: transparent !important;
 }
-
-.uas-item {
-    scroll-snap-align: start;
-    padding: 8px;
-    position: relative;
-    height: 144px;
-    width: 300px;
-    background: var(--white-color);
-    display: flex;
-    border-radius: 8px;
-    gap: 8px;
-    flex-shrink: 0;
-    color: var(--black-color);
-}
-
-.uas-i-img {
-    position: relative;
-    width: 112px;
-}
-
-.uas-i-img img {
-    object-fit: cover;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border-radius: 8px;
-}
-
-.uas-i-description {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex: 1;
-}
-
-.uas-i-description h5 {
-    margin-bottom: var(--space-1);
-}
-
 
 .user-ad-slider::-webkit-scrollbar {
     display: none; /* Oculta a barra de rolagem */
@@ -803,6 +763,33 @@ header {
     content: '';
     flex: 0 0 32px; /* Espaço para mostrar parte do próximo bloco */
 }
+
+.user-ad-slider-item {
+    scroll-snap-align: start;
+    position: relative;
+    width: 120px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.user-ad-slider-img {
+    position: relative;
+    width: 100%;
+    height: 120px;
+}
+
+.user-ad-slider-img img {
+    object-fit: cover;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+}
+
+
 
 
 

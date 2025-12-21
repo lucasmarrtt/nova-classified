@@ -66,70 +66,70 @@
             <div class="categories auto-scroll">
                 
                 <div class="categories-item">
-    <i class="bx bx-briefcase"></i>
-    <p>Jobs & Careers</p>
-</div>
+                    <i class="bx bx-briefcase"></i>
+                    <p>Jobs & Careers</p>
+                </div>
 
-<div class="categories-item">
-    <i class="bx bx-shopping-bag"></i>
-    <p>For Sale</p>
-</div>
+                <div class="categories-item">
+                    <i class="bx bx-shopping-bag"></i>
+                    <p>For Sale</p>
+                </div>
 
-<div class="categories-item">
-    <i class="bx bx-home"></i>
-    <p>Real Estate</p>
-</div>
+                <div class="categories-item">
+                    <i class="bx bx-home"></i>
+                    <p>Real Estate</p>
+                </div>
 
-<div class="categories-item">
-    <i class="bx bx-car"></i>
-    <p>Vehicles</p>
-</div>
+                <div class="categories-item">
+                    <i class="bx bx-car"></i>
+                    <p>Vehicles</p>
+                </div>
 
-<div class="categories-item">
-    <i class="bx bx-group"></i>
-    <p>Community</p>
-</div>
+                <div class="categories-item">
+                    <i class="bx bx-group"></i>
+                    <p>Community</p>
+                </div>
 
-<div class="categories-item">
-    <i class='bx bxs-cat' ></i>
-    <p>Pets & Animals</p>
-</div>
+                <div class="categories-item">
+                    <i class='bx bxs-cat' ></i>
+                    <p>Pets & Animals</p>
+                </div>
 
-<div class="categories-item">
-    <i class="bx bx-tv"></i>
-    <p>Electronics</p>
-</div>
+                <div class="categories-item">
+                    <i class="bx bx-tv"></i>
+                    <p>Electronics</p>
+                </div>
 
-<div class="categories-item">
-    <i class="bx bx-wrench"></i>
-    <p>Services</p>
-</div>
+                <div class="categories-item">
+                    <i class="bx bx-wrench"></i>
+                    <p>Services</p>
+                </div>
 
-<div class="categories-item">
-    <i class="bx bx-book"></i>
-    <p>Education & Classes</p>
-</div>
+                <div class="categories-item">
+                    <i class="bx bx-book"></i>
+                    <p>Education & Classes</p>
+                </div>
 
-<div class="categories-item">
-    <i class="bx bx-heart"></i>
-    <p>Personals & Dating</p>
-</div>
+                <div class="categories-item">
+                    <i class="bx bx-heart"></i>
+                    <p>Personals & Dating</p>
+                </div>
 
-<!-- Novas categorias -->
-<div class="categories-item">
-    <i class="bx bx-plane"></i>
-    <p>Travel & Tours</p>
-</div>
+                <!-- Novas categorias -->
+                <div class="categories-item">
+                    <i class="bx bx-plane"></i>
+                    <p>Travel & Tours</p>
+                </div>
 
-<div class="categories-item">
-    <i class="bx bx-shirt"></i>
-    <p>Fashion & Beauty</p>
-</div>
+                <div class="categories-item">
+                    <i class="bx bx-shirt"></i>
+                    <p>Fashion & Beauty</p>
+                </div>
 
-<div class="categories-item">
-    <i class="bx bx-dumbbell"></i>
-    <p>Sports & Fitness</p>
-</div>
+                <div class="categories-item">
+                    <i class="bx bx-dumbbell"></i>
+                    <p>Sports & Fitness</p>
+                </div>
             </div>
 
         
@@ -139,7 +139,7 @@
             <div class="text-description-one separator">
                 <span >
                     <i class='bx bxs-star' ></i>
-                    <h5>featured ads</h5>
+                    <h5>Featured ads</h5>
                 </span>
             </div>
             {% endif %}
@@ -147,40 +147,26 @@
             
 
 
-           {% if user_ad_list %}
-           <article class="user-ad-slider">
+            {% if user_ad_list %}
+            <div class="user-ad-slider">
                  {% for user_ad in user_ad_list %}
                  <a href="{% url 'ad-detail-2' user_ad.slug %}">
-                     <div class="uas-item">
-                         <div class="uas-i-img">
+                     <div class="user-ad-slider-item">
+                         <div class="user-ad-slider-img">
                              {% if user_ad.image_01 %}
                              <img src="{{ user_ad.image_01.thumb.url }}">
                              {% else %}
                              <img src="{% static 'assets/images/exemple.jpg' %}">
                              {% endif %}
                          </div>
-                         <div class="uas-i-description">
-                             <h4>{{ user_ad.title|truncatechars:40 }}</h4>
-                             <div class="uas-i-d-icon">
-                                 <div class="icon-item">
-                                     <i class='bx bxs-map' ></i>
-                                     {{ user_ad.city|truncatechars:20 }}
-                                 </div>
-                                 <div class="icon-item">
-                                     <i class='bx bxs-category' ></i>
-                                     {{ user_ad.get_category_display|truncatechars:20 }}
-                                 </div>
-                                 <div class="icon-item">
-                                     <i class='bx bxs-phone' ></i>
-                                     {{ user_ad.phone|truncatechars:20 }}
-                                 </div>
-                             </div>
+                         <div class="user-ad-slider-title">
+                             <h5>{{ user_ad.title|truncatechars:35 }}</h5>
                          </div>
                      </div>
                  </a>
                  {% endfor %}
-             </article>
-             {% endif %}
+            </div>
+            {% endif %}
 
 
 
@@ -190,7 +176,7 @@
            <div class="text-description-one">
                 <span >
                     <i class='bx bxs-hot'></i>
-                    <h5>Featured Ads</h5>
+                    <h5>Other Ads</h5>
                 </span>
             </div>
 
