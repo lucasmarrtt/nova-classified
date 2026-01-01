@@ -9,8 +9,6 @@ urlpatterns = [
     path('api/ads/', views.load_ads, name='load_ads'),
     
     path('pricing/', views.pricing, name='pricing'),
-    path('sign-up/', views.sign_up, name='sign-up'),
-    path('sign-in/', views.sign_in, name='sign-in'),
 
     path('sign-in-google/', views.sign_in_google, name='sign-in-google'),
 

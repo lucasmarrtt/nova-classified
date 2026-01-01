@@ -112,55 +112,8 @@ def load_ads(request):
     })
 
 
-
 def pricing(request):
     return render(request, 'buy-coins.html')
-
-
-def sign_up(request):
-	if request.user.is_authenticated:
-		return redirect('/')
-	else:	
-	    if request.method == 'POST':
-	        username = request.POST.get('username')
-	        email = request.POST.get('email')
-	        password1 = request.POST.get('password1')
-	        password2 = request.POST.get('password2')
-	        
-	        user_data = {
-	            'username': username,
-	            'email': email,
-	            'password1': password1,
-	            'password2': password2,
-	        }
-
-	        form = RegisterUserForm(user_data)
-	        
-	        if form.is_valid():
-	            form.save()
-	            return JsonResponse({'message': 'Your account has been created'}, status=200)
-	        else:
-	            errors = {field: [{'message': error['message'], 'code': error['code']} for error in errors] for field, errors in form.errors.get_json_data().items()}
-	            return JsonResponse({'errors': errors}, status=400)
-	    else:
-	        return redirect('/')
-
-
-def sign_in(request):
-	if request.user.is_authenticated:
-		return redirect('/')
-	else:	
-	    if request.method == 'POST':
-	        username = request.POST.get('username')
-	        password = request.POST.get('password')
-	        user = authenticate(request, username=username, password=password)
-	        if user is not None:
-	            login(request, user)
-	            return JsonResponse({'success': True, 'redirect_url': '/profile'})
-	        else:
-	            return JsonResponse({'success': False, 'message': 'Your login details are incorrect'})
-	    #return JsonResponse({'success': False, 'message': 'Invalid request method'}, status=400)
-	    return redirect('/')
 
 
 def sign_in_google(request):
