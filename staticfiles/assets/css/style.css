@@ -1818,14 +1818,14 @@ label img.img-preview {
 
 
 
-.sign-in-block-btns {
+.sign-in-block-btn {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
 .sign-in-block-btn a {
-    background: var(--independence-color);
+    background: var(--orange-color);
     color: var(--white-color);
     width: 250px;
     height: 48px;

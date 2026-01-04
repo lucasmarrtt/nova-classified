@@ -16,6 +16,52 @@
             pointer-events: none;
             opacity: 0.5;
         }
+
+    .fingerprint-captcha {
+        padding: 16px;
+        margin-top: 32px;
+        width: 180px;
+        height: 180px;
+        border-radius: 16px;
+        background: #323232;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        user-select: none;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    /* 👇 agora é IMAGEM */
+    .fingerprint-icon img {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+        opacity: 0.7;
+        pointer-events: none; /* não atrapalha o clique */
+    }
+/* contador */
+.fingerprint-timer {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* texto */
+.fingerprint-text {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 4px;
+}
+
+/* estado validado */
+.fingerprint-captcha.active {
+    background: #4dc51e24; /* mantém verde depois dos 5s */
+}
+
+
     </style>
 
 </head>
@@ -24,15 +70,34 @@
     {% include 'includes/header.html' %}
     
     <main class="main" id="sign-in">
+
+    
+
+
         <div class="sign-in-block">
             <div class="sign-in-block-title">
                 <h1>Create or access your account with Google.</h1>
                 <p>quickly log in using one of your accounts</p>
             </div>
+
+            
+
             <div class="sign-in-block-btn" id="google-btn">
                 <a href="{% provider_login_url 'google' %}" id="sign-in-btn" class="disabled">
 			        <i class='bx bxl-google'></i> Sign in with Google
 		        </a>
+            </div>
+
+            <div class="fingerprint-captcha" id="fingerprint">
+                <small>Captcha</small>
+
+                <div class="fingerprint-icon">
+                    <img src="{% static 'assets/images/checkout-success.gif' %}" alt="Fingerprint">
+                </div>
+
+                <div class="fingerprint-timer" id="fp-timer">0</div>
+
+                <p class="fingerprint-text">Press and hold</p>
             </div>
             
         </div>
@@ -42,31 +107,94 @@
     {% include 'includes/js.html' %}
 
     <!-- Google reCAPTCHA-->
-    <script src="https://www.google.com/recaptcha/api.js?render={{ RECAPTCHA_SITE_KEY }}"></script>
-    <script>
-        grecaptcha.ready(function () {
-            grecaptcha.execute('{{ RECAPTCHA_SITE_KEY }}', {action: 'login'})
-            .then(function (token) {
-                fetch("{% url 'verify_recaptcha' %}", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "X-CSRFToken": "{{ csrf_token }}"
-                    },
-                    body: JSON.stringify({ token: token })
-                })
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success) {
-                        const btn = document.getElementById("sign-in-btn");
-                        btn.classList.remove("disabled");
-                        btn.href = "{% provider_login_url 'google' %}";
-                    }
-                });
+<script>
+const GOOGLE_LOGIN_URL = "{% provider_login_url 'google' %}";
 
-            });
-        });
-    </script>
+let holdTime = 0;
+let interval = null;
+const required = 5;
+let verified = false;
+
+const fp = document.getElementById("fingerprint");
+const timer = document.getElementById("fp-timer");
+const btn = document.getElementById("sign-in-btn");
+
+/* ---------- CORE ---------- */
+
+function startHold() {
+    if (interval || verified) return;
+
+    interval = setInterval(() => {
+        holdTime++;
+        timer.innerText = holdTime;
+
+        if (holdTime >= required) {
+            completeVerification();
+        }
+    }, 1000);
+}
+
+function stopHold() {
+    if (verified) return;
+
+    clearInterval(interval);
+    interval = null;
+    holdTime = 0;
+    timer.innerText = "0";
+}
+
+function completeVerification() {
+    clearInterval(interval);
+    interval = null;
+    verified = true;
+    holdTime = required;
+
+    timer.innerText = required;
+    fp.classList.add("active");
+    fp.style.pointerEvents = "none"; // trava o captcha
+
+    btn.classList.remove("disabled");
+    btn.href = GOOGLE_LOGIN_URL;
+}
+
+/* ---------- RESET TOTAL ---------- */
+
+function resetCaptcha() {
+    clearInterval(interval);
+    interval = null;
+    holdTime = 0;
+    verified = false;
+
+    timer.innerText = "0";
+    fp.classList.remove("active");
+    fp.style.pointerEvents = "auto";
+
+    btn.classList.add("disabled");
+    btn.removeAttribute("href");
+}
+
+/* ---------- EVENTS ---------- */
+
+/* Mouse */
+fp.addEventListener("mousedown", startHold);
+fp.addEventListener("mouseup", stopHold);
+fp.addEventListener("mouseleave", stopHold);
+
+/* Touch */
+fp.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    startHold();
+});
+fp.addEventListener("touchend", stopHold);
+
+/* ---------- PAGE RETURN ---------- */
+
+/* Se o usuário voltar para a página (bfcache / history) */
+window.addEventListener("pageshow", function (event) {
+    resetCaptcha();
+});
+</script>
+
 
 
     
