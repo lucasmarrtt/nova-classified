@@ -11,193 +11,241 @@
 
     {% include 'includes/css.html' %}
 
-    <style>
-        .disabled {
-            pointer-events: none;
-            opacity: 0.5;
-        }
+<style>
+    /* ... (seus estilos de botão permanecem iguais) ... */
+
+    .disabled {
+        pointer-events: none;
+        opacity: 0.5;
+        filter: grayscale(1);
+    }
 
     .fingerprint-captcha {
-        padding: 16px;
-        margin-top: 32px;
-        width: 180px;
-        height: 180px;
-        border-radius: 16px;
-        background: #323232;
-        color: #fff;
+        position: relative;
+        margin-top: 24px;
+        width: 200px;
+        height: 200px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         user-select: none;
         cursor: pointer;
-        transition: background 0.3s ease;
+        background: transparent; 
+        transition: transform 0.2s ease;
     }
 
-    /* 👇 agora é IMAGEM */
+    .captcha-circle-container {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        /* Removemos o flex daqui para não brigar com o absolute */
+    }
+
+    .progress-ring {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: rotate(-90deg);
+    }
+
+    /* ÍCONE DA DIGITAL - O CORAÇÃO DO PROBLEMA */
+    .fingerprint-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        /* O segredo é manter este translate SEMPRE */
+        transform: translate(-50%, -50%); 
+        z-index: 2;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
     .fingerprint-icon img {
-        width: 56px;
-        height: 56px;
+        width: 48px;
+        height: 48px;
+        display: block;
         object-fit: contain;
-        opacity: 0.7;
-        pointer-events: none; /* não atrapalha o clique */
+        opacity: 0.5;
+        filter: grayscale(1);
+        transition: all 0.3s ease;
     }
-/* contador */
-.fingerprint-timer {
-    font-size: 24px;
-    font-weight: bold;
-    margin-top: 10px;
-}
 
-/* texto */
-.fingerprint-text {
-    font-size: 12px;
-    opacity: 0.7;
-    margin-top: 4px;
-}
+    /* ANIMAÇÃO DE PULSO CORRIGIDA */
+    @keyframes finger-pulse {
+        0% { 
+            /* Repetimos o translate para ele não "voar" para o topo */
+            transform: translate(-50%, -50%) scale(1); 
+            opacity: 0.5; 
+        }
+        50% { 
+            transform: translate(-50%, -50%) scale(1.15); 
+            opacity: 0.8; 
+        }
+        100% { 
+            transform: translate(-50%, -50%) scale(1); 
+            opacity: 0.5; 
+        }
+    }
 
-/* estado validado */
-.fingerprint-captcha.active {
-    background: #4dc51e24; /* mantém verde depois dos 5s */
-}
+    /* Aplicamos a animação na DIV pai do ícone */
+    .pressing .fingerprint-icon {
+        animation: finger-pulse 1.5s infinite ease-in-out;
+    }
 
+    /* ESTADO ATIVO (VERIFICADO) */
+    .fingerprint-captcha.active .fingerprint-icon {
+        /* Mantemos o translate aqui também! */
+        transform: translate(-50%, -50%) scale(1.1);
+    }
 
-    </style>
+    .fingerprint-captcha.active .fingerprint-icon img {
+        opacity: 1;
+        filter: grayscale(0) drop-shadow(0 0 8px rgba(77, 197, 30, 0.6));
+    }
 
+    /* ... (resto do seu CSS de texto e círculo permanece igual) ... */
+</style>
 </head>
 <body>
 
     {% include 'includes/header.html' %}
     
     <main class="main" id="sign-in">
-
-    
-
-
-        <div class="sign-in-block">
+        <div class="sign-in-block" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
+            
             <div class="sign-in-block-title">
-                <h1>Create or access your account with Google.</h1>
-                <p>quickly log in using one of your accounts</p>
+                <h1>Create or access your account</h1>
+                <p>Quickly log in using your Google account</p>
             </div>
 
-            
-
-            <div class="sign-in-block-btn" id="google-btn">
-                <a href="{% provider_login_url 'google' %}" id="sign-in-btn" class="disabled">
-			        <i class='bx bxl-google'></i> Sign in with Google
-		        </a>
+            <div class="sign-in-block-btn" id="google-btn" style="margin-bottom: 20px;">
+                <a href="javascript:void(0)" id="sign-in-btn" class="disabled">
+                    <i class='bx bxl-google'></i> &nbsp; Sign in with Google
+                </a>
             </div>
 
             <div class="fingerprint-captcha" id="fingerprint">
-                <small>Captcha</small>
+                <div class="captcha-circle-container">
+                    <svg class="progress-ring" width="120" height="120">
+                        <circle stroke="rgba(255,255,255,0.1)" stroke-width="4" fill="transparent" r="45" cx="60" cy="60"/>
+                        <circle id="progress-bar" class="progress-ring__circle" 
+                                stroke="#ff4444" stroke-width="5" fill="transparent" 
+                                r="45" cx="60" cy="60"/>
+                    </svg>
 
-                <div class="fingerprint-icon">
-                    <img src="{% static 'assets/images/checkout-success.gif' %}" alt="Fingerprint">
+                    <div class="fingerprint-icon">
+                        <img src="{% static 'assets/images/print.svg' %}" alt="Fingerprint">
+                    </div>
                 </div>
 
-                <div class="fingerprint-timer" id="fp-timer">0</div>
-
-                <p class="fingerprint-text">Press and hold</p>
+                <p class="fingerprint-text" id="status-text">Press if you are not a robot.</p>
             </div>
             
         </div>
-        {% include 'includes/utils.html' %}                                                                                 
     </main>
 
     {% include 'includes/js.html' %}
 
-    <!-- Google reCAPTCHA-->
-<script>
-const GOOGLE_LOGIN_URL = "{% provider_login_url 'google' %}";
+    <script>
+        const GOOGLE_LOGIN_URL = "{% provider_login_url 'google' %}";
+        const circle = document.getElementById('progress-bar');
+        const statusText = document.getElementById('status-text');
+        const fp = document.getElementById("fingerprint");
+        const btn = document.getElementById("sign-in-btn");
 
-let holdTime = 0;
-let interval = null;
-const required = 5;
-let verified = false;
+        const circumference = 2 * Math.PI * 45;
+        const requiredTime = 5000; // 5 segundos
 
-const fp = document.getElementById("fingerprint");
-const timer = document.getElementById("fp-timer");
-const btn = document.getElementById("sign-in-btn");
+        let startTime = null;
+        let requestAnimId = null;
+        let verified = false;
 
-/* ---------- CORE ---------- */
+        // Inicializa o SVG
+        circle.style.strokeDasharray = `${circumference} ${circumference}`;
+        circle.style.strokeDashoffset = circumference;
 
-function startHold() {
-    if (interval || verified) return;
-
-    interval = setInterval(() => {
-        holdTime++;
-        timer.innerText = holdTime;
-
-        if (holdTime >= required) {
-            completeVerification();
+        function setProgress(percent) {
+            const offset = circumference - (percent / 100 * circumference);
+            circle.style.strokeDashoffset = offset;
         }
-    }, 1000);
-}
 
-function stopHold() {
-    if (verified) return;
+        function animate(currentTime) {
+            if (!startTime) startTime = currentTime;
+            const elapsed = currentTime - startTime;
+            const progress = Math.min((elapsed / requiredTime) * 100, 100);
 
-    clearInterval(interval);
-    interval = null;
-    holdTime = 0;
-    timer.innerText = "0";
-}
+            setProgress(progress);
 
-function completeVerification() {
-    clearInterval(interval);
-    interval = null;
-    verified = true;
-    holdTime = required;
+            if (elapsed < requiredTime) {
+                requestAnimId = requestAnimationFrame(animate);
+            } else {
+                completeVerification();
+            }
+        }
 
-    timer.innerText = required;
-    fp.classList.add("active");
-    fp.style.pointerEvents = "none"; // trava o captcha
+        function startHold(e) {
+            if (verified) return;
+            
+            // Feedback visual imediato
+            fp.classList.add('pressing');
+            circle.style.stroke = "#ff4444"; 
+            statusText.innerText = "Checking...";
+            
+            startTime = null;
+            requestAnimId = requestAnimationFrame(animate);
+        }
 
-    btn.classList.remove("disabled");
-    btn.href = GOOGLE_LOGIN_URL;
-}
+        function stopHold() {
+            if (verified) return;
+            
+            fp.classList.remove('pressing');
+            cancelAnimationFrame(requestAnimId);
+            startTime = null;
+            setProgress(0);
+            statusText.innerText = "Press if you are not a robot.";
+        }
 
-/* ---------- RESET TOTAL ---------- */
+        function completeVerification() {
+            verified = true;
+            fp.classList.remove('pressing');
+            fp.classList.add("active");
+            
+            circle.style.stroke = "#4dc51e"; // Fica verde
+            statusText.innerText = "Verified!";
+            
+            fp.style.pointerEvents = "none";
+            btn.classList.remove("disabled");
+            btn.href = GOOGLE_LOGIN_URL;
+        }
 
-function resetCaptcha() {
-    clearInterval(interval);
-    interval = null;
-    holdTime = 0;
-    verified = false;
+        function resetCaptcha() {
+            cancelAnimationFrame(requestAnimId);
+            verified = false;
+            startTime = null;
+            setProgress(0);
+            circle.style.stroke = "#ff4444";
+            statusText.innerText = "Press if you are not a robot.";
+            fp.classList.remove("active", "pressing");
+            fp.style.pointerEvents = "auto";
+            btn.classList.add("disabled");
+            btn.removeAttribute("href");
+        }
 
-    timer.innerText = "0";
-    fp.classList.remove("active");
-    fp.style.pointerEvents = "auto";
+        /* Eventos de Mouse */
+        fp.addEventListener("mousedown", startHold);
+        fp.addEventListener("mouseup", stopHold);
+        fp.addEventListener("mouseleave", stopHold);
 
-    btn.classList.add("disabled");
-    btn.removeAttribute("href");
-}
+        /* Eventos de Toque (Mobile) */
+        fp.addEventListener("touchstart", (e) => {
+            e.preventDefault(); 
+            startHold();
+        }, { passive: false });
+        fp.addEventListener("touchend", stopHold);
 
-/* ---------- EVENTS ---------- */
-
-/* Mouse */
-fp.addEventListener("mousedown", startHold);
-fp.addEventListener("mouseup", stopHold);
-fp.addEventListener("mouseleave", stopHold);
-
-/* Touch */
-fp.addEventListener("touchstart", (e) => {
-    e.preventDefault();
-    startHold();
-});
-fp.addEventListener("touchend", stopHold);
-
-/* ---------- PAGE RETURN ---------- */
-
-/* Se o usuário voltar para a página (bfcache / history) */
-window.addEventListener("pageshow", function (event) {
-    resetCaptcha();
-});
-</script>
-
-
-
-    
+        /* Reset ao voltar na página */
+        window.addEventListener("pageshow", resetCaptcha);
+    </script>
 
 </body>
 </html>
