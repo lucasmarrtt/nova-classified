@@ -34,6 +34,9 @@ urlpatterns = [
     path('settings/', views.settings, name='settings'),
     path('privacy-policy/', views.privacy_policy, name='privacy-policy'),
 
+    path("verify-recaptcha/", views.verify_recaptcha, name="verify_recaptcha"),
+
+
 
 
 

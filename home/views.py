@@ -370,3 +370,22 @@ def privacy_policy(request):
 
 
 
+@csrf_exempt
+def verify_recaptcha(request):
+    data = json.loads(request.body)
+    token = data.get("token")
+
+    response = requests.post(
+        "https://www.google.com/recaptcha/api/siteverify",
+        data={
+            "secret": settings.RECAPTCHA_SECRET_KEY,
+            "response": token
+        }
+    )
+
+    result = response.json()
+
+    # score > 0.5 é humano na prática
+    success = result.get("success") and result.get("score", 0) > 0.5
+
+    return JsonResponse({"success": success})

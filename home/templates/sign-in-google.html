@@ -11,6 +11,13 @@
 
     {% include 'includes/css.html' %}
 
+    <style>
+        .disabled {
+            pointer-events: none;
+            opacity: 0.5;
+        }
+    </style>
+
 </head>
 <body>
 
@@ -22,8 +29,8 @@
                 <h1>Create or access your account with Google.</h1>
                 <p>quickly log in using one of your accounts</p>
             </div>
-            <div class="sign-in-block-btn">
-                <a href="{% provider_login_url 'google' %}" id="sign-in-btn">
+            <div class="sign-in-block-btn" id="google-btn">
+                <a href="{% provider_login_url 'google' %}" id="sign-in-btn" class="disabled">
 			        <i class='bx bxl-google'></i> Sign in with Google
 		        </a>
             </div>
@@ -33,6 +40,35 @@
     </main>
 
     {% include 'includes/js.html' %}
+
+    <!-- Google reCAPTCHA-->
+    <script src="https://www.google.com/recaptcha/api.js?render={{ RECAPTCHA_SITE_KEY }}"></script>
+    <script>
+        grecaptcha.ready(function () {
+            grecaptcha.execute('{{ RECAPTCHA_SITE_KEY }}', {action: 'login'})
+            .then(function (token) {
+                fetch("{% url 'verify_recaptcha' %}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": "{{ csrf_token }}"
+                    },
+                    body: JSON.stringify({ token: token })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        const btn = document.getElementById("sign-in-btn");
+                        btn.classList.remove("disabled");
+                        btn.href = "{% provider_login_url 'google' %}";
+                    }
+                });
+
+            });
+        });
+    </script>
+
+
     
 
 </body>
