@@ -18,14 +18,16 @@
 }
 */
 
-h1 { font-size: 1.25rem; }
-h2 { font-size: 1.125rem; }
-h3 { font-size: 1rem; }
-h4 { font-size: 0.9375rem; }
-h5 { font-size: 0.875rem; }
-h6 { font-size: 0.8125rem; }
-p  { font-size: 0.875rem; }
-small { font-size: 0.75rem; }
+h1 { font-size: 1.125rem; }   /* 18px */
+h2 { font-size: 1rem; }       /* 16px */
+h3 { font-size: 0.9375rem; }  /* 15px */
+h4 { font-size: 0.875rem; }   /* 14px */
+h5 { font-size: 0.8125rem; }  /* 13px */
+h6 { font-size: 0.75rem; }    /* 12px */
+
+p  { font-size: 0.8125rem; }  /* 13px */
+small { font-size: 0.6875rem; } /* 11px */
+
 
 
 /* WebKit (Chrome, Edge, Safari) */
@@ -1010,7 +1012,9 @@ Detail page
     cursor: pointer;
 }
 
-
+.detail-info {
+    margin-bottom: var(--space-3);
+}
 
 .detail-info-item {
     display: flex;
@@ -1847,4 +1851,45 @@ label img.img-preview {
 
 .sign-in-block-btns button i {
     font-size: 16px;
+}
+
+
+
+
+/* ======================================== */
+/* Ad list filter page */
+/* ======================================== */
+
+.ad-list-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.ad-list-card-item {
+    background: var(--independence-color);
+    display: flex;
+    height: 120px;
+    border-radius: 24px;
+    gap: 8px;
+}
+.ad-list-card-item-img {
+    position: relative;
+    min-width: 120px;
+    min-height: 120px;
+    max-width: 120px;
+    max-height: 120px;
+}
+
+.ad-list-card-item-img img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    object-fit: cover;
+}
+
+.ad-list-card-item-info {
+    width: 100%;
+    padding: 8px 8px 8px 0;
 }

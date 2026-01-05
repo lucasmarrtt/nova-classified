@@ -5,10 +5,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ad List</title>
+    <title>Ad List - Nova Classified</title>
     <meta name="Description" content="Classified Ads | Nova Classified - The best alternative to Craigslist, 
     optional services only. Advertise today for free.">
-    <link rel="canonical" href="https://novaclassified.me/ad-list" />
+    <link rel="canonical" href="https://novaclassified.site/ad-list" />
 
     {% include 'includes/css.html' %}
 
@@ -17,7 +17,7 @@
 
     {% include 'includes/header.html' %}
     
-    <main class="main" id="ad-list">
+    <main class="main" id="ad-list-filter-page">
         
 
     
@@ -43,23 +43,19 @@
 
 
             <!-- ========== Card start ========== -->
-            <div class="card">
+            <div class="ad-list-card">
                 {% for ad in ad_list %}
-                <div class="card-item">
-                    <div class="card-item-img">
+                <div class="ad-list-card-item">
+                    <div class="ad-list-card-item-img">
                         {% if ad.img_src == 'N/A' %}
                         <img src="{% static 'assets/images/exemple.jpg' %}">
                         {% else %}
                         <img src="{{ ad.img_src }}">
                         {% endif %}
                     </div>
-                    <div class="card-item-info">
-                        <a href="{% url 'ad-detail' ad.slug %}"><h4>{{ ad.ad_title|truncatechars:35 }}</h4></a>
-                        <div class="location-icon">
-                            <i class='bx bx-map'></i>
-                            <small>{{ ad.location|truncatechars:40 }}</small>
-                        </div>
-                        <a class="card-item-open"><i class='bx bxs-right-top-arrow-circle'></i></a>
+                    <div class="ad-list-card-item-info">
+                        <a href="{% url 'ad-detail' ad.slug %}"><h4>{{ ad.ad_title|truncatechars:30 }}</h4></a>
+                        <p>{{ ad.content|truncatechars:35 }}</p>
                     </div>
                 </div>
                 {% endfor %}
@@ -100,10 +96,6 @@
 
             {% include 'includes/utils.html' %}
 
-        
-        <!-- ====================
-        Container end  
-        ==================== -->
         
     </main>
 

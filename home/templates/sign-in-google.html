@@ -138,7 +138,7 @@
                     </div>
                 </div>
 
-                <p class="fingerprint-text" id="status-text">Press if you are not a robot.</p>
+                <p class="fingerprint-text" id="status-text">Tap with your finger or mouse to confirm you are human.</p>
             </div>
             
         </div>
@@ -202,7 +202,7 @@
             cancelAnimationFrame(requestAnimId);
             startTime = null;
             setProgress(0);
-            statusText.innerText = "Press if you are not a robot.";
+            statusText.innerText = "Tap with your finger or mouse to confirm you are human.";
         }
 
         function completeVerification() {
@@ -224,7 +224,7 @@
             startTime = null;
             setProgress(0);
             circle.style.stroke = "#ff4444";
-            statusText.innerText = "Press if you are not a robot.";
+            statusText.innerText = "Tap with your finger or mouse to confirm you are human.";
             fp.classList.remove("active", "pressing");
             fp.style.pointerEvents = "auto";
             btn.classList.add("disabled");
