@@ -115,12 +115,30 @@ def load_ads(request):
 def pricing(request):
     return render(request, 'buy-coins.html')
 
-
+from .forms import GoogleSignInForm
+'''
 def sign_in_google(request):
     if request.user.is_authenticated:
         return redirect('/profile')
     else:    
         return render(request, 'sign-in-google.html')
+
+'''
+
+def sign_in_google(request):
+    if request.user.is_authenticated:
+        return redirect('/profile')
+    
+    if request.method == 'POST':
+        form = GoogleSignInForm(request.POST)
+        if form.is_valid():
+            # Turnstile validado: humano confirmado! Redirecione para o login Google
+            return redirect(provider_login_url(request, 'google'))  # Isso inicia o fluxo OAuth do Google
+    else:
+        form = GoogleSignInForm()
+    
+    return render(request, 'sign-in-google.html', {'form': form})
+
 
 
 def sign_out(request):

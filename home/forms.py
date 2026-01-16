@@ -40,3 +40,11 @@ class UserAdForm(forms.ModelForm):
     class Meta:
         model = UserAd
         fields = ['image_01', 'image_02', 'image_03', 'title', 'category', 'description', 'zipcode', 'state', 'city', 'phone']  # Não incluímos o campo 'user'
+
+
+
+from django import forms
+from turnstile.fields import TurnstileField
+
+class GoogleSignInForm(forms.Form):
+    turnstile = TurnstileField()  # Isso adiciona o campo anti-bot

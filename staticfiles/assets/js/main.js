@@ -114,7 +114,7 @@
                 console.groupEnd();
             })();
 
-            console.groupEnd(); // Fecha o grupo de debugging geral
+            console.groupEnd(); 
         });
 
         

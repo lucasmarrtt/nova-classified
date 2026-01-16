@@ -107,6 +107,9 @@ INSTALLED_APPS = [
     'allauth.account',
     'allauth.socialaccount',
     'allauth.socialaccount.providers.google',  
+
+    # Cloudlfare
+    'turnstile',
     
 ]
 
@@ -335,7 +338,7 @@ else:
 
 
 
-# Google reCAPTCHA
+# Cloudflare turnstile
 if not DEBUG:
-    RECAPTCHA_SITE_KEY = "6Ld2eD8sAAAAAGduOO5p5ezR91TfvS_vv-qku_fs"
-    RECAPTCHA_SECRET_KEY = "6Ld2eD8sAAAAABWJxIwGj1Np_jMZPqEhNaXuK6Xn"
+    TURNSTILE_SITEKEY = '0x4AAAAAACM5qQjNcTexde6g'
+    TURNSTILE_SECRET = '0x4AAAAAACM5qQY1keu57o7VVwd7Gxx17Bg'
