@@ -66,7 +66,7 @@ def index(request):
     user_ad = UserAd.objects.all().order_by('?')
 
     # Paginator Block
-    paginator = Paginator(ad, 5)   
+    paginator = Paginator(ad, 12)   
     page_number = request.GET.get("page")
     ad = paginator.get_page(page_number)
 
@@ -78,7 +78,7 @@ def index(request):
     return render(request, 'index.html', context)
 
 
-# View da API (Permanece IDÊNTICA)
+# View da API 
 def load_ads(request):
     page = int(request.GET.get('page', 1))
     per_page = 8  # Apenas 1 item por página
@@ -115,29 +115,17 @@ def load_ads(request):
 def pricing(request):
     return render(request, 'buy-coins.html')
 
-from .forms import GoogleSignInForm
-'''
+
+
 def sign_in_google(request):
     if request.user.is_authenticated:
         return redirect('/profile')
     else:    
         return render(request, 'sign-in-google.html')
 
-'''
 
-def sign_in_google(request):
-    if request.user.is_authenticated:
-        return redirect('/profile')
-    
-    if request.method == 'POST':
-        form = GoogleSignInForm(request.POST)
-        if form.is_valid():
-            # Turnstile validado: humano confirmado! Redirecione para o login Google
-            return redirect(provider_login_url(request, 'google'))  # Isso inicia o fluxo OAuth do Google
-    else:
-        form = GoogleSignInForm()
-    
-    return render(request, 'sign-in-google.html', {'form': form})
+
+
 
 
 

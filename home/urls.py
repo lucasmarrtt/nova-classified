@@ -12,6 +12,8 @@ urlpatterns = [
 
     path('sign-in-google/', views.sign_in_google, name='sign-in-google'),
 
+ 
+
     path('sign-out/', views.sign_out, name='sign-out'),
     path('profile/', views.profile, name='profile'),
     path('support/', views.support, name='support'),

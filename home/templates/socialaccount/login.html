@@ -1,6 +1,6 @@
-<!---
+{% load socialaccount %} 
 
-{% load socialaccount %} <!DOCTYPE html>
+<!DOCTYPE html>
 <html>
     <head>
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -76,87 +76,4 @@
     </body>
 </html>
 
--->
 
-{% load socialaccount %}  <!-- Mantenha se precisar, mas não é essencial aqui -->
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Sign in With Google - Nova Classified</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    </head>
-
-    <style>
-        /* Seu estilo permanece igual */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            background: #FFFFFF;
-            font-family: "Raleway", sans-serif;
-            padding: 5%;
-            text-align: center; /* Centralizei para ficar mais bonito no mobile */
-        }
-
-        img {
-            margin-bottom: 32px;
-            max-width: 100%; /* Evita que a imagem estoure em telas pequenas */
-        }
-
-        h2 {
-            margin-bottom: 16px;
-        }
-
-        p {
-            margin-bottom: 72px;
-            color: #555; /* Um cinza leve para o texto */
-        }
-
-        /* Melhoria visual no botão para parecer clicável */
-        button {
-            border: 1px solid #a39f9f;
-            background: #FAFAFA;
-            width: 140px; /* Aumentei um pouco */
-            height: 45px;
-            cursor: pointer;
-            font-family: "Raleway", sans-serif;
-            font-weight: 600;
-            font-size: 16px;
-            border-radius: 4px;
-            transition: background 0.2s;
-        }
-
-        button:hover {
-            background-color: #e0e0e0;
-        }
-    </style>
-
-    <body>
-       
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/1200px-Google_2015_logo.svg.png" width="200" alt="Google Logo">
-        
-        <h2>Instant login with Google</h2>
-        
-        <p>Log in quickly and securely, without needing to create an account. Access your data easily and start using it right away!</p>
-        
-        <form action="" method="post">  <!-- Action vazio: posta para a mesma URL -->
-            {% csrf_token %}
-            {{ form.turnstile }}  <!-- Isso renderiza o widget do Turnstile (JS e div invisível) -->
-            
-            <button type="submit">
-                Sign in
-            </button>
-        </form>
-        
-        <!-- Opcional: Mostre erros se o Turnstile falhar -->
-        {% if form.errors %}
-            <p style="color: red;">Erro: Por favor, confirme que você não é um bot.</p>
-        {% endif %}
-    </body>
-</html>

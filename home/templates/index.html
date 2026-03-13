@@ -147,131 +147,97 @@
             
 
 
-            {% if user_ad_list %}
-            <div class="user-ad-slider">
-                 {% for user_ad in user_ad_list %}
-                 <a href="{% url 'ad-detail-2' user_ad.slug %}">
-                     <div class="user-ad-slider-item">
-                         <div class="user-ad-slider-img">
-                             {% if user_ad.image_01 %}
-                             <img src="{{ user_ad.image_01.thumb.url }}">
-                             {% else %}
-                             <img src="{% static 'assets/images/exemple.jpg' %}">
-                             {% endif %}
-                         </div>
-                         <div class="user-ad-slider-title">
-                             <h5>{{ user_ad.title|truncatechars:35 }}</h5>
-                         </div>
-                     </div>
-                 </a>
-                 {% endfor %}
-            </div>
-            {% endif %}
 
 
 
 
 
 
-           <div class="text-description-one">
-                <span >
-                    <i class='bx bxs-hot'></i>
-                    <h5>Other Ads</h5>
-                </span>
-            </div>
+  
 
 
-            
+            <div class="new-card">
 
+                
 
-
-
-            
-
-
-
-
-
-
-            
-            <!-- ========== Card start ========== --
-            <div class="card auto-scroll">
-                {% for ad in ad_list %}
-                <article class="card-item">
-                    <div class="card-item-img">
-                        {% if ad.img_src == 'No image' %}
-                        <img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad chicago">
-                        {% else %}
-                        <img src="{{ ad.img_src }}" alt="nova classified is best">
+                <!-- Item -->
+                 {% for ad in ad_list %}
+                <a href="{% url 'ad-detail' ad.slug %}" class="property-card">
+                    <div class="card-image-wrapper">
+                        {% if ad.img_src %}
+                        <img src="{{ ad.img_src }}" alt="Imagem da propriedade" class="card-image">
+                        {% elif ad.img_src == 'None' %}
+                            <img src="{% static 'assets/images/exemple.jpg' %}" class="card-image">
                         {% endif %}
-                    </div>
-                    <div class="card-item-info">
-                        <a href="{% url 'ad-detail' ad.slug %}">
-                            <h5>{{ ad.ad_title|truncatechars:50 }}</h5>
-                        </a>
-                        {% comment %}
-                        <p>
-                            {{ ad.content|truncatechars:120 }}
-                        </p>
-                        {% endcomment %}
-                        <div class="location-icon">
-                            <div>
-                                <small>{{ ad.location|truncatechars:15 }}</small>
-                            </div>
-                            <a class="card-item-open">
-                                <i class='bx bxs-right-top-arrow-circle'></i>
-                            </a>
+                        <div class="badges">
+                            <span class="badge featured">Ads</span>
+                            <span class="badge for-sale">Premium</span>
                         </div>
                     </div>
-                </article>
-                {% endfor %}
-            </div>
-            --
-
-            <!-- ========== Card list ========== -
-            <div class="card-list">
-                {% for ad in ad_list %}
-                <article class="card-list-item">
-                    <div class="card-list-item-img">
-                        {% if ad.img_src == 'No image' %}
-                            <img src="{% static 'assets/images/exemple.jpg' %}" alt="classified ad chicago">
-                        {% else %}
-                            <img src="{{ ad.img_src }}" alt="nova classified is best">
-                        {% endif %}
-                    </div>
-                    <div class="card-list-item-info">
-                        <div class="card-list-item-info-title">
-                            <h5>{{ ad.ad_title|truncatechars:45 }}</h5>
-                        </div>
-                        <div class="card-list-item-info-action">
-                            <div>
-                                <small>{{ ad.location|truncatechars:15 }}</small>
-                            </div>
-                            <a class="card-item-open">
-                                <i class='bx bxs-right-top-arrow-circle'></i>
-                            </a>
-                        </div>
+                    <div class="card-content">
+                        <h2 class="property-title">{{ ad.ad_title|truncatechars:35 }}</h2>
                         
-                    </div>
-                </article>
-                {% endfor %}
-            </div>
-            -->
+                        <div class="property-specs">
+                            <div class="spec-item">
+                                <i class='bx bxs-category'></i>
+                                <p><span>Category: <span class="spec-val">Service</span></span></p>
+                            </div>
+                            <div class="spec-item">
+                                <i class='bx bxs-phone-call' ></i>
+                                
+                                <p><span>Phone: <span class="spec-val">000 0000 000</span></span></p>
+                            </div>
+                           
+                        </div>
 
-            <!-- ======================================== 
-             Fetch Ad
-            ======================================== -->
-            <div class="card-list" id="gallery" style="margin-bottom: 32px;">
+                        <div class="property-address">
+                            <i class='bx bxs-map'></i>
+                            <p>Los Angeles, California</p>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="card-footer">
+                            <div class="agent-info">
+                            <div class="agent-avatar"></div>
+                                <span class="agent-name">Arlene McCoy</span>
+                            </div>
+                            <div class="property-price"><i class='bx bx-link-external' ></i></div>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+
             </div>
-            <button id="loadMoreBtn" >Carregar Mais</button>
-            <div class="loading" id="loading" style="display:none;">
-                <small>Loading...</small>
-            </div>
+
+            
+            
+
+
+
+
+            
+
+
+
+
+
+
+            
+
+
+        
+
+  
+
+            
+ 
+        
 
 
             <!--- ==============================
             Paginator 
-            ============================== ---
+            ============================== --->
             {% if ad_list %}
             <ul class="paginator">
                 {% if ad_list.has_previous %}
@@ -301,7 +267,7 @@
                 {% endif %}
             </ul>
             {% endif %}
-            -->
+            
 
             {% include 'includes/utils.html' %}
 
@@ -312,114 +278,7 @@
 
 
    
-<script>
-    const URL_TEMPLATE = "{% url 'ad-detail' 'SLUG_AQUI' %}";
-    const STATIC_URL = "{% static 'assets/images/exemple.jpg' %}";
-    const gallery = document.getElementById('gallery');
-    const loadMoreBtn = document.getElementById('loadMoreBtn');
-    const loading = document.getElementById('loading');
-    const scrollContainer = document.getElementById('index-page'); // o main
 
-    let page = 1;
-    let isLoading = false;
-    let hasMore = true;
-
-    // Adiciona um anúncio no DOM (com fallback para imagem quebrada)
-    function addAd(ad) {
-        const finalURL = URL_TEMPLATE.replace('SLUG_AQUI', ad.slug);
-        const card = document.createElement('article');
-        card.className = 'card-list-item';
-
-        // cria a imagem de forma dinâmica para capturar erro de carregamento
-        const img = document.createElement('img');
-        img.src = ad.image && ad.image !== 'No image' ? ad.image : STATIC_URL;
-        img.alt = 'nova classified is best';
-
-        // se a imagem quebrar (404, 403, etc), substitui pela imagem padrão do Django
-        img.onerror = () => {
-            img.src = STATIC_URL;
-        };
-
-        // estrutura interna do card
-        card.innerHTML = `
-            <div class="card-list-item-img"></div>
-            <div class="card-list-item-info">
-                <div class="card-list-item-info-title">
-                    <a href="${finalURL}" ><h5>${ad.ad_title.length > 45 ? ad.ad_title.substring(0, 45) + '...' : ad.ad_title}</h5></a>
-                </div>
-                <div class="card-list-item-info-action">
-                    <div>
-                        <small>${ad.location.length > 15 ? ad.location.substring(0, 15) + '...' : ad.location}</small>
-                    </div>
-                    <a class="card-item-open">
-                        <i class='bx bxs-right-top-arrow-circle'></i>
-                    </a>
-                </div>
-            </div>
-        `;
-
-        // insere a imagem na div correta
-        card.querySelector('.card-list-item-img').appendChild(img);
-        gallery.appendChild(card);
-    }
-
-    // Função de carregamento
-    async function loadAds() {
-        if (isLoading || !hasMore) return;
-
-        isLoading = true;
-        loading.style.display = 'block';
-
-        try {
-            const res = await fetch(`/api/ads/?page=${page}`);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const data = await res.json();
-
-            if (!data.ads || data.ads.length === 0) {
-                hasMore = false;
-                loading.textContent = 'Fim dos resultados';
-                return;
-            }
-
-            data.ads.forEach(addAd);
-            hasMore = data.has_more;
-            page++;
-
-        } catch (err) {
-            console.error('Erro ao carregar anúncios:', err);
-        } finally {
-            isLoading = false;
-            loading.style.display = 'none';
-        }
-    }
-
-    // Observa o scroll no main
-    function handleScroll() {
-        const { scrollTop, scrollHeight, clientHeight } = scrollContainer;
-        // Quando o scroll chega perto do final (200px antes)
-        if (scrollTop + clientHeight >= scrollHeight - 200) {
-            loadAds();
-        }
-    }
-
-    // Inicialização
-    document.addEventListener('DOMContentLoaded', () => {
-        loadMoreBtn.style.display = 'none'; // escondemos o botão
-        loadAds(); // primeira carga
-        scrollContainer.addEventListener('scroll', handleScroll);
-    });
-
-    // Mantém monitoramento de memória
-    setInterval(() => {
-        if (performance.memory) {
-            const used = (performance.memory.usedJSHeapSize / 1024 / 1024).toFixed(2);
-            const total = (performance.memory.totalJSHeapSize / 1024 / 1024).toFixed(2);
-            console.log(`💾 Memória usada: ${used} MB / Total: ${total} MB`);
-        } else {
-            console.log("API de memória não suportada neste navegador.");
-        }
-    }, 2000);
-</script>
 
 
 
