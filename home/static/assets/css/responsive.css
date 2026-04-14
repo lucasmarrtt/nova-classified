@@ -2,21 +2,33 @@
 @import url('style.css'); 
 
 /* Tablets ou telas >= 700px */
-@media (min-width: 700px) {
-    .card-list {
-        grid-template-columns: repeat(2, 1fr); /* 2 cards por linha */
-    }
-    
-    .card-list-item {
+@media (min-width: 640px) {
+
+    .new-card {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
         width: 100%;
-        height: 144px;
-        aspect-ratio: auto;
+    }
+    .property-card {
+        display: flex;
+        width: 100%;
+        background: var(--independence-color);
+        border-radius: 16px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        min-height: 280px;
+        cursor: pointer;
+    }
+    .card-image-wrapper {
+        width: 280px;
+        height: 280px;
+        padding: 16px;
+        flex-shrink: 0;
+        position: relative; 
+        background-color: transparent; 
     }
 
-    .card-list-item-img {
-        height: 100%;
-        width: 144px;
-    }
 }
 
 /* Telas >= 1200px */

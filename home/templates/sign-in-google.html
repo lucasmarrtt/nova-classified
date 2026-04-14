@@ -1,3 +1,5 @@
+{% load socialaccount %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,100 +10,6 @@
 
     {% include 'includes/css.html' %}
 
-<style>
-    /* ... (seus estilos de botão permanecem iguais) ... */
-
-    .disabled {
-        pointer-events: none;
-        opacity: 0.5;
-        filter: grayscale(1);
-    }
-
-    .fingerprint-captcha {
-        position: relative;
-        margin-top: 24px;
-        width: 200px;
-        height: 200px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        user-select: none;
-        cursor: pointer;
-        background: transparent; 
-        transition: transform 0.2s ease;
-    }
-
-    .captcha-circle-container {
-        position: relative;
-        width: 120px;
-        height: 120px;
-        /* Removemos o flex daqui para não brigar com o absolute */
-    }
-
-    .progress-ring {
-        position: absolute;
-        top: 0;
-        left: 0;
-        transform: rotate(-90deg);
-    }
-
-    /* ÍCONE DA DIGITAL - O CORAÇÃO DO PROBLEMA */
-    .fingerprint-icon {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        /* O segredo é manter este translate SEMPRE */
-        transform: translate(-50%, -50%); 
-        z-index: 2;
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .fingerprint-icon img {
-        width: 48px;
-        height: 48px;
-        display: block;
-        object-fit: contain;
-        opacity: 0.5;
-        filter: grayscale(1);
-        transition: all 0.3s ease;
-    }
-
-    /* ANIMAÇÃO DE PULSO CORRIGIDA */
-    @keyframes finger-pulse {
-        0% { 
-            /* Repetimos o translate para ele não "voar" para o topo */
-            transform: translate(-50%, -50%) scale(1); 
-            opacity: 0.5; 
-        }
-        50% { 
-            transform: translate(-50%, -50%) scale(1.15); 
-            opacity: 0.8; 
-        }
-        100% { 
-            transform: translate(-50%, -50%) scale(1); 
-            opacity: 0.5; 
-        }
-    }
-
-    /* Aplicamos a animação na DIV pai do ícone */
-    .pressing .fingerprint-icon {
-        animation: finger-pulse 1.5s infinite ease-in-out;
-    }
-
-    /* ESTADO ATIVO (VERIFICADO) */
-    .fingerprint-captcha.active .fingerprint-icon {
-        /* Mantemos o translate aqui também! */
-        transform: translate(-50%, -50%) scale(1.1);
-    }
-
-    .fingerprint-captcha.active .fingerprint-icon img {
-        opacity: 1;
-        filter: grayscale(0) drop-shadow(0 0 8px rgba(77, 197, 30, 0.6));
-    }
-
-    /* ... (resto do seu CSS de texto e círculo permanece igual) ... */
-</style>
 </head>
 <body>
 
@@ -109,140 +17,19 @@
     
     <main class="main" id="sign-in">
         <div class="sign-in-block" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
-            
             <div class="sign-in-block-title">
                 <h1>Create or access your account</h1>
                 <p>Quickly log in using your Google account</p>
             </div>
-
             <div class="sign-in-block-btn" id="google-btn" style="margin-bottom: 20px;">
-                <a href="javascript:void(0)" id="sign-in-btn" class="disabled">
+                <a href="{% provider_login_url 'google' %}" id="sign-in-btn" class="disabled">
                     <i class='bx bxl-google'></i> &nbsp; Sign in with Google
                 </a>
             </div>
-
-            <div class="fingerprint-captcha" id="fingerprint">
-                <div class="captcha-circle-container">
-                    <svg class="progress-ring" width="120" height="120">
-                        <circle stroke="rgba(255,255,255,0.1)" stroke-width="4" fill="transparent" r="45" cx="60" cy="60"/>
-                        <circle id="progress-bar" class="progress-ring__circle" 
-                                stroke="#ff4444" stroke-width="5" fill="transparent" 
-                                r="45" cx="60" cy="60"/>
-                    </svg>
-
-                    <div class="fingerprint-icon">
-                        <img src="{% static 'assets/images/print.svg' %}" alt="Fingerprint">
-                    </div>
-                </div>
-
-                <p class="fingerprint-text" id="status-text">Tap with your finger or mouse to confirm you are human.</p>
-            </div>
-            
         </div>
     </main>
 
     {% include 'includes/js.html' %}
-
-    <script>
-        const GOOGLE_LOGIN_URL = "{% provider_login_url 'google' %}";
-        const circle = document.getElementById('progress-bar');
-        const statusText = document.getElementById('status-text');
-        const fp = document.getElementById("fingerprint");
-        const btn = document.getElementById("sign-in-btn");
-
-        const circumference = 2 * Math.PI * 45;
-        const requiredTime = 5000; // 5 segundos
-
-        let startTime = null;
-        let requestAnimId = null;
-        let verified = false;
-
-        // Inicializa o SVG
-        circle.style.strokeDasharray = `${circumference} ${circumference}`;
-        circle.style.strokeDashoffset = circumference;
-
-        function setProgress(percent) {
-            const offset = circumference - (percent / 100 * circumference);
-            circle.style.strokeDashoffset = offset;
-        }
-
-        function animate(currentTime) {
-            if (!startTime) startTime = currentTime;
-            const elapsed = currentTime - startTime;
-            const progress = Math.min((elapsed / requiredTime) * 100, 100);
-
-            setProgress(progress);
-
-            if (elapsed < requiredTime) {
-                requestAnimId = requestAnimationFrame(animate);
-            } else {
-                completeVerification();
-            }
-        }
-
-        function startHold(e) {
-            if (verified) return;
-            
-            // Feedback visual imediato
-            fp.classList.add('pressing');
-            circle.style.stroke = "#ff4444"; 
-            statusText.innerText = "Checking...";
-            
-            startTime = null;
-            requestAnimId = requestAnimationFrame(animate);
-        }
-
-        function stopHold() {
-            if (verified) return;
-            
-            fp.classList.remove('pressing');
-            cancelAnimationFrame(requestAnimId);
-            startTime = null;
-            setProgress(0);
-            statusText.innerText = "Tap with your finger or mouse to confirm you are human.";
-        }
-
-        function completeVerification() {
-            verified = true;
-            fp.classList.remove('pressing');
-            fp.classList.add("active");
-            
-            circle.style.stroke = "#4dc51e"; // Fica verde
-            statusText.innerText = "Verified!";
-            
-            fp.style.pointerEvents = "none";
-            btn.classList.remove("disabled");
-            btn.href = GOOGLE_LOGIN_URL;
-        }
-
-        function resetCaptcha() {
-            cancelAnimationFrame(requestAnimId);
-            verified = false;
-            startTime = null;
-            setProgress(0);
-            circle.style.stroke = "#ff4444";
-            statusText.innerText = "Tap with your finger or mouse to confirm you are human.";
-            fp.classList.remove("active", "pressing");
-            fp.style.pointerEvents = "auto";
-            btn.classList.add("disabled");
-            btn.removeAttribute("href");
-        }
-
-        /* Eventos de Mouse */
-        fp.addEventListener("mousedown", startHold);
-        fp.addEventListener("mouseup", stopHold);
-        fp.addEventListener("mouseleave", stopHold);
-
-        /* Eventos de Toque (Mobile) */
-        fp.addEventListener("touchstart", (e) => {
-            e.preventDefault(); 
-            startHold();
-        }, { passive: false });
-        fp.addEventListener("touchend", stopHold);
-
-        /* Reset ao voltar na página */
-        window.addEventListener("pageshow", resetCaptcha);
-    </script>
 
 </body>
 </html>
