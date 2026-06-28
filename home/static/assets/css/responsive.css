@@ -13,7 +13,7 @@
     .property-card {
         display: flex;
         width: 100%;
-        background: var(--independence-color);
+        background: var(--secondary-color);
         border-radius: 16px;
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
         overflow: hidden;
@@ -109,14 +109,14 @@
         height: 265px;
     }
     .filter-modal-content {
-        background-color: var(--independence-color);
+        background-color: var(--secondary-color);
         height: 100%;
         position: relative;
         animation: slideDown 1s forwards;
         padding: 1% 5%;
     }
     .input-search {
-        background: var(--independence-color);
+        background: var(--secondary-color);
         width: 800px;
         border: none;
         border-radius: 8px;
@@ -217,7 +217,7 @@
         position: relative;
         width: 33%;
         height: 300px;
-        border: 1px solid var(--independence-color);
+        border: 1px solid var(--secondary-color);
         display: flex;
         justify-content: center;
         align-items: center;
@@ -265,7 +265,7 @@
     }
 
     .ad-detail-slider-item {
-        background: var(--independence-color);
+        background: var(--secondary-color);
         height: 352px;
         width: 348px;
         max-width: 350px;
@@ -362,7 +362,7 @@
 }
 
 .sign-in-block-btn a {
-    background: var(--independence-color);
+    background: var(--secondary-color);
     color: var(--white-color);
     width: 250px;
     height: 48px;
@@ -381,7 +381,7 @@
     transition: 0.3s;
     background: var(--blue-color);
     border: none;
-    color: var(--black-color);
+    color: var(--primary-color);
 }
 
 .sign-in-block-btn a i {

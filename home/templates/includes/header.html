@@ -56,9 +56,13 @@
                         <small>Support</small>
                     </a>
                     {% if request.user.is_anonymous %}
-                    <a href="{% url 'sign-in-google' %}">
+                    <a href="{% url 'sign-in' %}">
                         <i class='bx bx-log-in-circle' ></i>
                         <small>Sign in</small>
+                    </a>
+                    <a href="{% url 'sign-up' %}">
+                        <i class='bx bx-user-plus' ></i>
+                        <small>Sign Up</small>
                     </a>
                     {% elif request.user.is_authenticated %}
                     <a href="{% url 'profile' %}">

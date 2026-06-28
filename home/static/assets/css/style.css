@@ -57,13 +57,15 @@ small { font-size: 0.6875rem; } /* 11px */
 
 
 :root {
-    /* --black-color: #0c0f14; */
+    /* --primary-color: #0c0f14; */
 
-    --black-color: #191919;
+    --primary-color: #f1f1f1;
+    --secondary-color: #ffffff;
     --white-color: #F8FFE5;
-    --independence-color: #323232;
+    --black-color: #000000;
+    --secondary-black-color: #575454;
     --blue-color: #49beff;
-    --orange-color: #FFB140;
+    --purple-color: #5c09aa;
 
     --space-1: 16px;
     --space-2: 24px;
@@ -73,7 +75,7 @@ small { font-size: 0.6875rem; } /* 11px */
 }
 
 .active {
-    background: var(--orange-color);
+    background: var(--purple-color);
 }
 
 
@@ -124,7 +126,7 @@ a#openSignInModal, a#openSignUpModal {
 }
 
 .modal-content {
-    background-color: var(--black-color);
+    background-color: var(--primary-color);
     margin: 10% auto;
     padding: 34px 21px;
     border-radius: 13px;
@@ -178,7 +180,7 @@ a#openSignInModal, a#openSignUpModal {
 }
 
 .filter-modal-content {
-    background-color: var(--independence-color);
+    background-color: var(--secondary-color);
     height: 100%;
     position: relative;
     animation: slideDown 1s forwards;
@@ -235,11 +237,11 @@ input:focus {
 }
 
 input::placeholder {
-    color: var(--orange-color); 
+    color: var(--purple-color); 
 }
 
 select option {
-    color: var(--orange-color);
+    color: var(--purple-color);
 }
 
 ul,
@@ -261,7 +263,7 @@ body {
     height: 100dvh;
     position: relative;
     box-sizing: border-box;
-    background: var(--black-color);
+    background: var(--primary-color);
     color: var(--white-color);
     font-family: "Poppins", sans-serif;
     overflow: hidden;
@@ -356,7 +358,7 @@ header {
 }
 
 .menu a {
-    background: var(--orange-color);
+    background: var(--purple-color);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -366,7 +368,7 @@ header {
 
 .menu i {
     font-size: 16px;
-    color: var(--independence-color);
+    color: var(--secondary-color);
 }
 
 .show-menu {
@@ -396,7 +398,7 @@ header {
     position: absolute;
     top: 8px;
     left: 8px; /* Colocado fora do menu */
-    background: var(--black-color);
+    background: var(--primary-color);
     border-radius: 100%;
     width: 16px;
     height: 16px;
@@ -428,14 +430,14 @@ header {
 }
 
 .menu-item a i {
-    color: var(--independence-color);
+    color: var(--secondary-color);
     font-size: 24px;
     font-weight: 700;
 }
 
 .menu-item a small {
     font-weight: 500;
-    color: var(--black-color);
+    color: var(--primary-color);
 }
 /* ===== Header end ===== */
 
@@ -480,8 +482,8 @@ header {
     position: relative;
     /* width: 264px;
     height: 128px; */
-    aspect-ratio: 280 / 116; /* ou simplesmente 2.06 / 1 */
-    flex: 0 0 280px;
+    aspect-ratio: 288 / 160; /* ou simplesmente 2.06 / 1 */
+    flex: 0 0 288px;
     border-radius: 16px;
 }
 
@@ -515,7 +517,7 @@ header {
     position: relative;
     min-height: 32px;
     flex: 0 0 auto;
-    background: var(--independence-color);
+    background: var(--secondary-color);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -526,7 +528,7 @@ header {
 
 .categories-item:hover {
     background: var(--white-color);
-    color: var(--black-color);
+    color: var(--secondary-black-color);
 }
 
 .categories-item i {
@@ -538,6 +540,8 @@ header {
     white-space: nowrap; /* impede quebra de linha */
     overflow: hidden;    /* opcional: corta o excesso, mas com scroll já funciona */
     text-overflow: ellipsis; /* opcional: adiciona "..." se quiser */
+    color: var(--secondary-black-color);
+    font-weight: 600;
 }
 
 .text-description-one {
@@ -552,190 +556,120 @@ header {
 }
 
 .text-description-one span i{
-    color: var(--orange-color);
+    color: var(--purple-color);
 }
 
 .text-description-one hr {
     margin-top: 8px;
 }
 
-.new-card {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    width: 100%;
+
+
+
+
+
+
+
+
+.ads-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px, 1fr));
+    gap:16px;
 }
 
-/* Container Principal do Card */
-.property-card {
-    display: flex;
-    width: 100%;
-    background: var(--independence-color);
-    border-radius: 16px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+.ad-card{
+    background:var(--secondary-color);
+    border-radius: 12px;
+    overflow:hidden;
+    text-decoration:none;
+    transition:.2s;
+    display:flex;
+    flex-direction:column;
+}
+
+.ad-card:hover{
+    transform:translateY(-3px);
+}
+
+.ad-image{
+    aspect-ratio: 1/1;
     overflow: hidden;
-    min-height: 280px;
-    cursor: pointer;
 }
 
-.card-image-wrapper {
-    width: 100%;
-    height: 280px;
-    padding: 16px;
-    flex-shrink: 0;
-    position: relative; /* importante pra badges ficarem por cima */
-    background-color: transparent; /* remove o cinza antigo */
-}
-
-/* Faz a imagem ocupar todo o espaço do wrapper */
-.card-image-wrapper .card-image {
+.ad-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* mantém proporção e corta o excesso */
-    border-radius: 16px; /* opcional, arredonda se quiser combinar com card */
+    object-fit: cover;
 }
 
-/* Mantém as badges por cima da imagem */
-.badges {
-    position: absolute;
-    top: 24px;
-    left: 24px;
-    display: flex;
-    gap: 10px;
-}
-
-.badge {
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.badge.featured {
-    background-color: #1a65d6;
-    color: #ffffff;
-}
-
-.badge.for-sale {
-    background-color: var(--orange-color);
-    color: var(--black-color);
-}
-
-/* Seção de Detalhes (Direita) */
-.card-content {
-    padding: 28px;
-    flex-grow: 1;
+.ad-content {
+    padding: 12px;
     display: flex;
     flex-direction: column;
-}
-
-.property-title {
-    color: var(--white-color);
-    font-weight: 600;
-    margin-bottom: 16px;
-    letter-spacing: -0.3px;
-}
-
-/* Especificações (Camas, Banheiros, Área) */
-.property-specs {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 24px;
-}
-
-.spec-item {
-    display: flex;
-    align-items: center;
-    color: var(--white-color);
-    gap: 4px;
-}
-
-.spec-item i {
-    color: var(--blue-color);
-}
-
-.spec-val {
-    color: var(--white-color);
-    font-weight: 500;
-}
-
-/* Endereço */
-.property-address {
-    display: flex;
-    align-items: center;
-    color: var(--white-color);
     gap: 8px;
-    margin-bottom: 24px;
 }
 
-.property-address  i {
+.ad-content h4 {
+    color: var(--black-color);
+    overflow: hidden;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--secondary-black-color);
+}
+
+.info span {
+    display:flex;
+    align-items:center;
+    gap:6px;
+
+}
+
+.info i {
+
     color: var(--blue-color);
+
+    font-size: 16px;
+
 }
 
-/* Linha Divisória */
-.divider {
-    height: 1px;
-    background-color: #777777;
-    margin-bottom: 24px;
+/* Rodapé */
+
+.footer{
+
+    margin-top:auto;
+
+    display:flex;
+
+    justify-content:flex-end;
+
 }
 
-/* Rodapé do Card */
-.card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.footer i{
+
+    font-size:22px;
+
+    color:var(--purple-color);
+
 }
 
-.agent-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+/* iPhone SE */
+
+@media(max-width:380px){
+
+    .ads-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+        gap:10px;
+
+    }
+
 }
-
-.agent-avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background-color: #eaf8ff; /* Azul clarinho placeholder */
-}
-
-.agent-name {
-    color: var(--white-color);
-    font-weight: 500;
-}
-
-.property-price {
-    font-weight: 600;
-    color: var(--white-color);
-    letter-spacing: -0.5px;
-}
-
-.property-price i {
-    color: var(--orange-color);
-    font-size: 24px;
-}
-
-        /* Responsividade Básica */
-        @media (max-width: 640px) {
-            .property-card {
-                flex-direction: column;
-            }
-            .card-image-wrapper {
-                width: 100%;
-                height: 200px;
-            }
-            .property-specs {
-                flex-wrap: wrap;
-            }
-        }
-
-
-
-
-
-
-
-
 
 
 
@@ -763,7 +697,7 @@ header {
 
 
 .back-to-top {
-    background: var(--orange-color);
+    background: var(--purple-color);
     position: fixed;
     bottom: 16px;
     width: 32px;
@@ -780,7 +714,7 @@ header {
 
 
 .back-to-top i {
-    color: var(--black-color);
+    color: var(--primary-color);
     font-size: 24px;
     cursor: pointer;
 }
@@ -848,7 +782,7 @@ Pricing page
 }
 
 #pricing-page form label:hover {
-   background: var(--independence-color);
+   background: var(--secondary-color);
    transition: 0.5s;
 }
 
@@ -858,13 +792,13 @@ Pricing page
 
 /* Quando o radio é selecionado, muda a borda do label */
 #pricing-page form input[type="radio"]:checked + label {
-    border-color: var(--orange-color); /* Bordas vermelhas quando o radio é selecionado */
+    border-color: var(--purple-color); /* Bordas vermelhas quando o radio é selecionado */
     border-width: 2px;
 }
 
 #pricing-page form label h3 {
     margin-bottom: 16px;
-    color: var(--orange-color);
+    color: var(--purple-color);
 }
 
 .item-price {
@@ -874,7 +808,7 @@ Pricing page
 }
 
 .item-price span {
-    color: var(--orange-color);
+    color: var(--purple-color);
     position: absolute;
     top: 0px;
 }
@@ -898,7 +832,7 @@ Pricing page
 }
 
 #pricing-page form label button a {
-    color: var(--black-color);
+    color: var(--primary-color);
     font-weight: 900;
 }
 
@@ -928,7 +862,7 @@ Detail page
 }
 
 .ad-detail-slider-item {
-    background: var(--independence-color);
+    background: var(--secondary-color);
     height: 352px;
     width: 304px;
     max-width: 350px;
@@ -999,7 +933,7 @@ Detail page
 }
 
 .ad-title span a {
-    background: var(--orange-color);
+    background: var(--purple-color);
     width: 34px;
     height: 34px;
     border-radius: 100%;
@@ -1010,7 +944,7 @@ Detail page
 
 .ad-title span i {
     font-size: 21px;
-    color: var(--black-color);
+    color: var(--primary-color);
 }
 
 .ad-detail-content {
@@ -1027,7 +961,7 @@ Detail page
 }
 
 .read-more, .read-less{
-    color: var(--orange-color);
+    color: var(--purple-color);
     cursor: pointer;
 }
 
@@ -1050,7 +984,7 @@ Detail page
 
 .detail-info-item li i {
     font-size: 24px;
-    color: var(--orange-color);
+    color: var(--purple-color);
 }
 
 
@@ -1132,7 +1066,7 @@ Detail page
 .pii-1 i:hover,
 .pii-2 i:hover,
 .pii-3 i:hover {
-    color: var(--orange-color);
+    color: var(--purple-color);
 }
 
 .profile-cards {
@@ -1145,7 +1079,7 @@ Detail page
 
 .card-1 {
     cursor: pointer;
-    background: var(--independence-color);
+    background: var(--secondary-color);
     min-height: 88px;
     border-radius: 24px;
     display: flex;
@@ -1164,7 +1098,7 @@ Detail page
 
 .card-2 {
     cursor: pointer;
-    background: var(--orange-color);
+    background: var(--purple-color);
     min-height: 88px;
     border-radius: 24px;
     display: flex;
@@ -1173,7 +1107,7 @@ Detail page
     justify-content: center;
     gap: 8px;
     padding: 0 24px;
-    color: var(--black-color);
+    color: var(--primary-color);
     flex: 1;
 }
 
@@ -1182,7 +1116,7 @@ Detail page
 .card-2:hover{
     transition: 0.3s;
     background: transparent;
-    border: 1px solid var(--orange-color);
+    border: 1px solid var(--purple-color);
     color: var(--white-color);
 }
 
@@ -1190,7 +1124,7 @@ Detail page
     cursor: pointer;
     border: 1px solid #FFD700;
     background: transparent;
-    color: var(--independence-color);
+    color: var(--secondary-color);
     min-height: 88px;
     border-radius: 24px;
     display: flex;
@@ -1338,28 +1272,28 @@ Detail page
 
 .left {
     text-align: left;
-    background: var(--orange-color);
+    background: var(--purple-color);
     padding: 16px;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
     border-bottom-right-radius: 16px;
     min-width: 20%;
     max-width: 70%;
-    color: var(--black-color);
+    color: var(--primary-color);
     align-self: flex-start; /* Alinha à esquerda */
     font-weight: 500;
 }
 
 .right {
     text-align: left;
-    background: var(--orange-color);
+    background: var(--purple-color);
     padding: 16px;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
     border-bottom-left-radius: 16px;
     min-width: 20%;
     max-width: 70%;
-    color: var(--black-color);
+    color: var(--primary-color);
     align-self: flex-end; /* Alinha à direita */
     font-weight: 500;
 }
@@ -1394,14 +1328,14 @@ Detail page
 }
 
 #message-detail form button {
-    background: var(--orange-color);
+    background: var(--purple-color);
     width: 40px;
     height: 40px;
     display: flex;
     justify-content: center;
     align-items: center;
     border: none;
-    color: var(--black-color);
+    color: var(--primary-color);
     font-size: 16px;
     cursor: pointer;
     border-radius: 100%;
@@ -1453,7 +1387,7 @@ Detail page
     position: relative;
     width: 33%;
     height: 104px;
-    border: 1px solid var(--independence-color);
+    border: 1px solid var(--secondary-color);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1468,7 +1402,7 @@ Detail page
 
 .afi-img label:hover {
     transition: 0.3s;
-    border: 1px solid var(--orange-color);
+    border: 1px solid var(--purple-color);
 }
 
 .afi-img input {
@@ -1524,14 +1458,14 @@ label img.img-preview {
 .zipcode button {
     border: none;
     width: 48px;
-    background: var(--orange-color);
+    background: var(--purple-color);
     border-radius: 8px;
-    color: var(--independence-color);
+    color: var(--secondary-color);
     cursor: pointer;
 }
 
 .zipcode button:hover {
-    background: var(--independence-color);
+    background: var(--secondary-color);
     border: none;
     color: var(--white-color);
     cursor: pointer;
@@ -1546,7 +1480,7 @@ label img.img-preview {
 .send-btn button {
     height: 32px;
     float: left;
-    color: var(--black-color);
+    color: var(--primary-color);
     border: none;
     cursor: pointer;
     font-weight: 700;
@@ -1576,7 +1510,7 @@ label img.img-preview {
 }
 
 .ad-item {
-    border: 1px solid var(--orange-color);
+    border: 1px solid var(--purple-color);
     border-radius: 16px;
     min-height: 88px;
     max-height: 88px;
@@ -1587,7 +1521,7 @@ label img.img-preview {
 }
 
 .free {
-    border: 1px solid var(--orange-color) !important;
+    border: 1px solid var(--purple-color) !important;
 }
 
 .ai-ad-title {
@@ -1607,7 +1541,7 @@ label img.img-preview {
 }
 
 .ai-ad-title span b {
-    color: var(--orange-color);
+    color: var(--purple-color);
 }
 
 
@@ -1627,7 +1561,7 @@ label img.img-preview {
 .ad-edit i:hover {
     font-size: 32px;
     cursor: pointer;
-    color: var(--orange-color);
+    color: var(--purple-color);
     transition: 0.5s;
 }
 
@@ -1647,7 +1581,7 @@ label img.img-preview {
 }
 
 .support-contact {
-    background: var(--independence-color);
+    background: var(--secondary-color);
     padding: 16px;
     margin-bottom: 48px;
 }
@@ -1664,18 +1598,18 @@ label img.img-preview {
 }
 
 .spt-icon {
-    background: var(--orange-color);
+    background: var(--purple-color);
     width: 32px;
     height: 32px;
     display: flex;
     justify-content: center;
     align-items: center;
     border-radius: 100%;
-    color: var(--black-color);
+    color: var(--primary-color);
 }
 
 .support-error {
-    background: var(--independence-color);
+    background: var(--secondary-color);
     padding: 16px;
 }
 
@@ -1698,11 +1632,11 @@ label img.img-preview {
 }
 
 .spt-error-item textarea {
-    background: var(--black-color);
+    background: var(--primary-color);
 }
 
 .spt-error-item textarea::placeholder {
-    color: var(--orange-color);
+    color: var(--purple-color);
     opacity: 1;
     font-family: "Poppins", sans-serif;
 }
@@ -1787,7 +1721,7 @@ label img.img-preview {
     justify-content: flex-start;
     align-items: start;
     gap: var(--space-1);
-    border: 1px dashed var(--orange-color);
+    border: 1px dashed var(--purple-color);
     padding: 16px;
     border-radius: 16px;
 }
@@ -1848,7 +1782,7 @@ label img.img-preview {
 }
 
 .sign-in-block-btn a {
-    background: var(--orange-color);
+    background: var(--purple-color);
     color: var(--white-color);
     width: 250px;
     height: 48px;
@@ -1865,7 +1799,7 @@ label img.img-preview {
 
 .sign-in-block-btn a:hover {
     transition: 0.3s;
-    border: 1px solid var(--orange-color);
+    border: 1px solid var(--purple-color);
 }
 
 .sign-in-block-btns button i {
@@ -1886,7 +1820,7 @@ label img.img-preview {
 }
 
 .ad-list-card-item {
-    background: var(--independence-color);
+    background: var(--secondary-color);
     display: flex;
     height: 120px;
     border-radius: 24px;

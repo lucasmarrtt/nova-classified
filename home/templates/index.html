@@ -156,61 +156,38 @@
   
 
 
-            <div class="new-card">
+         
 
-                
 
-                <!-- Item -->
+
+            <div class="ads-grid">
                 {% for ad in ad_list %}
-                <a href="{% url 'ad-detail' ad.slug %}" class="property-card">
-                    <div class="card-image-wrapper">
-                        {% comment %}
+                <a href="{% url 'ad-detail' ad.slug %}" class="ad-card">
+                    <div class="ad-image">
                         {% if ad.img_src %}
-                            <img src="{{ ad.img_src }}" alt="Imagem da propriedade" class="card-image">
-                        {% elif ad.img_src == 'None' %}
-                            <img src="{% static 'assets/images/exemple.jpg' %}" class="card-image">
+                            <img src="{{ ad.img_src }}" alt="{{ ad.ad_title }}">
+                        {% else %}
+                            <img src="{% static 'assets/images/exemple.jpg' %}" alt="">
                         {% endif %}
-                        {% endcomment %}
-                        <img src="{% static 'assets/images/exemple.jpg' %}" class="card-image">
-                        <div class="badges">
-                            <span class="badge featured">Ads</span>
-                            <span class="badge for-sale">Premium</span>
-                        </div>
                     </div>
-                    <div class="card-content">
-                        <h2 class="property-title">{{ ad.ad_title|truncatechars:35 }}</h2>
-                        
-                        <div class="property-specs">
-                            <div class="spec-item">
-                                <i class='bx bxs-category'></i>
-                                <p><span>Category: <span class="spec-val">Service</span></span></p>
-                            </div>
-                            <div class="spec-item">
-                                <i class='bx bxs-phone-call' ></i>
-                                
-                                <p><span>Phone: <span class="spec-val">000 0000 000</span></span></p>
-                            </div>
-                           
+                    <div class="ad-content">
+                        <h4>{{ ad.ad_title|truncatechars:28 }}</h4>
+                        <div class="info">
+                            <span>
+                                <i class='bx bxs-phone'></i>
+                                (000) 000-9890
+                            </span>
+                            <span>
+                                <i class='bx bxs-map'></i>
+                                Goiânia
+                            </span>
                         </div>
-
-                        <div class="property-address">
-                            <i class='bx bxs-map'></i>
-                            <p>Los Angeles, California</p>
-                        </div>
-
-                        <div class="divider"></div>
-
-                        <div class="card-footer">
-                            <div class="agent-info">
-                            <div class="agent-avatar"></div>
-                                <span class="agent-name">Arlene McCoy</span>
-                            </div>
-                            <div class="property-price"><i class='bx bx-link-external' ></i></div>
+                        <div class="footer">
+                            <i class='bx bx-link-external'></i>
                         </div>
                     </div>
                 </a>
                 {% endfor %}
-
             </div>
 
             

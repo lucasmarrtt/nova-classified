@@ -6,6 +6,10 @@ from django.contrib.auth.models import User
 from django import forms
 from django.core.exceptions import ValidationError
 from django.contrib.auth.forms import UserCreationForm
+from django import forms
+from django.contrib.auth.models import User
+from django.contrib.auth.forms import UserCreationForm
+from django.core.exceptions import ValidationError
 
 
 '''
@@ -22,13 +26,28 @@ class RegisterUserForm(UserCreationForm):
 
     class Meta:
         model = User
-        fields = ('username', 'email', 'password1', 'password2')
+        fields = ("email", "password1", "password2")
 
     def clean_email(self):
-        email = self.cleaned_data.get('email')
+        email = self.cleaned_data["email"].lower()
+
         if User.objects.filter(email__iexact=email).exists():
-            raise ValidationError("Este e-mail já está em uso.")
+            raise ValidationError("Este e-mail já está cadastrado.")
+
         return email
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+
+        email = self.cleaned_data["email"].lower()
+
+        user.email = email
+        user.username = email  # username passa a ser o email
+
+        if commit:
+            user.save()
+
+        return user
 
 class FreeUserAdForm(forms.ModelForm):
     class Meta:

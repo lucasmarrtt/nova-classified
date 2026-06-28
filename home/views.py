@@ -78,56 +78,54 @@ def index(request):
     return render(request, 'index.html', context)
 
 
-# View da API 
-def load_ads(request):
-    page = int(request.GET.get('page', 1))
-    per_page = 8  # Apenas 1 item por página
-
-    ads = Ad.objects.all().order_by('id')
-    paginator = Paginator(ads, per_page)
-
-    if page > paginator.num_pages:
-        return JsonResponse({'ads': [], 'has_more': False})
-
-    page_obj = paginator.page(page)
-
-    data = [
-        {
-            'id': ad.id,
-            'slug': ad.slug,  
-            'ad_title': ad.ad_title or 'Sem título',
-            'image': ad.img_src if ad.img_src else 'NO-IMAGE',
-            'price': ad.price or '',
-            'url': ad.url or '#',
-            'location': ad.location or ''
-        }
-        for ad in page_obj
-    ]
-
-    return JsonResponse({
-        'ads': data,
-        'has_more': page_obj.has_next(),
-        'current_page': page,
-        'total_pages': paginator.num_pages
-    })
-
-
 def pricing(request):
     return render(request, 'buy-coins.html')
 
 
-
-def sign_in_google(request):
+def sign_in(request):
     if request.user.is_authenticated:
-        return redirect('/profile')
-    else:    
-        return render(request, 'sign-in-google.html')
+        return redirect("/profile")
+
+    if request.method == "POST":
+        if form.is_valid():
+
+            email = form.cleaned_data["email"].lower()
+            password = form.cleaned_data["password"]
+
+            user = authenticate(
+                request,
+                username=email,   # username = email
+                password=password
+            )
+
+            if user:
+                login(request, user)
+                return redirect("/profile")
+
+            messages.error(request, "E-mail ou senha inválidos.")
+
+    return render(request, "sign-in.html", {
+        "form": form
+    })
 
 
+def sign_up(request):
+    if request.user.is_authenticated:
+        return redirect("/profile")
 
+    form = RegisterUserForm(request.POST or None)
 
+    if request.method == "POST":
+        if form.is_valid():
+            user = form.save()
 
+            login(request, user)
 
+            return redirect("/profile")
+
+    return render(request, "sign-up.html", {
+        "form": form
+    })
 
 def sign_out(request):
 	logout(request)

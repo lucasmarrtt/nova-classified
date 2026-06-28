@@ -30,9 +30,6 @@ urlpatterns = [
     
     # Well-Known (para validações SSL, ACME, etc)
     path('.well-known/<path:path>', serve, {'document_root': f"{settings.BASE_DIR}/.well-known"}),
-
-    # Login social
-    path('accounts/', include('allauth.urls')),
 ]
 
 # Redirecionamento permanente para sitemap sem barra final

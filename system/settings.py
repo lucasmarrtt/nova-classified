@@ -34,7 +34,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-k4okc__5v6knz%ja1ig8=9c7z15imy9#97ck&6h85s%49_k%h!'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False 
+DEBUG = True  
 
 ALLOWED_HOSTS = ['*', 'https://novaclassified.site', 'e087-177-75-56-236.ngrok-free.app', '127.0.0.1']
 
@@ -52,14 +52,6 @@ else:
     STRIPE_PUBLIC_KEY = 'pk_live_51QvJB7GSYMPUroGdbpjILzGUmzaZiokEPoBxEG2unyBkUazUSddalK2ESHTaYip9Wqvk2rYuwBFXaVGqX17Lsmru001VaBt48Z'
     STRIPE_SECRET_KEY = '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'
     STRIPE_WEBHOOK_SECRET = 'whsec_QQEEkAN17m8INiRHajpbyCrVnqyrvel7'
-
-
-if DEBUG:
-    # Em desenvolvimento (localhost)
-    SITE_ID = 1 
-else:
-    # Em produção (novaclassified.site)
-    SITE_ID = 2
 
 
 # SEND MAIL CONFIG 
@@ -100,15 +92,7 @@ INSTALLED_APPS = [
 
     # Sitemap
     'django.contrib.sites',
-    'django.contrib.sitemaps',
-
-    # allauth
-    'allauth',
-    'allauth.account',
-    'allauth.socialaccount',
-    'allauth.socialaccount.providers.google',  
-
-    
+    'django.contrib.sitemaps',    
 ]
 
 
@@ -130,35 +114,7 @@ MIDDLEWARE = [
     
     # HTMX
     "django_htmx.middleware.HtmxMiddleware",
-
-    # allauth
-    'allauth.account.middleware.AccountMiddleware',
 ]
-
-# allauth backend
-AUTHENTICATION_BACKENDS = [
-    'django.contrib.auth.backends.ModelBackend',
-    'allauth.account.auth_backends.AuthenticationBackend',
-]
-
-# NOVO padrão do allauth
-ACCOUNT_LOGIN_METHODS = {'email'}
-
-ACCOUNT_SIGNUP_FIELDS = [
-    'email',
-]
-
-ACCOUNT_EMAIL_VERIFICATION = 'none'
-
-SOCIALACCOUNT_QUERY_EMAIL = True
-SOCIALACCOUNT_STORE_TOKENS = True
-
-# Configurações de Allauth
-LOGIN_REDIRECT_URL = '/'
-LOGOUT_REDIRECT_URL = '/'
-
-# Força todos os redirects sociais "Login with Google" para https COLOCA ISSO SE NÃO EM PRODUÇÃO N FUNCIONA, DESATIVA PARA DEBUG TRUE
-ACCOUNT_DEFAULT_HTTP_PROTOCOL = "https"
 
 ROOT_URLCONF = 'system.urls'
 
@@ -187,7 +143,6 @@ WSGI_APPLICATION = 'system.wsgi.application'
 # https://docs.djangoproject.com/en/3.2/ref/settings/#databases
 
 
-
 '''
 DATABASES = {
     'default': {
@@ -196,9 +151,6 @@ DATABASES = {
     }
 }
 '''
-
-
-
 
 
 import dj_database_url
@@ -264,10 +216,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 #SECURE_SSL_REDIRECT = True
 
 
-GOOGLE_API_KEY = 'AIzaSyDWrz3RYeAkLb3rEy5QYm7loxpZqB3qY98'
-
-
-
 ''' S3 AWS Config '''
 
 DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
@@ -314,18 +262,11 @@ CELERY_BEAT_SCHEDULE = {
 }
 
 
-
 # Configurações de Segurança para Produção (HTTPS)
 # Esta linha diz ao Django que ele está atrás de um proxy seguro
 # e que ele deve confiar no header 'X-Forwarded-Proto'
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-
-# Permite login com google mesmo em ambiente de desenvolvimento
-if DEBUG:
-    ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'http'
-else:
-    ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'
 
 
 # Se quiser forçar o redirecionamento para HTTPS (opcional, mas boa prática):
