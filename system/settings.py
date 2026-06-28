@@ -135,30 +135,23 @@ MIDDLEWARE = [
     'allauth.account.middleware.AccountMiddleware',
 ]
 
-# allauth
+# allauth backend
 AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',
-    'allauth.account.auth_backends.AuthenticationBackend',  # Para allauth
+    'allauth.account.auth_backends.AuthenticationBackend',
 ]
 
-# Configurações de Allauth
-ACCOUNT_EMAIL_REQUIRED = False
-ACCOUNT_EMAIL_VERIFICATION = 'none'
-ACCOUNT_AUTHENTICATION_METHOD = 'email'  # Usa email como username
-ACCOUNT_USERNAME_REQUIRED = False  # Não requer username separado
-SOCIALACCOUNT_QUERY_EMAIL = True  # Pega email do Google
-SOCIALACCOUNT_STORE_TOKENS = True  # Armazena tokens (útil para APIs)
+# NOVO padrão do allauth
+ACCOUNT_LOGIN_METHODS = {'email'}
 
-# Configurações de Allauth
-SOCIALACCOUNT_PROVIDERS = {
-    'google': {
-        'APP': {
-            'client_id': '1027508979063-nmaolueik5e57oibd7mduulgtscgfr12.apps.googleusercontent.com',  # Cole o ID do Google
-            'secret': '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',  # Cole o Secret do Google
-            'key': 'AIzaSyAGmiDT1mdjcp80q67fT_CR9l-l6w4ZZRk',
-        }
-    }
-}
+ACCOUNT_SIGNUP_FIELDS = [
+    'email',
+]
+
+ACCOUNT_EMAIL_VERIFICATION = 'none'
+
+SOCIALACCOUNT_QUERY_EMAIL = True
+SOCIALACCOUNT_STORE_TOKENS = True
 
 # Configurações de Allauth
 LOGIN_REDIRECT_URL = '/'
@@ -195,23 +188,27 @@ WSGI_APPLICATION = 'system.wsgi.application'
 
 
 
-
+'''
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-
 '''
+
+
+
+
+
 import dj_database_url
 
 DATABASES = {
     'default': dj_database_url.config(
-        default='postgres://avnadmin:AVNS_v3b3ludA5QMKjru3Re8@nova-classified-lucasschnneider-7266.b.aivencloud.com:16450/defaultdb?sslmode=require'
+        default='postgres://avnadmin:AVNS_yumkzdnRWc52peJT9V_@nova-classified-lucasschnneider009-5267.a.aivencloud.com:15492/defaultdb?sslmode=require'
     )
 }
-'''
+
 
 
 # Password validation

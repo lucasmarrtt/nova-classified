@@ -161,14 +161,17 @@
                 
 
                 <!-- Item -->
-                 {% for ad in ad_list %}
+                {% for ad in ad_list %}
                 <a href="{% url 'ad-detail' ad.slug %}" class="property-card">
                     <div class="card-image-wrapper">
+                        {% comment %}
                         {% if ad.img_src %}
-                        <img src="{{ ad.img_src }}" alt="Imagem da propriedade" class="card-image">
+                            <img src="{{ ad.img_src }}" alt="Imagem da propriedade" class="card-image">
                         {% elif ad.img_src == 'None' %}
                             <img src="{% static 'assets/images/exemple.jpg' %}" class="card-image">
                         {% endif %}
+                        {% endcomment %}
+                        <img src="{% static 'assets/images/exemple.jpg' %}" class="card-image">
                         <div class="badges">
                             <span class="badge featured">Ads</span>
                             <span class="badge for-sale">Premium</span>

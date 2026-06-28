@@ -45,3 +45,7 @@ class Command(BaseCommand):
             self.stdout.write(self.style.ERROR('Erro ao decodificar o arquivo JSON.'))
         except Exception as e:
             self.stdout.write(self.style.ERROR(f'Ocorreu um erro: {str(e)}'))
+
+
+
+# como rodar python manage.py import_ads ~/Desktop/dado.json
