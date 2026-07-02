@@ -318,6 +318,7 @@ header {
     border: 1px solid #465670;
     border-radius: 16px;
     flex: 1;
+
 }
 
 .input-search form {
@@ -340,13 +341,12 @@ header {
 .input-search form button {
     width: 15%;
     height: 48px;
-    background: transparent;
     border: none;
     cursor: pointer;
 }
 
 .input-search form button i {
-    color: var(--white-color);
+    color: var(--secondary-black-color);
     font-size: 16px;
 }
 
@@ -372,16 +372,16 @@ header {
 }
 
 .show-menu {
-    border-top-left-radius: 16px;
-    border-bottom-left-radius: 16px;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
     position: fixed;
-    background: var(--white-color);
+    background: var(--secondary-color);
     right: -300px; /* Inicialmente escondido fora da tela */
     top: 0;
     height: 100vh;
     width: 88px; /* Largura do menu */
     transition: right 0.3s ease; /* Transição suave para a animação */
-    box-shadow: -2px 0px 5px rgba(0,0,0,0.5); /* Sombra para destacar o menu */
+    box-shadow: -2px 0px 5px rgba(0,0,0,0.3); /* Sombra para destacar o menu */
     z-index: 100;
     display: flex;
     align-items: center;
@@ -398,7 +398,7 @@ header {
     position: absolute;
     top: 8px;
     left: 8px; /* Colocado fora do menu */
-    background: var(--primary-color);
+    background: var(--black-color);
     border-radius: 100%;
     width: 16px;
     height: 16px;
@@ -409,7 +409,7 @@ header {
 }
 
 .close:hover {
-    background-color: red; 
+    background-color: var(--purple-color); 
 }
 
 .menu-item {
@@ -430,14 +430,14 @@ header {
 }
 
 .menu-item a i {
-    color: var(--secondary-color);
-    font-size: 24px;
-    font-weight: 700;
+    color: var(--secondary-black-color);
+    font-size: 20px;
+    font-weight: 600;
 }
 
 .menu-item a small {
-    font-weight: 500;
-    color: var(--primary-color);
+    font-weight: 600;
+    color: var(--secondary-black-color);
 }
 /* ===== Header end ===== */
 
@@ -844,17 +844,19 @@ Pricing page
 Detail page 
 ==================== */
 .ad-detail-slider {
-    height: 400px;
+
     display: flex;
     justify-content: flex-start; /* começa SEMPRE no primeiro card */
     align-items: center;
     gap: 16px;
     overflow-x: auto; /* continua rolando */
     scroll-behavior: smooth; /* scroll suave */
-    padding: 8px;
+    padding: 24px;
     -ms-overflow-style: none;  /* IE e Edge */
     scrollbar-width: none;     /* Firefox */
     margin-bottom: var(--space-3);
+    border-radius: 16px;
+    background: var(--secondary-color);
 }
 
 .ad-detail-slider::-webkit-scrollbar {
@@ -874,7 +876,7 @@ Detail page
 .ad-detail-slider-item img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     border-radius: 16px;
 }
 
@@ -967,12 +969,21 @@ Detail page
 
 .detail-info {
     margin-bottom: var(--space-3);
+    background: var(--secondary-color);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.ad-detail-content {
+    color: var(--secondary-black-color);
+    
 }
 
 .detail-info-item {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    color: var(--secondary-black-color);
 }
 
 .detail-info-item li {
@@ -980,13 +991,17 @@ Detail page
     justify-content: start;
     align-items: center;
     gap: 16px;
+    color: var(--secondary-black-color);
 }
 
 .detail-info-item li i {
     font-size: 24px;
-    color: var(--purple-color);
+    color: var(--secondary-black-color);
 }
 
+.detail-info-item li a {
+    color: var(--secondary-black-color);
+}
 
 /* ======================================== */
 /* Profile page */
@@ -1360,6 +1375,7 @@ Detail page
 
 .ad-title {
     margin-bottom: 48px;
+
 
 }
 
