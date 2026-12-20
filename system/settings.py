@@ -36,7 +36,7 @@ SECRET_KEY = 'django-insecure-k4okc__5v6knz%ja1ig8=9c7z15imy9#97ck&6h85s%49_k%h!
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False  
 
-ALLOWED_HOSTS = ['*', 'https://novaclassified.site', 'e087-177-75-56-236.ngrok-free.app', '127.0.0.1']
+ALLOWED_HOSTS = ['*', 'novaclassified.site', 'e087-177-75-56-236.ngrok-free.app', '127.0.0.1']
 
 # Precisa disso se não, não funciona mais 
 CSRF_TRUSTED_ORIGINS = ['https://novaclassified.site', 'https://www.novaclassified.site', 'http://localhost:8000']
